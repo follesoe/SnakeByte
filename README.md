@@ -23,7 +23,7 @@ I also had a look inside the program, and found a few surprises there. My favour
 
 Playing snake on an Apricot is a core memory from my childhood.
 
-My father was a civilian employee in the Norwegian military, where he was responsible for offering courses to conscripts, in computer use and programming among many other things. When the office closed for Christmas, he brought the Apricot home, so that my two sisters and I could use it and get familiar with computers. It must have been around 1988 or 1989, when I was five or six years old.
+My father was a civilian employee in the Norwegian military, where he was responsible for offering courses to conscripts, in computer use and programming among many other things. When the office closed for Christmas, he brought the Apricot home, so that my two sisters and I could use it and get familiar with computers. This was in 1988, when I was five years old.
 
 The snake game was our favourite. My older sister was the better player. I can't remember exactly how far we got, but I definitely remember seeing [level 21](#the-mazes-are-drawn-by-code).
 
