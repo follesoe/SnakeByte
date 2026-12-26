@@ -4,7 +4,7 @@ import { CLOCK, Machine, SCREEN, SCREEN_BYTES, STRETCH } from './machine.js';
 import { DISK, decode, encode } from './program.js';
 import { Prompt } from './prompt.js';
 import { read, write } from './storage.js';
-import { translate } from './translation.js';
+import { replaceOnScreen, translate } from './translation.js';
 
 const FONT = decode(DISK.chr).subarray(128); // the first 128 bytes describe the character set
 const CODES = 127;
@@ -72,6 +72,8 @@ export class Computer {
     this.time = Math.max(this.time, now);
     if (elapsed > 0 && !this.prompt && !this.paused) {
       this.machine.run(((elapsed / 1000) * CLOCK * this.speed) / STRETCH);
+      // the suggested answer after a game blinks, so the program keeps writing its J
+      if (this.language === 'en') replaceOnScreen(this.machine, '<J>', '<Y>');
     }
   }
 

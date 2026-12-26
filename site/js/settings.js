@@ -4,7 +4,7 @@ import { read, write } from './storage.js';
 
 const STANDARD = {
   size: 'original',
-  language: 'de',
+  language: 'en',
   ghosting: 120, // milliseconds until a spot has faded to a tenth
   glow: 30, // the rest are percentages
   brightness: 100,

@@ -114,8 +114,8 @@ const menu = new Menu(
       label: 'Text in the game',
       key: 'language',
       options: [
-        ['de', 'German'],
         ['en', 'English'],
+        ['de', 'German'],
       ],
     },
     { label: 'Ghosting', key: 'ghosting', min: 0, max: 500, step: 10, unit: ' ms' },

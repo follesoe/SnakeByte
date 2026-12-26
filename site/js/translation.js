@@ -77,7 +77,8 @@ const PAIRS = [
   ['Und haben sich damit leider nicht plaziert !', ' Sadly, that is not enough for the list !'],
   ['D I E  B E S T E N  A P F E L F R E S S E R :', '    T H E  B E S T  A P P L E  E A T E R S :'],
   ['   Zeit : ', '   Time : '],
-  ['Noch ein Spielchen <J> <N>', '  Another game ?   <J> <N>'],
+  ['Noch ein Spielchen <J> <N>', '  Another game ?   <Y> <N>'],
+  ['<J>', '<Y>'], // the suggested answer
   ['  Tastendefinition     <T>', '  Choose your keys     <T>'],
   ['    Spielanleitung     <S>', '      Instructions     <S>'],
   ['Dann eben nicht, Sie Arschloch !', 'Suit yourself, you a**hole !'],
@@ -96,9 +97,8 @@ const PROGRAM_END = 0x40000;
 
 /** Swaps the language ('de' or 'en') in the program's memory and in whatever is on the screen now. */
 export function translate(machine, language) {
-  const { mem, fontBase } = machine;
+  const { mem } = machine;
   const other = language === 'en' ? 'de' : 'en';
-  const screenCode = (cell) => (machine.readWord(SCREEN + cell * 2) & 0x7ff) - fontBase;
 
   for (const text of TEXTS) {
     const from = text[other];
@@ -115,17 +115,26 @@ export function translate(machine, language) {
       for (let i = 0; i < length; i++) mem[at + i] = to.charCodeAt(i);
     }
 
-    // on the screen, the frame around the instructions covers the spaces that a line starts with
-    const indent = from.startsWith(INDENT) && to.startsWith(INDENT) ? INDENT.length : 0;
-    nextOnScreen: for (let cell = 0; cell + length <= COLUMNS * ROWS; cell++) {
-      for (let i = indent; i < length; i++) {
-        if (screenCode(cell + i) !== from.charCodeAt(i)) continue nextOnScreen;
-      }
-      for (let i = indent; i < length; i++) {
-        const address = SCREEN + (cell + i) * 2;
-        const attributes = machine.readWord(address) & 0xf800;
-        machine.writeWord(address, attributes | (fontBase + to.charCodeAt(i)));
-      }
+    replaceOnScreen(machine, from, to);
+  }
+}
+
+/** Replaces a text on the screen by one of the same length, and keeps the attributes of each character. */
+export function replaceOnScreen(machine, from, to) {
+  const { fontBase } = machine;
+  const { length } = from;
+  const screenCode = (cell) => (machine.readWord(SCREEN + cell * 2) & 0x7ff) - fontBase;
+
+  // the frame around the instructions covers the spaces that a line starts with
+  const indent = from.startsWith(INDENT) && to.startsWith(INDENT) ? INDENT.length : 0;
+  nextOnScreen: for (let cell = 0; cell + length <= COLUMNS * ROWS; cell++) {
+    for (let i = indent; i < length; i++) {
+      if (screenCode(cell + i) !== from.charCodeAt(i)) continue nextOnScreen;
+    }
+    for (let i = indent; i < length; i++) {
+      const address = SCREEN + (cell + i) * 2;
+      const attributes = machine.readWord(address) & 0xf800;
+      machine.writeWord(address, attributes | (fontBase + to.charCodeAt(i)));
     }
   }
 }

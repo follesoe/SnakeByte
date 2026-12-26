@@ -51,7 +51,7 @@ On a phone, tap to start and swipe to steer.
 <td width="50%"><img src="docs/images/menu.png" alt="The settings menu, drawn on the monitor in the game's own characters"></td>
 </tr>
 <tr>
-<td>The game speaks German, as it did then. You can switch to English in the settings, which only swaps the texts.</td>
+<td>The original instructions. The page starts with an English translation, and you can switch to the German text in the settings.</td>
 <td>The settings menu uses the game's own characters.</td>
 </tr>
 </table>
