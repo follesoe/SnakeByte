@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.EXE binary
+*.CHR binary
+*.png binary
+*.gif binary
+*.woff2 binary
+
+site/js/program.js linguist-generated -diff
+docs/images/*.svg linguist-generated

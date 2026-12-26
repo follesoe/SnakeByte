@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Snake-Byte (1983)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A snake game from 1983, on the glowing green screen it was made for. The original program, running in your browser."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Snake-Byte (1983)" />
+    <meta property="og:description" content="The original program, on the glowing green screen it was made for." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://follesoe.github.io/SnakeByte/" />
+    <meta property="og:image" content="https://follesoe.github.io/SnakeByte/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/snake-byte.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <canvas
+      id="tube"
+      tabindex="0"
+      aria-label="Snake-Byte on a green computer screen. Type SNAKE and press Enter to play. Escape opens the settings."
+    ></canvas>
+    <button id="menu">MENU</button>
+    <div id="ruler" role="dialog" aria-label="Measure the screen size" hidden>
+      <p>Hold a bank card flat against the screen. Change the frame until it is exactly as large as the card.</p>
+      <div>Bank card</div>
+      <span>
+        <button id="smaller">Smaller</button>
+        <button id="larger">Larger</button>
+        <button id="done">Done</button>
+      </span>
+    </div>
+    <input id="name" autocomplete="off" autocapitalize="characters" aria-label="Type into the game" tabindex="-1" />
+    <noscript>Snake-Byte needs JavaScript: it runs the original program in an emulator.</noscript>
+  </body>
+</html>

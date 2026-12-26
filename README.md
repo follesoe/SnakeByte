@@ -1,0 +1,206 @@
+<div align="center">
+
+<a href="https://follesoe.github.io/SnakeByte/"><img src="docs/images/title.png" width="760" alt="The opening screen of Snake-Byte on a glowing green monitor. The letters are made of snakes. Version 2.41, (C) Copyrights 12.1983 by Roland Jakobs."></a>
+
+# Snake-Byte
+
+**A snake game from 1983 for the Apricot PC, running in your browser.**<br>
+Original program, green screen and all.
+
+<a href="https://follesoe.github.io/SnakeByte/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/play-button-dark.svg"><img src="docs/images/play-button-light.svg" width="300" alt="Play in your browser"></picture></a>
+
+</div>
+
+Snake-Byte was written in Pascal by **Roland Jakobs** in 1983, and was passed around on disks for the Sirius 1 and the Apricot PC. What you play here is his original program. It runs on an emulated 8086 at the speed of the real machine, with a simulation of the old monitor on top.
+
+I also had a look inside the program, and found a few surprises there. My favourite is [the plum he never used](#the-plum-he-never-used).
+
+<div align="center">
+<img src="docs/images/play.gif" width="760" alt="Fourteen seconds of play in maze 19: a long snake winds through nested walls, eats the last apples, and the exit opens at the top.">
+</div>
+
+## Why I made this
+
+Playing snake on an Apricot is a core memory from my childhood.
+
+My father was a civilian employee in the Norwegian military, where he was responsible for offering courses to conscripts, in computer use and programming among many other things. When the office closed for Christmas, he brought the Apricot home, so that my two sisters and I could use it and get familiar with computers. It must have been around 1988 or 1989, when I was five or six years old.
+
+The snake game was our favourite. My older sister was the better player. I can't remember exactly how far we got, but I definitely remember seeing [level 21](#the-mazes-are-drawn-by-code).
+
+Those holidays got me interested in computers, and that has shaped my entire life. I have been programming since 1993 and working as a developer since 2004, and today I am the CTO of Blueye Robotics.
+
+I often think back to that computer and that game. It took some detective work just to figure out which computer it was, and then, with great help from Claude, I tracked down the exact game. It is from 1983, and so am I.
+
+## Play
+
+Type `SNAKE` at the DOS prompt and press <kbd>Enter</kbd>. Eat ten apples, then leave through the gap in the top wall. If you take too long, three more apples appear.
+
+| Keys | What they do |
+|---|---|
+| <kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>I</kbd> <kbd>J</kbd> <kbd>M</kbd> <kbd>K</kbd> | Steer |
+| <kbd>1</kbd> and <kbd>3</kbd> | Turn left and right, seen from the snake. Two quick presses make a tight U-turn |
+| <kbd>Enter</kbd> | Pause. The original instructions don't mention this one |
+| <kbd>Ctrl</kbd>+<kbd>Q</kbd>, <kbd>Ctrl</kbd>+<kbd>I</kbd>, <kbd>Ctrl</kbd>+<kbd>E</kbd> | Next maze, next stage, end the game |
+| <kbd>Esc</kbd> | Settings |
+
+On a phone, tap to start and swipe to steer.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/instructions.png" alt="The original instructions, in German"></td>
+<td width="50%"><img src="docs/images/menu.png" alt="The settings menu, drawn on the monitor in the game's own characters"></td>
+</tr>
+<tr>
+<td>The game speaks German, as it did then. You can switch to English in the settings, which only swaps the texts.</td>
+<td>The settings menu uses the game's own characters.</td>
+</tr>
+</table>
+
+## The machine
+
+The goal is to get as close as possible to playing Snake-Byte on an **ACT Apricot PC** from 1983.
+
+ACT was a British company that had been selling the American Victor 9000 in Britain, under the name Sirius 1. The Apricot was the first computer they designed themselves. It ran MS-DOS but was not IBM compatible. It had more in common with the Sirius, including a very sharp screen for its time, where programs could replace the characters with their own drawings. Snake-Byte uses that for all its graphics.
+
+| The Apricot PC | On this page |
+|---|---|
+| Intel 8086 processor at 5 MHz | Emulated, at the original speed |
+| 9 inch green screen, 800 × 400 dots | Simulated, including the glow and the curved glass |
+| MS-DOS 2.11 | Only the parts the game needs, and a small prompt where you can type `SNAKE` |
+| 256 KB of memory, two 3.5 inch disk drives of 315 KB | Plenty of memory, and no disks to wait for |
+| Keyboard with a small display of its own, 2 lines of 40 characters | Your own keyboard. As far as I can tell, the game never used the display |
+
+## The other Snake Byte
+
+If you had a home computer in the 1980s, you may know another [*Snake Byte*](https://en.wikipedia.org/wiki/Snake_Byte). Chuck Sommerville wrote it for the Apple II, and Sirius Software published it in 1982. It also came out for the Atari and the VIC-20, and for the Commodore 64 the year after. Sirius Software and the Sirius 1 computer have nothing to do with each other, confusingly enough.
+
+Roland Jakobs almost certainly knew that game, because his version has the same rules and even the same keys. He wrote his own program in Pascal, made his own drawings and ended up with 30 mazes, two more than the original. I have found no sign that it was ever sold.
+
+## Getting the feel right
+
+| | How it works here | Where it comes from |
+|---|---|---|
+| **Speed** | 98 ms per step at the start of a maze | Intel's tables say the program's delay loop takes 81 clocks a round. [Recordings of real chips](https://github.com/SingleStepTests/8086) show 91, so I used that |
+| **Ghosting** | Light builds up over a few redraws, then leaves a long faint tail | A model of the monitor's P39 phosphor, adjusted until it looked the way I remember it |
+| **Flicker** | Odd and even lines take turns | 71.9 half pictures a second, from the Apricot service manual |
+| **Size** | Same size as the original, in millimetres | The picture was 150 × 120 mm on a 9 inch tube. You can hold a bank card against the screen to get it exact |
+| **Keys** | Each step uses one key, and quick presses wait their turn | The program itself |
+
+Some of it is still guesswork, like the exact shade of green. All the sources, and what I used them for, are in [docs/references.md](docs/references.md).
+
+## Inside the program
+
+`SNAKE.EXE` is 47,872 bytes, and about a third of that is code Jakobs wrote himself. Most of the rest came with the Pascal compiler.
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/anatomy-dark.svg">
+<img src="docs/images/anatomy-light.svg" alt="What SNAKE.EXE is made of: 14.2 KB of his own code, 19.9 KB of Microsoft's Pascal library, 9.7 KB of texts and data, and a 3 KB header.">
+</picture>
+
+### The drawings are a font
+
+The snake, the apples and the bricks are all characters in a font that he drew. The file is signed *R. J.* and dated 12 September 1983, about three months before the game itself.
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/characters-dark.svg">
+<img src="docs/images/characters-light.svg" alt="The characters in SNAKE.CHR: parts of the snake, the apple, the plum, six kinds of brick, the time bar and the alphabet.">
+</picture>
+
+### The plum he never used
+
+[The other *Snake Byte*](#the-other-snake-byte) has plums that bounce around and kill the snake. Jakobs' game has no plums, but it looks like he planned them. Next to the apple in his font there is a round fruit without a stalk. The program also has a finished procedure that places this fruit in the maze and makes it deadly, but it is never used. We tried putting one in front of the snake, and it did cost a life.
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/apple-and-plum-dark.svg">
+<img src="docs/images/apple-and-plum-light.svg" alt="The apple and, beside it, the unused plum, enlarged from the font.">
+</picture>
+
+I call it a plum because of the other game. The Apricot came out the same month that he signed his font though, so maybe it was meant to be an apricot.
+
+### The mazes are drawn by code
+
+The program has no maps of the mazes. It draws them wall by wall, with instructions like "a wall across, row 13, from column 7 to 24". There are 179 of these. Here are all 30 mazes, taken from the running game:
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/mazes-dark.svg">
+<img src="docs/images/mazes-light.svg" alt="All 30 mazes, from an empty room to a grid of 16 small chambers.">
+</picture>
+
+### You can predict the apples
+
+Where the apples land depends only on the minute and second you start the game. Start at the same minute and second another day and you get the same apples, which means there are only 3,600 different games. This is how to find the first apple:
+
+```js
+let seed = 54328 + 100 * minutes + seconds;
+
+function random(n) {
+  seed = (seed * 9749) % 131072;
+  return Math.trunc((seed / 131072) * n) + 1;
+}
+
+const column = random(28) + 1;
+const row = random(22) + 1;
+```
+
+The strange number 54328 comes from a bug. The program reads the clock as text and forgets to convert the digits to numbers, so 15 minutes becomes 543. Nobody would have noticed. The clock is also used to show how long you played, but there the error cancels out.
+
+### The snake speeds up with every step
+
+The snake speeds up a tiny bit with every step it takes, and starts over at normal speed in the next maze. If you stay in the same maze long enough, it ends up about four times as fast.
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/speed-dark.svg">
+<img src="docs/images/speed-light.svg" alt="Milliseconds per step, by steps taken in a maze. Stage 1 starts at 98, stage 2 at 80, stage 3 at 61 and stage 4 at 43. All fall in a straight line to 24.">
+</picture>
+
+### A leftover from when it was built
+
+The disk has 256 extra bytes right after the end of the program. They turned out to be the last part of `SNAKE.OBJ`, a temporary file the compiler makes along the way. The addresses of Microsoft's library are still missing in it:
+
+```diff
+- SNAKE.OBJ   50 50 9a 00 00 00 00 e8 31 ca    call ????:????
++ SNAKE.EXE   50 50 9a c5 01 56 06 e8 31 ca    call the library, to write some text
+```
+
+My best guess is that it was still in memory when he built the game, and that it has followed along from disk to disk since then.
+
+> [!TIP]
+> [docs/inside-the-program.md](docs/inside-the-program.md) has more details, like how the scoring works and what changed between versions.
+
+## How this project works
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/how-it-works-dark.svg">
+<img src="docs/images/how-it-works-light.svg" alt="Your keys go to the Apricot, where the DOS calls in machine.js talk to SNAKE.EXE, running on an 8086 in cpu.js. It writes to the screen memory, 80 by 25 characters. From there the picture goes to the monitor: 800 by 400 dots in tube.js, the P39 phosphor in shaders.js, and the glass with its glow, lines and curve. That is what you see on your screen.">
+</picture>
+
+Everything is written in plain JavaScript and WebGL, without libraries or a build step. You don't need any ROMs from the original machine, because the emulator handles the DOS calls itself.
+
+```sh
+npm start    # then open http://localhost:8000
+npm test
+```
+
+The tests run the original program and check most of the claims in this README, including the apples, the speeds and the plum.
+
+| Folder | What is in it |
+|---|---|
+| [`site/`](site) | The web page |
+| [`original/`](original) | The original program and font from 1983 |
+| [`test/`](test) | The tests |
+| [`tools/`](tools) | The autopilot that plays the game, and the scripts behind the pictures |
+| [`docs/`](docs) | [Details about the program](docs/inside-the-program.md) and [references](docs/references.md) |
+
+Every push to `main` runs the tests and publishes `site/` to GitHub Pages.
+
+## Who was Roland Jakobs?
+
+I wish I knew. The instructions are in German, so he probably lived in a German-speaking country. The title screen says "R. J. Comp. Inc. proudly present", which I think is a joke. I have searched for him and the company, but found nothing apart from the game.
+
+If you are Roland Jakobs, or know him, [please get in touch](https://github.com/follesoe/SnakeByte/issues). I would love to say thank you, and to ask about that plum.
+
+## Rights
+
+Snake-Byte is © 1983 Roland Jakobs. I have not found any licence for it. The game is included here to preserve it, and the licence of this project does **not** cover it.
+
+The rest is under the [MIT licence](LICENSE).

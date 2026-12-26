@@ -1,0 +1,20 @@
+{
+  "name": "snake-byte",
+  "version": "1.0.0",
+  "description": "Snake-Byte, a 1983 snake game for the Sirius 1 and Apricot PC, running in the browser",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Jonas Follesø",
+  "homepage": "https://follesoe.github.io/SnakeByte/",
+  "repository": "github:follesoe/SnakeByte",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8000 --directory site",
+    "test": "node --test test/*.test.js",
+    "embed": "node tools/embed-program.js",
+    "images": "node tools/draw-images.js"
+  }
+}

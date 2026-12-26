@@ -1,0 +1,139 @@
+/* The font is the game's own, from SNAKE.CHR. See tools/make-font.py. */
+@font-face {
+  font-family: 'Snake-Byte';
+  src: url('fonts/snake-byte.woff2') format('woff2');
+  font-display: block;
+}
+
+:root {
+  color-scheme: dark;
+  --green: #4dff7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #000;
+  color: var(--green);
+  font:
+    24px/1.25 'Snake-Byte',
+    'Courier New',
+    monospace;
+}
+
+/* out of the way while playing */
+.quiet {
+  cursor: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#tube {
+  display: block;
+  outline: none;
+  border-radius: 7% / 9%;
+}
+
+button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 16px;
+  border: 2px solid currentColor;
+  background: #000;
+  color: var(--green);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--green);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+#menu {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  border-color: transparent;
+  background: none;
+  opacity: 0.65;
+  text-shadow: 0 0 9px #4dff7a88;
+  transition: opacity 0.4s;
+}
+
+.quiet #menu {
+  opacity: 0.22;
+}
+
+#menu:hover,
+#menu:focus-visible {
+  border-color: currentColor;
+  color: var(--green);
+  opacity: 1;
+}
+
+#ruler {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #000000f2;
+  text-align: center;
+}
+
+#ruler p {
+  max-width: 26em;
+  margin: 0;
+}
+
+#ruler div {
+  display: grid;
+  place-items: center;
+  width: var(--card);
+  aspect-ratio: 85.6 / 54;
+  border: 2px dashed currentColor;
+  border-radius: calc(var(--card) * 0.037);
+}
+
+/* invisible, but able to call up a phone's keyboard */
+#name {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
