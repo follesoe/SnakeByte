@@ -3,10 +3,16 @@
 *.EXE binary
 *.CHR binary
 *.png binary
+*.jpg binary
 *.gif binary
 *.woff2 binary
 *.bin binary
 *.gb binary
+
+# The print sheets and the pictures of the boxes are in Git LFS. Nothing else is: the page and the tests need the real files,
+# and they get their files without LFS.
+boxart/**/*.png filter=lfs diff=lfs merge=lfs -text
+boxart/**/*.pdf filter=lfs diff=lfs merge=lfs -text
 
 site/js/program.js linguist-generated -diff
 docs/images/*.svg linguist-generated

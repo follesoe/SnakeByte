@@ -5,6 +5,7 @@ __pycache__/
 megadrive/build/
 megadrive/looks/
 gameboy/build/
+boxart/build/
 gameboy/looks/
 playtest/
 *.sav
