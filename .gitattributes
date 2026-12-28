@@ -5,6 +5,23 @@
 *.png binary
 *.gif binary
 *.woff2 binary
+*.bin binary
+*.gb binary
 
 site/js/program.js linguist-generated -diff
 docs/images/*.svg linguist-generated
+*.sym linguist-generated
+megadrive/src/mazes.c linguist-generated
+megadrive/src/art.[ch] linguist-generated
+megadrive/src/tune.[ch] linguist-generated
+megadrive/src/demo.[ch] linguist-generated
+gameboy/src/mazes.c linguist-generated
+gameboy/src/art.[ch] linguist-generated
+gameboy/src/tune.[ch] linguist-generated
+gameboy/src/notes.c linguist-generated
+gameboy/src/rooms.c linguist-generated
+gameboy/src/ending.c linguist-generated
+gameboy/src/pictures.c linguist-generated
+gameboy/src/colours.c linguist-generated
+gameboy/src/super.c linguist-generated
+gameboy/src/demo.[ch] linguist-generated

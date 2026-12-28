@@ -2,3 +2,10 @@
 node_modules/
 __pycache__/
 *.log
+megadrive/build/
+megadrive/looks/
+gameboy/build/
+gameboy/looks/
+playtest/
+*.sav
+*.srm
