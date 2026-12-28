@@ -1,0 +1,24 @@
+; sources c12f1710f7d97c27
+00:0004 l__INITIALIZED
+00:C100 sprites
+00:C1A8 next_splits
+00:C200 wave
+00:C300 screen
+00:C305 ring
+00:C306 easel_line
+00:C307 room
+00:C309 blit_count
+00:C30C game
+00:C9E7 ending
+00:CA6D digits
+00:CB50 table
+00:CBB9 music_type
+00:CBE1 frames
+00:CBE3 pad
+00:CBE4 started_at
+00:CBE6 began
+00:CBEA due
+00:CBEE now
+00:CBF2 pauses
+00:CC07 demo
+00:CC21 s__INITIALIZED
