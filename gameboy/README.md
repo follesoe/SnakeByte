@@ -1,24 +1,50 @@
+<div align="center">
+
+<img src="../docs/images/gameboy-box.jpg" width="760" alt="A Game Boy box with a silver band, and its grey cartridge. A green snake winds around the tower of a castle at dusk, above two apples.">
+
 # Snake-Byte for the Game Boy
 
-Snake-Byte for the first Game Boy, from 1989: four shades of green and four voices. In a Game Boy Color the same cartridge has colours, and in a Super Game Boy it has colours and a frame on the television. It has the same 30 mazes, the same rules and the same pace as the original.
+**30 mazes from 1983, in your pocket. One cartridge for Game Boy, Game Boy Color and Super Game Boy.**
 
-<img src="../docs/images/gameboy.png" width="100%" alt="The title screen, where snakes spell the name of the game above a castle and the moon. Maze 20 in the library with a long snake in it. Maze 21 in front of a large clock.">
+[Download the cartridge](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.gb) · [Print the box and the label](../boxart/README.md) · [Play the original in your browser](https://follesoe.github.io/SnakeByte/)
+
+</div>
+
+This is [Snake-Byte](../README.md) for the first Game Boy, from 1989: four shades of green and four voices. In a Game Boy Color the same cartridge has colours, and in a Super Game Boy it has colours and a frame on the television. It has the same 30 mazes, the same rules and the same pace as the original.
+
+<img src="../docs/images/gameboy.png" width="100%" alt="The title screen, where snakes spell the name of the game above a castle and the moon. Maze 20 in the library, with a long snake about to eat an apple. Maze 21 in front of a large clock, with all apples eaten and the exit open.">
 
 <img src="../docs/images/gameboy-color.png" width="100%" alt="The same three pictures on a Game Boy Color: green snakes in a blue night, brown bookshelves with light walls in front of them, and a golden clock.">
 
-[`SnakeByte.gb`](SnakeByte.gb) is the cartridge, for all three. It is tested in the emulators SameBoy, Gambatte and mGBA. It is written for the real machines too, but has not been tried on one yet.
+## Play
 
-To play it on a Mac, `brew install --cask sameboy` and open the file. On the keyboard the pad is the arrow keys, A and B are <kbd>X</kbd> and <kbd>Z</kbd>, START is <kbd>Enter</kbd> and SELECT is <kbd>Backspace</kbd>. Under *Emulation*, *Emulated Model* you choose the console.
+You are a snake in a maze. Eat ten apples, and an exit opens at the top. Every apple makes you longer, and you must not run into a wall or into yourself. If you take too long, three more apples appear. You have three lives, and get another one for every maze you finish.
+
+After maze 30 it starts again at the next stage, which is faster. There are four. The points for an apple go up with the maze and the stage, and there is a bonus for a maze without a crash.
 
 | Button | What it does |
 |---|---|
-| START | Starts the game. While you play: pause |
-| Pad | Steer |
-| A and B | Turn right and left, seen from the snake |
+| Pad | Steer, and choose the music |
+| B and A | Turn left and right, seen from the snake. Two quick presses make a tight U-turn |
+| START | From the title: choose the music. Once more: start the game. In the game: pause |
 | SELECT + right, SELECT + up, SELECT + START | Next maze, next stage, end the game |
 | A + B + SELECT + START | Back to the title, as in many games of the time |
 
 If you leave the title alone, it shows the instructions, a game that plays itself, and the high scores. Those are kept in the battery memory of the cartridge, together with your choice of music.
+
+### On a computer
+
+Download [SnakeByte.gb](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.gb), 128 KB, and open it in an emulator. It is tested in three that are free: [SameBoy](https://sameboy.github.io) for Mac and Windows, [mGBA](https://mgba.io) for Windows, Mac and Linux, and Gambatte, which is a core for [RetroArch](https://www.retroarch.com). Gambatte has no Super Game Boy. On a Mac this installs SameBoy:
+
+```sh
+brew install --cask sameboy
+```
+
+In SameBoy the pad is the arrow keys, A and B are <kbd>X</kbd> and <kbd>Z</kbd>, START is <kbd>Enter</kbd> and SELECT is <kbd>Backspace</kbd>. On a Mac you choose between the three consoles under *Emulation*, *Emulated Model*.
+
+### On a real Game Boy
+
+The game is written for the real machines, but **it has not been tried on one yet**. If you have a cartridge that takes files from a memory card, this is what it may ask about: 128 KB with an MBC1 chip and 8 KB of battery memory. If you try it, [please tell me how it went](https://github.com/follesoe/SnakeByte/issues).
 
 ## The castle
 
@@ -55,30 +81,34 @@ The title has the first bars of Bach's *Toccata in D minor* and then *The Old Ca
 
 Each part of the castle has its own key and its own sound. The music gets a little faster with every stage, and a lot faster when the time is running out. The notes are the same as in the [Mega Drive version](../megadrive/README.md#the-music), in [`score.js`](../megadrive/tools/score.js). Bach wrote his fugue for four voices, and there are three here beside the drums. So the bass takes the lowest voice, and the second voice always the one of the others that has more to say.
 
-## How it fits
+## What the Game Boy does for it
 
 A Game Boy shows 160 × 144 dots and the original has 30 × 24 cells beside its panel. A cell here is 4 × 5 dots, so the whole maze is on the screen and there are 40 dots left for the panel. The cells are a little taller than wide, as they are on the Apricot.
 
+### The Game Boy
+
 | The hardware | What it is used for |
 |---|---|
-| 256 tiles for each picture | They are not enough: every place in the field has its own tile, 240 of them, and then there are walls, panel and sprites. So the meaning of the tile numbers is changed on the way down the screen, by an interrupt between the lines |
-| 1,140 steps of the processor in which the screen can be changed | The game draws in ordinary memory and puts what has changed in a queue. The queue is emptied with the stack pointer, the fastest way there is. That is enough for four lines of the field in every picture, which is the speed of the camera |
+| Tiles | A picture is made of up to 256 different ones, and that is not enough. The field alone takes 240, one for every place in it, and then there are the walls, the panel and the sprites. So an interrupt between the lines changes what the numbers of the tiles mean, on the way down the screen |
+| The time between two pictures | The screen can only be changed then, and that is 1,140 steps of the processor. The game draws in ordinary memory and puts what has changed in a queue. The queue is emptied with the stack pointer, the fastest way there is. That is enough for four lines of the field in every picture, which is the speed of the camera |
 | The background | The mazes. The next one is written into it above the screen, while the camera is on its way. In the ending it is one tall picture that the screen moves up on, and the snake grows on it tile by tile |
 | The window | The panel, which stays where it is |
-| Sprites | The head glides from cell to cell instead of jumping. Apples that sparkle, crumbs, points and large letters. In the ending they can be behind the tower, because that is never black |
+| Sprites | The head, which glides from cell to cell instead of jumping. Apples that sparkle, crumbs, points and large letters. In the ending they can be behind the tower, because that is never black |
 | Scrolling line by line | The snakes on the title wriggle until they lie still |
-| Two square voices, a wave and noise | Melody, chords or second voice, bass and drums. The effects borrow the second voice and the noise |
-| The switch in the cartridge | It has 128 KB, and the processor sees only 32 KB at a time. The rooms of the castle have a part of the cartridge, the notes and the ending another one, and there are three more for the title and the colours. They are switched in for a moment when they are needed |
+| Four voices | Two square waves play the melody and the chords or a second voice, the third voice the bass, and the noise the drums. The effects borrow the second voice and the noise |
+| The switch in the cartridge | The processor sees only 32 KB at a time, and the cartridge has 128. The rooms of the castle, the notes, the pictures and the colours are switched in for a moment when they are needed |
 | The timer | Keeps the beat while the screen is off |
 
-The other two consoles leave a mark in the processor when they start, and that is how the game knows them.
+### The other two consoles
+
+They leave a mark in the processor when they start, and that is how the game knows them.
 
 | The colours | What they are used for |
 |---|---|
-| Game Boy Color: eight palettes for the tiles | Three for the room, one for the floors between the mazes and four for the panel. Which one a tile has is in the second half of the video memory. Between two parts of the castle there are eight steps from one set to the next |
-| Game Boy Color: eight palettes for the sprites | The head, the points, the bats and the apples. A red apple is a sprite in front of a green one |
-| Super Game Boy: four palettes for places on the screen | Three for the room and one for the panel. While the screen moves up, the rooms have to do with one. The game sends its orders over the lines that the buttons are read with, bit by bit |
-| Super Game Boy: the frame | 64 tiles and a map. The console reads them from the screen, which stands still for that moment |
+| Game Boy Color, tiles | Eight palettes: three for the room, one for the floors between the mazes and four for the panel. Which one a tile has is in the second half of the video memory. Between two parts of the castle there are eight steps from one set to the next |
+| Game Boy Color, sprites | Eight more, for the head, the points, the bats and the apples. A red apple is a sprite in front of a green one |
+| Super Game Boy, colours | Four palettes for places on the screen: three for the room and one for the panel. While the screen moves up, the rooms have to do with one. The game sends its orders over the lines that the buttons are read with, bit by bit |
+| Super Game Boy, frame | 64 tiles and a map. The console reads them from the screen, which stands still for that moment |
 
 ## How close is it?
 
@@ -134,6 +164,14 @@ make console CORE=path/to/mgba_libretro.dylib MODELS=super
 | [`compose.js`](tools/compose.js) | Who plays which notes, and makes `tune.c` and `notes.c` |
 | [`record-demo.js`](../megadrive/tools/record-demo.js) | Plays the demo on the original, and makes `demo.c` |
 
+## The box and the label
+
+The cartridge has a box and a label in the style of the European Game Boy games, [ready to print](../boxart/README.md).
+
+<a href="../boxart/README.md"><img src="../docs/images/gameboy-cover.jpg" width="100%" alt="The back with one picture from each of the three consoles and texts in English, German, French and Norwegian, one side, and the front with GAME BOY in purple on a silver band."></a>
+
 ## Rights
 
 This version is © 2026 Claude & Jonas Follesoe, under the [MIT licence](../LICENSE). The rules, the mazes and the texts come from the program that Roland Jakobs wrote in 1983, which was a version of [an older game](../README.md#the-other-snake-byte) itself. [What applies to the original](../README.md#rights) still applies to those. The music by Bach, Mussorgsky, Chopin and Grieg belongs to everybody.
+
+This is homebrew, made for fun. Game Boy, Game Boy Color and Super Game Boy are trademarks of Nintendo, who have nothing to do with it.

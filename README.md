@@ -9,15 +9,25 @@ Original program, green screen and all.
 
 <a href="https://follesoe.github.io/SnakeByte/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/play-button-dark.svg"><img src="docs/images/play-button-light.svg" width="300" alt="Play in your browser"></picture></a>
 
+Now also as a cartridge for the [SEGA Mega Drive](megadrive/README.md) and the [Game Boy](gameboy/README.md)
+
 </div>
 
 Snake-Byte was written in Pascal by **Roland Jakobs** in 1983, and was passed around on disks for the Sirius 1 and the Apricot PC. What you play here is his original program. It runs on an emulated 8086 at the speed of the real machine, with a simulation of the old monitor on top.
 
 I also had a look inside the program, and found a few surprises there. My favourite is [the plum he never used](#the-plum-he-never-used).
 
-<div align="center">
-<img src="docs/images/play.gif" width="760" alt="Fourteen seconds of play in maze 19: a long snake winds through nested walls, eats the last apples, and the exit opens at the top.">
-</div>
+## Three ways to play it
+
+<a href="#for-the-mega-drive-and-the-game-boy"><img src="docs/images/boxes.jpg" width="100%" alt="Two game boxes in the style of around 1990, with their cartridges. On the Mega Drive box a green snake hisses in a stone maze below a castle and a full moon. On the Game Boy box it winds around a tower."></a>
+
+| | What it is | Play |
+|---|---|---|
+| **Apricot PC** | The original program from 1983, on an emulated computer with its green screen | [In your browser](https://follesoe.github.io/SnakeByte/), or read [how to play](#play) |
+| **SEGA Mega Drive**, or Genesis | The same mazes, rules and pace in a castle by moonlight, with 16-bit graphics and music | [SnakeByte.bin](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.bin), 256 KB. [How to play](megadrive/README.md#play) |
+| **Game Boy**, Color and Super | The same castle in four shades of green, or in colour, from one cartridge | [SnakeByte.gb](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.gb), 128 KB. [How to play](gameboy/README.md#play) |
+
+The cartridges run in any good emulator. They are made for the real consoles too, but have not been tried on one yet.
 
 ## Why I made this
 
@@ -33,7 +43,7 @@ I often think back to that computer and that game. It took some detective work j
 
 ## Play
 
-Type `SNAKE` at the DOS prompt and press <kbd>Enter</kbd>. Eat ten apples, then leave through the gap in the top wall. If you take too long, three more apples appear.
+Type `SNAKE` at the DOS prompt and press <kbd>Enter</kbd>. Eat ten apples, then leave through the gap in the top wall. If you take too long, three more apples appear. You have three lives, and get another one for every maze you finish.
 
 | Keys | What they do |
 |---|---|
@@ -44,6 +54,10 @@ Type `SNAKE` at the DOS prompt and press <kbd>Enter</kbd>. Eat ten apples, then 
 | <kbd>Esc</kbd> | Settings |
 
 On a phone, tap to start and swipe to steer.
+
+<div align="center">
+<img src="docs/images/play.gif" width="760" alt="Fourteen seconds of play in maze 19: a long snake winds through nested walls, eats the last apples, and the exit opens at the top.">
+</div>
 
 <table>
 <tr>
@@ -58,18 +72,17 @@ On a phone, tap to start and swipe to steer.
 
 ## For the Mega Drive and the Game Boy
 
-The other machine of my childhood was a SEGA Mega Drive, so there is a version for that one too, and one for the Game Boy. They have the same 30 mazes, the same rules and the same pace, but new pictures, and music.
+The other machine of my childhood was a SEGA Mega Drive, so there is a version for that one too, and one for the Game Boy. They have the same 30 mazes, the same rules and the same pace, but everything you see is new. The mazes have become the floors of a castle, and you climb it from the gate to the moon above the roof. There is music by Bach, Grieg, Mussorgsky and Chopin, and one piece written for the game.
 
-<a href="megadrive/README.md"><img src="docs/images/megadrive.png" width="100%" alt="The title screen on a Mega Drive, where snakes spell the name in front of a castle in the moonlight, and a maze in the chapel of the castle."></a>
+**[On the Mega Drive](megadrive/README.md)** the clouds drift past the moon, and each part of the castle has its own colours and instruments.
+
+<a href="megadrive/README.md"><img src="docs/images/megadrive.png" width="100%" alt="The title screen on a Mega Drive, where snakes spell the name in front of a castle in the moonlight, and maze 11 in the chapel of the castle."></a>
+
+**[On the Game Boy](gameboy/README.md)** one cartridge fits three consoles: dark walls in light rooms on the first one, and a dark castle in colour on a Game Boy Color and a Super Game Boy.
 
 <a href="gameboy/README.md"><img src="docs/images/gameboy-color.png" width="100%" alt="The title screen and two mazes on a Game Boy Color: green snakes in front of a castle, bookshelves and a large clock."></a>
 
-| Download | Made for | How to play |
-|---|---|---|
-| [SnakeByte.bin](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.bin), 256 KB | SEGA Mega Drive, also known as the Genesis | [megadrive/](megadrive/README.md) |
-| [SnakeByte.gb](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.gb), 128 KB | Game Boy, Game Boy Color and Super Game Boy | [gameboy/](gameboy/README.md) |
-
-Open them in an emulator. They are made for the real consoles too, but have not been tried on one yet.
+If you would like them on your shelf, there are [boxes and labels to print](boxart/README.md).
 
 ## The machine
 
@@ -206,6 +219,7 @@ The tests run the original program and check most of the claims in this README, 
 | [`tools/`](tools) | The autopilot that plays the game, and the scripts behind the pictures |
 | [`megadrive/`](megadrive) | [The same game for the SEGA Mega Drive](megadrive/README.md) |
 | [`gameboy/`](gameboy) | [The same game for the Game Boy](gameboy/README.md), with colours on a Game Boy Color and a Super Game Boy |
+| [`boxart/`](boxart) | [Boxes and labels](boxart/README.md) for both cartridges, ready to print |
 | [`docs/`](docs) | [Details about the program](docs/inside-the-program.md) and [references](docs/references.md) |
 
 Every push to `main` runs the tests. They also play all 30 mazes on both cartridges, on four emulated consoles, and compare every step with the original. If all is well, `site/` is published to GitHub Pages. The cartridges in it are links to the ones in the folders of the consoles.

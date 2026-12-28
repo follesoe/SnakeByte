@@ -1,21 +1,47 @@
+<div align="center">
+
+<img src="../docs/images/megadrive-box.jpg" width="760" alt="A Mega Drive box in black with fine lines, and its cartridge. A green snake hisses in a stone maze below a castle and a full moon.">
+
 # Snake-Byte for the SEGA Mega Drive
 
-The other machine of my childhood was the Mega Drive. This is Snake-Byte made for it: the same 30 mazes, the same rules and the same pace, but with the colours, sprites and music of a 16-bit console.
+**30 mazes from 1983, in a castle by moonlight.**
+
+[Download the cartridge](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.bin) · [Print the box and the label](../boxart/README.md) · [Play the original in your browser](https://follesoe.github.io/SnakeByte/)
+
+</div>
+
+The other machine of my childhood was the Mega Drive. This is [Snake-Byte](../README.md) made for it: the same 30 mazes, the same rules and the same pace, but with the colours, sprites and music of a 16-bit console. In North America it is called the Genesis, and the cartridge is for that one too.
 
 <img src="../docs/images/megadrive.png" width="100%" alt="The title screen, where snakes spell the name of the game in front of a castle in the moonlight. Beside it maze 11 in the chapel, with a long green snake on its way to the exit.">
 
-[`SnakeByte.bin`](SnakeByte.bin) is the cartridge, 256 KB. It is tested in two emulators, Genesis Plus GX and PicoDrive, as a PAL and as an NTSC console. It is written for the real machine too, but has not been tried on one yet.
+## Play
 
-To play it on a Mac, `brew install --cask retroarch-metal`, get the core "Genesis Plus GX" from its Online Updater, and open the file. On the keyboard the pad is the arrow keys, A, B and C are <kbd>A</kbd>, <kbd>Z</kbd> and <kbd>X</kbd>, and START is <kbd>Enter</kbd>.
+You are a snake in a maze. Eat ten apples, and an exit opens at the top. Every apple makes you longer, and you must not run into a wall or into yourself. If you take too long, three more apples appear. You have three lives, and get another one for every maze you finish.
+
+After maze 30 it starts again at the next stage, which is faster. There are four. The points for an apple go up with the maze and the stage, and there is a bonus for a maze without a crash.
 
 | Button | What it does |
 |---|---|
-| START | From the title: choose the music. Once more: start the game. In the game: pause |
 | Pad | Steer, and choose the music |
-| A and C | Turn left and right, seen from the snake |
+| A and C | Turn left and right, seen from the snake. Two quick presses make a tight U-turn |
+| START | From the title: choose the music. Once more: start the game. In the game: pause |
 | B + right, B + up, B + START | Next maze, next stage, end the game |
 
 If you leave the title alone, it shows the instructions, a game that plays itself, and the high scores. Those are kept in the battery memory of the cartridge.
+
+### On a computer
+
+Download [SnakeByte.bin](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.bin), 256 KB, and open it in an emulator. It is tested in Genesis Plus GX and PicoDrive, as a European and as an American console. Both are in [RetroArch](https://www.retroarch.com), which is free for Windows, Mac and Linux: get the core "Genesis Plus GX" from its Online Updater, and load the file with that. On a Mac this installs it:
+
+```sh
+brew install --cask retroarch-metal
+```
+
+In RetroArch the pad is the arrow keys, A, B and C are <kbd>A</kbd>, <kbd>Z</kbd> and <kbd>X</kbd>, and START is <kbd>Enter</kbd>. If the snake suddenly races off, you have pressed <kbd>Space</kbd>, which is fast forward there. Press it again.
+
+### On a real Mega Drive
+
+The game is written for the real machine, but **it has not been tried on one yet**. If you have a cartridge that takes files from a memory card, this is what it may ask about: 256 KB without any switching of banks, made for all regions and for 50 and 60 Hz, with 8 KB of battery memory at 200001 to 203FFF, on the odd addresses. If you try it, [please tell me how it went](https://github.com/follesoe/SnakeByte/issues).
 
 ## The castle
 
@@ -76,12 +102,12 @@ Two tests compare the result with the original, and one tries what is around the
 | Test | What it does | Result |
 |---|---|---|
 | [`rules.test.js`](test/rules.test.js) | Plays the same keys in both programs and compares everything after every step: the snake, the field, the points, the time and where the apples land. All 30 mazes, all four stages, and 24 careless games until the last life is lost | The same |
-| [`play_in_console.py`](test/play_in_console.py) | Plays all 30 mazes on the finished ROM by pressing buttons on an emulated console, PAL and NTSC, and leaves maze 30 through the ending. Compares the state after every step, every pixel of the walls and apples in each new maze, and the time it takes | The same steps, and every wall and apple in its place. A maze takes as long as on the Apricot, to within 0.6 %. More than 1 % is a failure |
+| [`play_in_console.py`](test/play_in_console.py) | Plays all 30 mazes on the finished ROM by pressing buttons on an emulated console, PAL and NTSC, and leaves maze 30 through the ending. Compares the state after every step, every pixel of the walls and apples in each new maze, and the time it takes | 12,818 steps and 495 pictures on each console, all the same. A maze takes as long as on the Apricot, to within 0.6 %. More than 1 % is a failure |
 | [`screens_in_console.py`](test/screens_in_console.py) | The demo, and that nobody gets to the ending by skipping | As they should be |
 
 GitHub runs them on every push too, with the cartridge as it is in this folder.
 
-At the highest speeds a step is sometimes over between two pictures, so the second test can't look at it. That is about one step in 75, and the next one has to be right all the same.
+At the highest speeds a step can be over between two pictures, so that the second test can't look at it. That happens to 8 of the 12,818 steps at 50 Hz and to none at 60, and the next one has to be right all the same.
 
 The demo is a recording of the original. The console gets the same keys, and the same things happen.
 
@@ -130,8 +156,16 @@ No SDK is needed. `make` also writes `SnakeByte.sym`, which tells the tests wher
 | [`extract.js`](tools/extract.js) | Gets the mazes, and makes `mazes.c` |
 | [`record-demo.js`](tools/record-demo.js) | Plays the demo on the original, for the Game Boy too, and makes `demo.c` |
 
+## The box and the label
+
+The cartridge has a cover and a label in the style of the first European Mega Drive games, [ready to print](../boxart/README.md).
+
+<a href="../boxart/README.md"><img src="../docs/images/megadrive-cover.jpg" width="100%" alt="The whole cover, unfolded: the back with four pictures of the game and texts in English, German, French and Norwegian, the spine, and the front."></a>
+
 ## Rights
 
 This version is © 2026 Claude & Jonas Follesoe, under the [MIT licence](../LICENSE). The rules, the mazes and the texts come from the program that Roland Jakobs wrote in 1983, which was a version of [an older game](../README.md#the-other-snake-byte) itself. [What applies to the original](../README.md#rights) still applies to those.
 
 The composers have all been dead for more than a hundred years, so their music belongs to everybody. The arrangements are made for this game. The notes of the fugue and of *The Old Castle* were compared with the free scores of the [Mutopia Project](https://www.mutopiaproject.org).
+
+This is homebrew, made for fun. Mega Drive and Genesis are trademarks of SEGA, who have nothing to do with it.
