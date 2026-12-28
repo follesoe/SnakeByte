@@ -174,9 +174,23 @@ function showMenu(open) {
   focusScreen();
 }
 
+// --- The versions for the consoles ---------------------------------------------------------------------------
+
+const cartridges = element('cartridges');
+
+element('consoles').addEventListener('click', () => {
+  showMenu(false);
+  computer.pause(performance.now());
+  cartridges.showModal();
+});
+cartridges.addEventListener('close', () => {
+  computer.resume();
+  focusScreen();
+});
+
 // --- Input ---------------------------------------------------------------------------------------------------
 
-listenToKeyboard({ computer, menu, showMenu, ruler, settings });
+listenToKeyboard({ computer, menu, showMenu, ruler, cartridges, settings });
 listenToPointer({ computer, menu, tube, nameField: element('name') });
 menuButton.addEventListener('click', () => showMenu(!menu.open));
 element('smaller').addEventListener('click', () => ruler.resize(-RULER_STEP));

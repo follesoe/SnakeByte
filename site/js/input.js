@@ -22,9 +22,10 @@ function characterCode({ key, ctrlKey }) {
  * @param {Menu} page.menu
  * @param {(open: boolean) => void} page.showMenu
  * @param {{open: boolean, key: (event) => void}} page.ruler the size measuring card
+ * @param {HTMLDialogElement} page.cartridges handles its own keys
  * @param {{repeat: number}} page.settings
  */
-export function listenToKeyboard({ computer, menu, showMenu, ruler, settings }) {
+export function listenToKeyboard({ computer, menu, showMenu, ruler, cartridges, settings }) {
   let held = '';
   let timer = 0;
 
@@ -35,7 +36,7 @@ export function listenToKeyboard({ computer, menu, showMenu, ruler, settings }) 
 
   addEventListener('keydown', (event) => {
     const { key, code, target, timeStamp } = event;
-    if (event.metaKey || event.altKey || key === 'Tab') return;
+    if (event.metaKey || event.altKey || key === 'Tab' || cartridges.open) return;
     if (ruler.open) {
       ruler.key(event);
       return;
@@ -103,7 +104,7 @@ export function listenToPointer({ computer, menu, tube, nameField }) {
   };
 
   addEventListener('pointerdown', (event) => {
-    if (event.target.closest('button, #ruler')) return;
+    if (event.target.closest('button, #ruler, #cartridges')) return;
     if (menu.open) menu.press(...cell(event));
     else if (event.pointerType !== 'mouse') {
       start = [event.clientX, event.clientY];

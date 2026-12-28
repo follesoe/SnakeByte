@@ -26,6 +26,7 @@
       tabindex="0"
       aria-label="Snake-Byte on a green computer screen. Type SNAKE and press Enter to play. Escape opens the settings."
     ></canvas>
+    <button id="consoles">GAME BOY &amp; MEGA DRIVE</button>
     <button id="menu">MENU</button>
     <div id="ruler" role="dialog" aria-label="Measure the screen size" hidden>
       <p>Hold a bank card flat against the screen. Change the frame until it is exactly as large as the card.</p>
@@ -36,6 +37,40 @@
         <button id="done">Done</button>
       </span>
     </div>
+    <dialog id="cartridges" aria-labelledby="cartridges-title" closedby="any">
+      <h1 id="cartridges-title">Snake-Byte for two consoles</h1>
+      <p>The same 30 mazes, rules and pace, with new pictures, and with music.</p>
+      <ul>
+        <li>
+          <img
+            src="cartridges/gameboy.png"
+            width="320"
+            height="288"
+            loading="lazy"
+            alt="The title screen on a Game Boy Color: green snakes spell the name above a castle and a full moon"
+          />
+          <h2>Game Boy</h2>
+          <p>With colours on a Game Boy Color and a Super Game Boy</p>
+          <a class="button" href="cartridges/SnakeByte.gb" download>Download, 128 KB</a>
+          <a href="https://github.com/follesoe/SnakeByte/tree/main/gameboy#readme">How to play</a>
+        </li>
+        <li>
+          <img
+            src="cartridges/megadrive.png"
+            width="411"
+            height="288"
+            loading="lazy"
+            alt="The title screen on a Mega Drive: snakes spell the name in front of a castle behind two pointed windows"
+          />
+          <h2>SEGA Mega Drive</h2>
+          <p>Also known as the Genesis</p>
+          <a class="button" href="cartridges/SnakeByte.bin" download>Download, 256 KB</a>
+          <a href="https://github.com/follesoe/SnakeByte/tree/main/megadrive#readme">How to play</a>
+        </li>
+      </ul>
+      <p>Open the file in an emulator. It is made for the real console too, but not tried on one yet.</p>
+      <form method="dialog"><button>Back to the Apricot</button></form>
+    </dialog>
     <input id="name" autocomplete="off" autocapitalize="characters" aria-label="Type into the game" tabindex="-1" />
     <noscript>Snake-Byte needs JavaScript: it runs the original program in an emulator.</noscript>
   </body>

@@ -51,7 +51,8 @@ body {
   border-radius: 7% / 9%;
 }
 
-button {
+button,
+.button {
   min-width: 44px;
   min-height: 44px;
   padding: 4px 16px;
@@ -62,7 +63,8 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+button:hover,
+.button:hover {
   background: var(--green);
   color: #000;
 }
@@ -72,9 +74,9 @@ button:hover {
   outline-offset: 3px;
 }
 
-#menu {
+#menu,
+#consoles {
   position: fixed;
-  right: 14px;
   bottom: 14px;
   border-color: transparent;
   background: none;
@@ -83,12 +85,28 @@ button:hover {
   transition: opacity 0.4s;
 }
 
-.quiet #menu {
+#menu {
+  right: 14px;
+}
+
+#consoles {
+  left: 14px;
+  text-align: left;
+}
+
+/* on two lines, to stay beside the picture */
+@media (orientation: landscape) {
+  #consoles {
+    width: min-content;
+    min-width: 6.2em;
+  }
+}
+
+.quiet :is(#menu, #consoles) {
   opacity: 0.22;
 }
 
-#menu:hover,
-#menu:focus-visible {
+:is(#menu, #consoles):is(:hover, :focus-visible) {
   border-color: currentColor;
   color: var(--green);
   opacity: 1;
@@ -118,6 +136,75 @@ button:hover {
   aspect-ratio: 85.6 / 54;
   border: 2px dashed currentColor;
   border-radius: calc(var(--card) * 0.037);
+}
+
+#cartridges {
+  width: min(900px, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  border: 2px solid currentColor;
+  background: #000;
+  color: inherit;
+  text-align: center;
+}
+
+#cartridges::backdrop {
+  background: #000000d9;
+}
+
+#cartridges :is(h1, h2, p) {
+  margin: 0;
+  font: inherit;
+  text-wrap: balance;
+}
+
+#cartridges :is(h1, h2) {
+  color: #d5ffdf;
+}
+
+#cartridges ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 32px 24px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+#cartridges li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#cartridges img {
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+#cartridges li p {
+  flex: 1;
+}
+
+#cartridges a {
+  color: inherit;
+}
+
+#cartridges .button {
+  text-decoration: none;
+}
+
+#cartridges .button:hover {
+  color: #000;
+}
+
+#cartridges form {
+  margin-top: 24px;
 }
 
 /* invisible, but able to call up a phone's keyboard */

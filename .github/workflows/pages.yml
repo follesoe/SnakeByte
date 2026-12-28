@@ -18,9 +18,46 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+      - name: The rules of the console versions, side by side with the original
+        run: make -C megadrive test && make -C gameboy test
+
+  cartridges:
+    name: ${{ matrix.console }}
+    # the first Ubuntu with a package for SameBoy
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - console: Mega Drive
+            folder: megadrive
+            package: libretro-genesisplusgx
+            core: genesis_plus_gx
+          - console: Game Boy and Game Boy Color
+            folder: gameboy
+            package: libretro-gambatte
+            core: gambatte
+            models: MODELS="gameboy color"
+          # Not for the other two: in this package the imitation of bouncing buttons can't be switched off
+          - console: Super Game Boy
+            folder: gameboy
+            package: libretro-sameboy
+            core: sameboy
+            models: MODELS=super
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install the emulator
+        run: sudo apt-get update && sudo apt-get install --yes ${{ matrix.package }}
+      - name: Play all 30 mazes on the cartridge
+        run: >
+          make -C ${{ matrix.folder }} console ${{ matrix.models }}
+          CORE=/usr/lib/x86_64-linux-gnu/libretro/${{ matrix.core }}_libretro.so
 
   publish:
-    needs: test
+    needs: [test, cartridges]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
