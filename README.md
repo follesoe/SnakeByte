@@ -9,7 +9,7 @@ Original program, green screen and all.
 
 <a href="https://follesoe.github.io/SnakeByte/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/play-button-dark.svg"><img src="docs/images/play-button-light.svg" width="300" alt="Play in your browser"></picture></a>
 
-Now also as a cartridge for the [SEGA Mega Drive](megadrive/README.md) and the [Game Boy](gameboy/README.md), and in 3D for the [Xbox](xbox/README.md)
+Now also as a cartridge for the [SEGA Mega Drive](megadrive/README.md) and the [Game Boy](gameboy/README.md), in 3D for the [Xbox](xbox/README.md), and as [Snake Summit](apple/README.md) for iPhone, iPad, Mac, Apple TV and Vision Pro
 
 </div>
 
@@ -17,7 +17,7 @@ Snake-Byte was written in Pascal by **Roland Jakobs** in 1983, and was passed ar
 
 I also had a look inside the program, and found a few surprises there. My favourite is [the plum he never used](#the-plum-he-never-used).
 
-## Four ways to play it
+## Five ways to play it
 
 <a href="#for-the-mega-drive-the-game-boy-and-the-xbox"><img src="docs/images/boxes.jpg" width="100%" alt="Two game boxes in the style of around 1990, with their cartridges. On the Mega Drive box a green snake hisses in a stone maze below a castle and a full moon. On the Game Boy box it winds around a tower."></a>
 
@@ -27,6 +27,7 @@ I also had a look inside the program, and found a few surprises there. My favour
 | **SEGA Mega Drive**, or Genesis | The same mazes, rules and pace in a castle by moonlight, with 16-bit graphics and music | [SnakeByte.bin](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.bin), 256 KB. [How to play](megadrive/README.md#play) |
 | **Game Boy**, Color and Super | The same castle in four shades of green, or in colour, from one cartridge | [SnakeByte.gb](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.gb), 128 KB. [How to play](gameboy/README.md#play) |
 | **Xbox**, the first one | The castle in 3D, with moonlight, shadows and a metal band | [Build the disc](xbox/README.md#build-it) yourself. [How to play](xbox/README.md#play) |
+| **iPhone, iPad, Mac**, Apple TV and Vision Pro | *Snake Summit*: a mountain of blocks in the sun, with ten worlds, in one app | [Build the app](apple/README.md#build-it) yourself. [How to play](apple/README.md#play) |
 
 The cartridges run in any good emulator, and the disc in [xemu](https://xemu.app). They are made for the real consoles too, but have not been tried on one yet.
 
@@ -88,6 +89,14 @@ The other machine of my childhood was a SEGA Mega Drive, so there is a version f
 <a href="xbox/README.md"><img src="docs/images/xbox.jpg" width="100%" alt="The title on the Xbox with a castle in front of the moon, a maze seen from the tower, a long snake up close, and the end of the climb."></a>
 
 If you would like them on your shelf, there are [boxes, covers and labels to print](boxart/README.md).
+
+## For iPhone, iPad, Mac, Apple TV and Vision Pro
+
+The newest one is for the machines around me today, and has a name of its own: *Snake Summit*. It is one app in Swift, with the same 30 mazes. They lead up a mountain of blocks with [ten worlds](apple/README.md#ten-worlds), from a green meadow past an island, a volcano and a cave of crystals to a castle at night.
+
+<a href="apple/README.md"><img src="docs/images/apple.jpg" width="100%" alt="Six pictures of the game: the title, with a mountain of blocks and a castle on its top, and mazes on a beach, between tulips, between streams of lava, in the snow and at night."></a>
+
+On a phone you swipe, on an iPhone Duo the numbers get a half of their own when it is [half open](apple/README.md#on-iphone-duo), on a television you use the remote, and on Vision Pro the maze stands in your living room. [Two can play](apple/README.md#two-players) against each other: in the same maze, side by side, or each for the high score.
 
 ## The machine
 
@@ -225,6 +234,7 @@ The tests run the original program and check most of the claims in this README, 
 | [`megadrive/`](megadrive) | [The same game for the SEGA Mega Drive](megadrive/README.md) |
 | [`gameboy/`](gameboy) | [The same game for the Game Boy](gameboy/README.md), with colours on a Game Boy Color and a Super Game Boy |
 | [`xbox/`](xbox) | [The same game for the Xbox](xbox/README.md), in 3D |
+| [`apple/`](apple) | [Snake Summit](apple/README.md), the game for iPhone, iPad, Mac, Apple TV and Vision Pro, in Swift |
 | [`boxart/`](boxart) | [Boxes, covers and labels](boxart/README.md) for all three consoles, ready to print |
 | [`docs/`](docs) | [Details about the program](docs/inside-the-program.md) and [references](docs/references.md) |
 
