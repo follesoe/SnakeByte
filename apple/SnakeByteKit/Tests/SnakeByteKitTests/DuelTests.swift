@@ -84,8 +84,8 @@ private extension Arena {
         #expect(duel.arenas.count == 2 && duel.arenas[0].apples.map(\.cell) == duel.arenas[1].apples.map(\.cell))
         // the second one sets off much later
         for i in 0..<20000 where !duel.isDecided {
-            if i % 3 == 0 { duel.steer(0, pilot.way(for: 0, in: duel.arenas[0])) }
-            if i > 600, i % 3 == 0 { duel.steer(1, pilot.way(for: 0, in: duel.arenas[1])) }
+            if i % 3 == 0 { duel.steer(0, Key(pilot.way(for: 0, in: duel.arenas[0]))) }
+            if i > 600, i % 3 == 0 { duel.steer(1, Key(pilot.way(for: 0, in: duel.arenas[1]))) }
             duel.frame(picture)
             for (j, arena) in duel.arenas.enumerated() { for apple in arena.apples { places[j][apple.id] = apple.cell } }
         }
@@ -108,7 +108,7 @@ private extension Arena {
             var arena = Arena(maze: 1, doors: goal == .apples ? [.below, .above] : [.below], goal: goal, seed: 3)
             let pilot = Pilot()
             for i in 0..<6000 where arena.snakes[0].eaten < 3 && !arena.isOver {
-                if i % 3 == 0 { for number in arena.snakes.indices { arena.steer(number, pilot.way(for: number, in: arena)) } }
+                if i % 3 == 0 { for number in arena.snakes.indices { arena.steer(number, Key(pilot.way(for: number, in: arena))) } }
                 arena.frame(picture)
             }
             guard arena.snakes[0].eaten == 3 else { continue }
@@ -121,7 +121,7 @@ private extension Arena {
             #expect(arena.wait { $0.snakes[0].phase == .crawling })
             let eaten = arena.snakes[0].eaten
             for i in 0..<2400 where arena.snakes[0].trail.head < 34 && arena.snakes[0].phase == .crawling && !arena.isOver {
-                if i % 3 == 0 { arena.steer(0, pilot.way(for: 0, in: arena)) }
+                if i % 3 == 0 { arena.steer(0, Key(pilot.way(for: 0, in: arena))) }
                 arena.frame(picture)
             }
             let snake = arena.snakes[0]
@@ -161,7 +161,7 @@ private extension Arena {
         var isTaken = false
         for i in 0..<30000 where !arena.isOver {
             // the first one stays near the door of the other one, which only runs into walls
-            if i % 3 == 0 { arena.steer(0, pilot.way(for: 0, in: arena)) }
+            if i % 3 == 0 { arena.steer(0, Key(pilot.way(for: 0, in: arena))) }
             let before = arena.snakes[1]
             arena.frame(picture)
             if before.phase == .waiting, arena.snakes[1].phase == .crawling {
@@ -181,7 +181,7 @@ private extension Arena {
             for _ in 0..<420 {
                 let before = arena.snakes
                 arena.frame(picture)
-                while let next = plan.first, arena.clock > next.at { arena.steer(next.snake, next.to); plan.removeFirst() }
+                while let next = plan.first, arena.clock > next.at { arena.steer(next.snake, Key(next.to)); plan.removeFirst() }
                 guard before[0].phase == .waiting, before[1].phase == .crawling, arena.snakes[1].phase == .crashed, before[1].head.next(.down) == Maze.entrance else { continue }
                 times += 1
                 #expect(arena.snakes[0].phase == .waiting && arena.snakes[0].eaten == before[0].eaten)
@@ -219,7 +219,7 @@ private extension Arena {
                 // round and round in the middle
                 for i in arena.snakes.indices where arena.snakes[i].trail.head > 4 + 4 * i {
                     let head = arena.snakes[i].head, ahead = head.next(arena.heading(i)).next(arena.heading(i))
-                    if arena[ahead] != .empty || arena.snakes[i].trail.head % 5 == 0 { arena.steer(i, arena.heading(i).toLeft) }
+                    if arena[ahead] != .empty || arena.snakes[i].trail.head % 5 == 0 { arena.steer(i, .turnLeft) }
                 }
                 arena.frame(picture)
                 isLate = arena.takeNews().contains(.tooLate)

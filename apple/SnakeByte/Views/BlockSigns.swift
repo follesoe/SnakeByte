@@ -245,3 +245,37 @@ struct BlockApples: View {
         .accessibilityHidden(true)
     }
 }
+
+/// The head of a snake from the front, with its tongue out: how many lives there are left
+struct SnakeHead: View {
+    var player = 0
+    /// Of the number beside it. The head is larger, but takes no more room than that.
+    let size: CGFloat
+    @Environment(\.unit) private var unit
+
+    private static let picture = [
+        "..llllllll..", ".gggggggggg.", "gwwwggggwwwg", "gwkkggggkkwg", "gwkkggggkkwg", "gwwwggggwwwg", "gggggggggggg",
+        "ggggsggsgggg", "gggggggggggg", "dssssssssssd", ".ddddrrdddd.", ".....rr.....", "....r..r....",
+    ].map(Array.init)
+    /// The top, the face, below the mouth, and the mouth, green and blue
+    private static let skins: [[Character: Color]] = [
+        ["l": Color(hex: 0x8be85e), "g": Color(hex: 0x57c43c), "d": Color(hex: 0x3a9a2c), "s": Color(hex: 0x24661f)],
+        ["l": Color(hex: 0x86aeff), "g": Color(hex: 0x3b82ff), "d": Color(hex: 0x2663d3), "s": Color(hex: 0x1b3c7f)],
+    ]
+    private static let rest: [Character: Color] = ["w": .white, "k": Color(hex: 0x14202a), "r": Color(hex: 0xf0384a)]
+
+    var body: some View {
+        let high = 1.36 * size * unit, cell = high / CGFloat(Self.picture.count), colours = Self.skins[player].merging(Self.rest) { $1 }
+        Canvas { canvas, _ in
+            for (y, row) in Self.picture.enumerated() {
+                for (x, letter) in row.enumerated() {
+                    if let colour = colours[letter] { canvas.block(CGFloat(x) * cell, CGFloat(y) * cell, cell + 0.3, cell + 0.3, colour) }
+                }
+            }
+        }
+        .frame(width: 12 * cell + 0.3, height: high + 0.3)
+        .frame(height: 0.6 * size * unit)
+        .accessibilityElement()
+        .accessibilityLabel("Lives")
+    }
+}

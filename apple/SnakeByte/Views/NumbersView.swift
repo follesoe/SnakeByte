@@ -17,7 +17,9 @@ private struct Fresh: ViewModifier {
 }
 
 private struct Count: View {
-    let title: LocalizedStringResource, value: Int
+    /// Without one, these are the lives, with a head of the snake.
+    var title: LocalizedStringResource?
+    let value: Int
     var size: CGFloat = 24
     var isLow = false
     @State private var colour: Color?
@@ -26,7 +28,7 @@ private struct Count: View {
     var body: some View {
         let plain = isLow ? Ink.special : Ink.plain
         HStack(alignment: .center, spacing: 0) {
-            Sign(title, size: 14, colour: Ink.plain.opacity(0.8))
+            if let title { Sign(title, size: 14, colour: Ink.plain.opacity(0.8)) } else { SnakeHead(size: size) }
             Spacer(minLength: 5 * unit)
             Sign(verbatim: "\(value)", size: size, colour: colour ?? plain).layoutPriority(1)
         }
@@ -208,10 +210,11 @@ struct NumbersView: View {
         } else {
             // both signs are equally high
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 9.5 * unit) {
+                // as long as there is no stage, the others share its room
+                VStack(alignment: .leading, spacing: (numbers.hasStages ? 9.5 : 17) * unit) {
                     Score(score: numbers.score, isNarrow: isNarrow)
-                    Count(title: "Lives", value: numbers.lives, size: 21, isLow: numbers.lives <= 1)
-                    Count(title: "Stage", value: numbers.stage, size: 21)
+                    Count(value: numbers.lives, size: 21, isLow: numbers.lives <= 1)
+                    if numbers.hasStages { Count(title: "Stage", value: numbers.stage, size: 21) }
                     if best > 0 && !isNarrow { Count(title: "Best", value: max(best, numbers.score), size: max(best, numbers.score) < 100_000 ? 15 : 13) }
                 }
                 .frame(width: wide * unit)
@@ -239,8 +242,8 @@ struct NumbersView: View {
             Score(score: numbers.score).frame(width: wide * unit)
             Spacer()
             VStack(spacing: 10 * unit) {
-                Count(title: "Lives", value: numbers.lives, size: 19, isLow: numbers.lives <= 1)
-                Count(title: "Stage", value: numbers.stage, size: 19)
+                Count(value: numbers.lives, size: 19, isLow: numbers.lives <= 1)
+                if numbers.hasStages { Count(title: "Stage", value: numbers.stage, size: 19) }
             }
             .frame(width: 100 * unit)
             Spacer()
@@ -268,11 +271,12 @@ struct NumbersView: View {
                 Score(score: numbers.score)
                 Apples(numbers: numbers)
             }
-            HStack(alignment: .bottom, spacing: 30 * unit) {
+            // without a stage the lives are beside the maze, and as large
+            HStack(alignment: numbers.hasStages ? .bottom : .top, spacing: 30 * unit) {
                 Tower(maze: numbers.maze)
                 VStack(spacing: 10 * unit) {
-                    Count(title: "Lives", value: numbers.lives, size: 17, isLow: numbers.lives <= 1)
-                    Count(title: "Stage", value: numbers.stage, size: 17)
+                    Count(value: numbers.lives, size: numbers.hasStages ? 17 : 21, isLow: numbers.lives <= 1)
+                    if numbers.hasStages { Count(title: "Stage", value: numbers.stage, size: 17) }
                 }
             }
         }
@@ -325,8 +329,8 @@ struct BoardNumbers<Middle: View>: View {
     private var left: some View {
         VStack(alignment: .leading, spacing: apart) {
             Score(score: numbers.score)
-            Count(title: "Lives", value: numbers.lives, size: 21, isLow: numbers.lives <= 1)
-            Count(title: "Stage", value: numbers.stage, size: 21)
+            Count(value: numbers.lives, size: 21, isLow: numbers.lives <= 1)
+            if numbers.hasStages { Count(title: "Stage", value: numbers.stage, size: 21) }
             if best > 0 { Count(title: "Best", value: max(best, numbers.score), size: 21 - CGFloat(max(0, String(max(best, numbers.score)).count - 3)) * 2) }
         }
         .environment(\.unit, unit * 1.15)

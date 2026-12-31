@@ -65,8 +65,8 @@ public struct Climb: Codable, Sendable {
     private(set) var steering = Steering()
     /// The keys of a game that plays itself, one for each time that the rules ask
     private var recorded: ArraySlice<Key?>?
-    /// The first mazes are slower. The games that were recorded with the original are not.
-    var beginsGently = true
+    /// Everything takes as long as in 1983. Otherwise the first mazes are slower, and the way up the stairs is quicker.
+    var keepsTime = false
     private var news: [News] = []
     private var began = 0.0, due = 0.0, before: Double?
     private var isHeld = false
@@ -92,7 +92,7 @@ public struct Climb: Codable, Sendable {
     public init(_ recording: Recording) {
         self.init(minute: recording.minute, second: recording.second)
         recorded = recording.keys[...]
-        beginsGently = false
+        keepsTime = true
         var now = 0.0
         let last = recorded!.lastIndex(of: .nextMaze) ?? recorded!.startIndex
         repeat {
@@ -137,6 +137,10 @@ public struct Climb: Codable, Sendable {
     /// The number of the cell in the gate on the way of a snake that leaves. From there it goes straight up the stairs, however
     /// long it is.
     public var gate: Int? { phase == .leaving ? trail.head + trail.cell(trail.head).y - Maze.exit.y : nil }
+
+    /// How much quicker a snake is that has nothing left to do but climb the stairs, so many steps after its head was in the gate. It
+    /// gets a little quicker with every step, up to twice its pace. More would be too much: this is also when the player takes a breath.
+    static func hurry(after steps: Int) -> Double { min(2, pow(1.03, Double(max(0, steps)))) }
 
     /// The clock of the last picture
     var clock: Double { before ?? 0 }
@@ -272,8 +276,10 @@ public struct Climb: Codable, Sendable {
         case .waiting:
             return  // nobody types the original's key for a pause
         case .pause(let rounds, let microseconds):
-            let pace = beginsGently && rounds != Game.longPause ? Pace.of(maze: game.maze, stage: game.stage) : 1
-            due += Double(microseconds) * 1e-6 / pace
+            let pace = !keepsTime && rounds != Game.longPause ? Pace.of(maze: game.maze, stage: game.stage) : 1
+            // the wait in the next door is as long as ever
+            let hurry = keepsTime || game.events.contains(.entered) ? 1 : gate.map { Climb.hurry(after: trail.head - $0) } ?? 1
+            due += Double(microseconds) * 1e-6 / pace / hurry
             if now - due > Climb.late {
                 began += now - due
                 due = now

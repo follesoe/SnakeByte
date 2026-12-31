@@ -37,12 +37,12 @@ import SnakeByteKit
     override func isDark(_ player: Int) -> Bool { areDark[player] }
     override func heading(of player: Int) -> Direction { climbs[player].heading }
 
-    override func steer(_ player: Int, _ direction: Direction) {
+    override func steer(_ player: Int, _ key: Key) {
         guard isReady, !areOut[player] else { return }
         if let ending = endings[player] {
             if ending.words >= 2 { goOn(player) }
         } else {
-            climbs[player].type(Key(direction))
+            climbs[player].type(key)
         }
     }
 
@@ -72,7 +72,7 @@ import SnakeByteKit
         mazes[player] = game.maze
         count()
         let isFirst = game.score == 0 && climbs[player].played == 0
-        say(Play.Banner(text: "Maze \(game.maze)", below: .said(isFirst ? "The higher score wins" : "Stage \(game.stage)"), seconds: isFirst ? 2.2 : 1.5), to: player)
+        say(Play.Banner(text: "Maze \(game.maze)", below: isFirst ? .said("The higher score wins") : game.stage > 1 ? .said("Stage \(game.stage)") : nil, seconds: isFirst ? 2.2 : 1.5), to: player)
         listen()
     }
 
@@ -114,7 +114,7 @@ import SnakeByteKit
             winner = scores[0] == scores[1] ? nil : scores[0] > scores[1] ? 0 : 1
             beQuiet()
             sound.play(.perfect)
-            sound.play(.moonlight)
+            sound.play(.title)
             isOver()
         }
     }

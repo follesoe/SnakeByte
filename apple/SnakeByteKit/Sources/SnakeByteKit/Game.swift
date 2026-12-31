@@ -28,6 +28,9 @@ public enum Key: Int, Codable, Sendable {
         }
     }
 
+    /// It is there for steering, and nothing else.
+    var steers: Bool { direction != nil || self == .turnLeft || self == .turnRight }
+
     /// Where a snake goes after this key. It can't turn around on the spot.
     public func steers(_ now: Direction) -> Direction {
         switch self {

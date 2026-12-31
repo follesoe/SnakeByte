@@ -179,3 +179,116 @@ private struct Player {
     player.wait(0.02)
     #expect(player.climb.game.gameOver)
 }
+
+/// The buttons for turning, as on a game controller: to its own left or right
+struct TurningTests {
+    /// A snake that only sees walls where they are said to be, on its left, ahead and on its right
+    private struct Sense: Steered {
+        var direction: Direction, left = false, ahead = false, right = false
+        func crashes(after key: Key?) -> Bool {
+            let way = key?.steers(direction) ?? direction
+            return way == direction ? ahead : way == direction.toLeft ? left : right
+        }
+    }
+
+    @Test func twoTurnsGoAroundAWall() {
+        var steering = Steering(), snake = Sense(direction: .up, left: true)
+        steering.type(.turnLeft, for: snake)
+        steering.type(.turnLeft, for: snake)
+        #expect(steering.waits(snake) && steering.typed.count == 2)
+        steering.waitLonger(snake)
+        snake.left = false
+        #expect(!steering.waits(snake) && steering.take() == .turnLeft)
+        snake.direction = .left
+        #expect(steering.take() == .turnLeft && Key.turnLeft.steers(snake.direction) == .down)
+    }
+
+    @Test func theOtherButtonThinksBetterOfIt() {
+        var steering = Steering()
+        let snake = Sense(direction: .up, left: true)
+        steering.type(.turnLeft, for: snake)
+        steering.type(.turnRight, for: snake)
+        #expect(steering.typed.map(\.key) == [.turnRight])
+        // the same between a button and the cross
+        steering = Steering()
+        steering.type(.turnLeft, for: snake)
+        steering.type(.right, for: snake)
+        #expect(steering.typed.map(\.key) == [.right])
+        steering = Steering()
+        steering.type(.left, for: snake)
+        steering.type(.turnRight, for: snake)
+        #expect(steering.typed.map(\.key) == [.turnRight])
+    }
+
+    @Test func aTurnAroundIsGivenUpAsAWhole() {
+        // there is no opening, and nothing of it is left for a later one
+        var steering = Steering()
+        let snake = Sense(direction: .up, left: true)
+        for _ in 0..<2 { steering.type(.turnLeft, for: snake) }
+        for _ in 0...Steering.patience { steering.waitLonger(snake) }
+        #expect(steering.typed.isEmpty)
+        // what does not depend on it stays
+        for key in [Key.turnLeft, .turnLeft] { steering.type(key, for: snake) }
+        steering.type(.down, for: snake)
+        steering.type(.turnRight, for: snake)
+        #expect(steering.typed.map(\.key) == [.turnRight])
+    }
+
+    @Test func theyMeanTheWayAfterTheTurnsBefore() {
+        var steering = Steering()
+        let snake = Sense(direction: .up)
+        for key in [Key.right, .turnRight, .turnLeft] { steering.type(key, for: snake) }
+        #expect(steering.heading(snake) == .right)
+        // on the right already
+        steering.type(.right, for: snake)
+        #expect(steering.typed.count == 3)
+    }
+
+    @Test("In every maze a climb can be steered with the two buttons alone", arguments: [1, 7, 13, 22, 30]) func climbs(_ maze: Int) {
+        var climb = Climb(minute: 5, second: 6, maze: maze), pilot = Pilot(), now = 0.0, eaten = 0
+        while climb.phase != .over, climb.phase != .leaving, now < 300 {
+            var other = climb
+            pilot.steer(&other)
+            for key in other.steering.typed.dropFirst(climb.steering.typed.count) {
+                let way = climb.heading, to = key.key.steers(way)
+                if to != way { climb.type(to == way.toLeft ? .turnLeft : .turnRight) }
+            }
+            climb.frame(now: now)
+            now += 1.0 / 60
+            for case .swallowed in climb.takeNews() { eaten += 1 }
+        }
+        #expect(eaten >= 5, "\(eaten) apples")
+    }
+}
+
+struct StairsTests {
+    /// Seconds from the gate to the next door, and how many cells the snake had to pull through
+    private func leave(_ maze: Int) -> (seconds: Double, cells: Int, slower: Int) {
+        var climb = Climb(minute: 1, second: 2, maze: maze), pilot = Pilot(), now = 0.0
+        while climb.phase != .leaving, climb.phase != .over, now < 600 {
+            pilot.steer(&climb)
+            climb.frame(now: now)
+            now += 1.0 / 240
+        }
+        let from = now, cells = climb.trail.head - climb.trail.tail
+        var nose = climb.trail.nose, before: Float = 0, slower = 0
+        while climb.phase == .leaving, now < from + 30 {
+            climb.frame(now: now)
+            now += 1.0 / 240
+            guard climb.phase == .leaving else { break }
+            let step = climb.trail.nose - nose
+            if step < before * 0.8 { slower += 1 }
+            (nose, before) = (climb.trail.nose, step)
+        }
+        return (now - from, cells, slower)
+    }
+
+    @Test("A snake that leaves gets quicker, and is soon at the next door", arguments: [1, 4, 12]) func quick(_ maze: Int) {
+        let way = leave(maze)
+        #expect(way.cells > 20 && way.seconds < 5.2 && way.slower <= 1)
+    }
+
+    @Test func itStartsAtItsOwnPace() {
+        #expect(Climb.hurry(after: 0) == 1 && Climb.hurry(after: 1) < 1.1 && Climb.hurry(after: 200) == 2 && Climb.hurry(after: -3) == 1)
+    }
+}

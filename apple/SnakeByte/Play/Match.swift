@@ -73,7 +73,7 @@ import SnakeByteKit
 
     // MARK: What each of them does in its own way
 
-    func steer(_ player: Int, _ direction: Direction) {}
+    func steer(_ player: Int, _ key: Key) {}
     /// Where the snake of this player goes
     func heading(of player: Int) -> Direction { .up }
     /// The first maze
@@ -122,7 +122,7 @@ import SnakeByteKit
     func swallow(_ player: Int, _ cell: Cell, _ number: Int, points: Int, on stage: Stage) {
         let place = World.middle(cell) + Vector(0, 0.45, 0)
         sights[player].flash = 1
-        sound.play(.bite, speed: 1 + 0.05 * Float(min(10, number)))
+        sound.bite(number)
         controls.rumble(0.55, sharp: 0.7, seconds: 0.05, pad: pad(player))
         stage.bits?.throwing(.red, 14, from: place, speed: 3.4, size: 0.13)
         stage.bits?.throwing(player == 0 ? .green : .blue, 6, from: place, speed: 2.8, size: 0.11)

@@ -18,7 +18,7 @@ It runs on a Mac, an iPhone and an Apple TV, and is tested in the simulators of 
 
 ## Play
 
-Eat ten apples, and the gate in the north wall opens: its lamps turn green, and a carpet with arrows leads there. Every apple makes you longer, and if you take too long, three more appear. The way out leads up the stairs to the next maze. You have three lives, and get another one for every maze you finish. After maze 30 there is only the roof, and then it all begins again at the next stage, which is faster. There are four.
+Eat ten apples, and the gate in the north wall opens: its lamps turn green, and a carpet with arrows leads there. Every apple makes you longer, and if you take too long, three more appear. The way out leads up the stairs to the next maze. You have three lives, and get another one for every maze you finish. After maze 30 there is only the roof, and then it all begins again at the next stage, which is faster. There are four, and the signs only tell the stage from the second one on.
 
 | | Steer | Choose | Pause |
 |---|---|---|---|
@@ -26,9 +26,18 @@ Eat ten apples, and the gate in the north wall opens: its lamps turn green, and 
 | **Mac**, or any keyboard | <kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd>, <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, or <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>M</kbd> as in 1983 | <kbd>Return</kbd> | <kbd>Esc</kbd> or <kbd>P</kbd> |
 | **Apple TV** | Press the ring of the remote. On the older remote, which has none, swipe | Click | Play/Pause or Back |
 | **Vision Pro** | Pinch, and move the hand | Look and pinch | The button beside the numbers |
-| **Game controller**, on all of them | Left stick or pad | A | Menu |
+| **Game controller**, on all of them | Left stick, pad, the four round buttons, shoulder buttons or triggers | A | Menu |
 
 You see the whole maze at once, as from a tower. On Vision Pro you walk around it yourself.
+
+### Tight corners with a controller
+
+On a keyboard three fingers wait on the arrows, but on a controller one thumb has to do it all. So there are more ways to turn, and all of them work at any time:
+
+- **Roll the thumb** over the pad from one side to the next, without lifting it. Every side counts as soon as it is reached.
+- **Shoulder buttons.** Left and right turn the snake to its own left and right, like <kbd>1</kbd> and <kbd>3</kbd> in 1983. Twice is all the way around.
+- **Triggers** turn it all the way around at once, to the left or to the right.
+- **The four round buttons** are a second pad for the other thumb: the upper one is up, the left one is left. In the menus, A and B choose and go back as always.
 
 ### A little kinder than in 1983
 
@@ -39,6 +48,8 @@ A turn does not have to come at exactly the right moment, whatever you steer wit
 - **Not quite straight.** On a phone or a tablet, a swipe counts after 8 points. As the snake can only turn to its sides, a slanting one means the turn.
 
 The first three mazes are a little slower, at 75, 85 and 95 percent of the pace of the original, so that one can find the way around. From maze 4 on, and everywhere from the second stage on, the snake is as quick as in 1983.
+
+When the snake is through the gate and on its way up the stairs, it gets a little quicker with every step, up to twice its pace.
 
 The rest is as it was: the mazes, the apples and the points.
 
@@ -80,9 +91,24 @@ For the first two you choose the world where you begin, and the mazes go on from
 
 The mountain is built of blocks and stands in the sun, with ten worlds of three mazes each. The way up begins in a green meadow and goes past a tropical island, a flower garden, a desert, a lake with water lilies, a forest in autumn, a volcano, the snow and a cave of crystals, to a castle at night. Water and lava move, but only beside the maze: the snake never gets there. The walls stand out clearly from the floor everywhere, so that a maze is easy to read.
 
-The signs with the numbers are built from the walls of the maze you are in, so they change with the mountain, from earth with grass and bamboo with flowers to ice with snow and purple stone at night. The time left for an apple is a ring of blocks around it, and a small mountain shows how far up you are.
+The signs with the numbers are built from the walls of the maze you are in, so they change with the mountain, from earth with grass and bamboo with flowers to ice with snow and purple stone at night. The head of the snake counts your lives, the time left for an apple is a ring of blocks around it, and a small mountain shows how far up you are.
 
-The music is that of the Xbox: Grieg, Bach, Vivaldi, Dvořák, Beethoven and one tune of the game's own, [played by a metal band](../xbox/README.md#up-the-tower). It changes as you climb. On iPhone and iPad your own music goes on instead, if there is any, together with the effects.
+Every world has its own music: an old piece that everybody knows, played as chip pop, on the square waves of an old console with the bass and drums of a dance floor. It begins gently, holds its breath, and then dances. On iPhone and iPad your own music goes on instead, if there is any, together with the effects, also when it begins or ends in the middle of a maze. *Music* on the title turns the music of the game off, and leaves the effects.
+
+| Mazes | World | Music |
+|---|---|---|
+| 1–3 | Meadow | Edvard Grieg, *Morning Mood* |
+| 4–6 | Tropical island | Georges Bizet, *Habanera* from *Carmen* |
+| 7–9 | Flower garden | Pyotr Tchaikovsky, *Waltz of the Flowers* |
+| 10–12 | Desert | Wolfgang Amadeus Mozart, *Rondo alla Turca* |
+| 13–15 | Lily lake | Camille Saint-Saëns, *The Swan* |
+| 16–18 | Autumn forest | Antonio Vivaldi, *Autumn* |
+| 19–21 | Volcano | Edvard Grieg, *In the Hall of the Mountain King* |
+| 22–24 | Snow and ice | Pyotr Tchaikovsky, *Dance of the Sugar Plum Fairy* |
+| 25–27 | Crystal cave | Camille Saint-Saëns, *Aquarium* |
+| 28–30 | Castle at night | Camille Saint-Saëns, *Danse macabre* |
+
+The composers have been dead for more than a hundred years, and there are no recordings in the game: every tone is calculated by [a small program](tools/music), instruments, drums and effects alike. Effects with a pitch are heard in the key of the music.
 
 ## On iPhone Duo
 
@@ -212,7 +238,7 @@ All of it is in [`Shop.swift`](SnakeByte/Play/Shop.swift), and the tests go thro
 | `SnakeByte.gamekit` | The leaderboards, achievements and the challenge, for Xcode and App Store Connect |
 | `SnakeByte.xcconfig` | The switches for Game Center and iCloud, and for the purchase |
 | `tools/mazes.js`, `tools/record.js` | Get the mazes and the recordings from the original program |
-| `tools/sounds.js` | Turns the sounds of the Xbox version into files for the app |
+| `tools/music` | Plays the music and the effects, and writes them as files: `node tools/music/render.js FOLDER` |
 | `tools/icons.sh` | Lets the game paint the icons, and the picture above them on Apple TV |
 | `tools/trophies.sh` | Lets the game paint the pictures for Game Center |
 

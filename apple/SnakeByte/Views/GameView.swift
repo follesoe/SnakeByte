@@ -357,8 +357,8 @@ struct Keys: ViewModifier {
                 }
             }
             .onTapGesture { play.select() }
-            .onPlayPauseCommand { play.press(.menu) }
-            .onExitCommand(perform: play.page == .title ? nil : { play.press(.back) })
+            .onPlayPauseCommand { play.system(.menu) }
+            .onExitCommand(perform: play.page == .title ? nil : { play.system(.back) })
             .onAppear { isFocused = true }
             .onChange(of: play.page) { isFocused = play.page != .name }
         #else

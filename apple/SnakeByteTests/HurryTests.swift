@@ -71,11 +71,14 @@ import Testing
     @Test("The line under the cursor can go away when the tower opens") func opened() async throws {
         let play = await play(["shop": "pretend"], shop: true)
         try await wait(play) { !play.isDark && !play.shop.isOpen }
+        // the music is the last line, and the tower the one above it
+        play.press(.up)
         play.press(.up)
         #expect(play.choices[play.choice].kind == .tower)
+        play.press(.down)
         // a parent allows it on another device
         await play.shop.buy()
-        #expect(play.shop.isOpen && play.choices.indices.contains(play.choice))
+        #expect(play.shop.isOpen && play.choices.indices.contains(play.choice) && play.choices[play.choice].kind == .music)
         if play.choices.indices.contains(play.choice) { play.press(.down) }
         #expect(play.page == .title)
     }

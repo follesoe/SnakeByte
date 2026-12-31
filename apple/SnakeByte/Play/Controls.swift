@@ -8,6 +8,8 @@ import simd
 /// What a finger, a key or a stick can say. In a maze it steers, and in a menu it chooses.
 enum Press: Hashable {
     case up, left, down, right, select, back, menu
+    /// To its own left or right, whichever way the snake goes
+    case turnLeft, turnRight
 
     init(_ direction: Direction) {
         switch direction {
@@ -27,6 +29,15 @@ enum Press: Hashable {
         default: nil
         }
     }
+
+    /// What it types in a maze, if it steers
+    var key: Key? {
+        switch self {
+        case .turnLeft: .turnLeft
+        case .turnRight: .turnRight
+        default: direction.map(Key.init)
+        }
+    }
 }
 
 /// Game controllers, and the remote of the Apple TV. Keys and fingers come from the views.
@@ -36,8 +47,10 @@ enum Press: Hashable {
     var center: (_ isDown: Bool) -> Void = { _ in }
     /// A thumb has swiped on a remote where only the ring steers.
     var swiped: () -> Void = {}
-    /// Where the snake goes, for swipes on the remote
-    var heading: () -> Direction? = { nil }
+    /// Where the snake goes that listens to this one
+    var heading: (Source) -> Direction? = { _ in nil }
+    /// There is a snake to steer. Then the four round buttons are a second cross, for the other thumb.
+    var isSteering: () -> Bool = { false }
     /// A game controller has come or gone.
     var hasChanged: () -> Void = {}
     /// Where the right stick wants to look
@@ -46,11 +59,17 @@ enum Press: Hashable {
     private(set) var pressed = Date.distantPast
     /// When a finger was last on a stick or on the remote
     private(set) var touched = Date.distantPast
+    /// When a round button of a controller last went down or up to steer. The system may take it for another word.
+    private(set) var steered = Date.distantPast
 
     /// A game controller, where its stick was, and what shakes it
     private struct Pad {
         let controller: GCController
         var stick: Direction?
+        /// The cross, and the four round buttons
+        var cross = Cross(), buttons = Cross()
+        /// The triggers that are pulled
+        var pulled: Set<Press> = []
         let engine: CHHapticEngine?
     }
 
@@ -81,10 +100,10 @@ enum Press: Hashable {
     /// Whether there is a remote that says for itself what is done with it
     private(set) var hasRemote = false
     /// Somebody holds a stick or a pad to one side.
-    var isHeld: Bool { pads.contains { $0.stick != nil } }
+    var isHeld: Bool { pads.contains { $0.stick != nil || $0.cross.isDown } }
 
-    private func connect() {
-        let there = GCController.controllers()
+    /// Tests bring their own.
+    func connect(_ there: [GCController] = GCController.controllers()) {
         hasRemote = there.contains { $0.extendedGamepad == nil && $0.microGamepad != nil }
         let before = pads.count
         pads.removeAll { pad in !there.contains { $0 === pad.controller } }
@@ -102,14 +121,20 @@ enum Press: Hashable {
                 let engine = controller.haptics?.createEngine(withLocality: .default)
                 try? engine?.start()
                 pads.append(Pad(controller: controller, engine: engine))
-                pad.dpad.valueChangedHandler = { [weak self] _, x, y in MainActor.assumeIsolated { self?.steer(x, y, id) } }
+                pad.dpad.valueChangedHandler = { [weak self] _, x, y in MainActor.assumeIsolated { self?.press(\.cross, x, y, id) } }
                 pad.leftThumbstick.valueChangedHandler = { [weak self] _, x, y in MainActor.assumeIsolated { self?.steer(x, y, id) } }
                 pad.rightThumbstick.valueChangedHandler = { [weak self] _, x, y in
                     MainActor.assumeIsolated { self?.looking = SIMD2(abs(x) < 0.25 ? 0 : x, abs(y) < 0.25 ? 0 : y) }
                 }
-                on(pad.buttonA, .select, id)
-                on(pad.buttonB, .back, id)
-                on(pad.buttonMenu, .menu, id)
+                for (button, what) in [(pad.buttonA, Press.select), (pad.buttonB, .back), (pad.buttonX, nil), (pad.buttonY, nil)] {
+                    round(button, what, of: pad, id)
+                }
+                on(pad.buttonMenu, [.menu], id)
+                // one turn, and with the finger behind it two: around, and back beside its own way
+                on(pad.leftShoulder, [.turnLeft], id)
+                on(pad.rightShoulder, [.turnRight], id)
+                pull(pad.leftTrigger, .turnLeft, id)
+                pull(pad.rightTrigger, .turnRight, id)
             } else if let pad = controller.microGamepad {
                 // Since 2021 there is a ring around the pad with a button at each side, and only that one steers: thumbs mostly
                 // press it, and touch the pad on the way there without meaning it. On the older remote they swipe.
@@ -149,7 +174,7 @@ enum Press: Hashable {
     /// Something has happened on this remote.
     private func remote(_ id: ObjectIdentifier, _ what: @autoclosure () -> String, steers: Bool = true, _ say: (inout Thumb, Double, Direction?) -> Direction?) {
         touched = .now
-        let direction = say(&thumbs[id, default: Thumb()], CACurrentMediaTime(), heading())
+        let direction = say(&thumbs[id, default: Thumb()], CACurrentMediaTime(), heading(.remote))
         #if DEBUG
         Diary.write("\(what())\(direction.map { " -> \($0)" } ?? "")")
         #endif
@@ -159,15 +184,60 @@ enum Press: Hashable {
 
     private func number(_ id: ObjectIdentifier) -> Int? { pads.firstIndex { ObjectIdentifier($0.controller) == id } }
 
-    private func on(_ button: GCControllerButtonInput, _ what: Press, _ id: ObjectIdentifier) {
+    private func on(_ button: GCControllerButtonInput, _ what: [Press], _ id: ObjectIdentifier) {
         button.pressedChangedHandler = { [weak self] _, _, isPressed in
             guard isPressed else { return }
+            MainActor.assumeIsolated { self?.say(what, id) }
+        }
+    }
+
+    /// Fingers rest on the triggers, and the system takes the slightest touch for a press. So one has to go halfway in, and most of the
+    /// way back before it counts again.
+    private func pull(_ trigger: GCControllerButtonInput, _ turn: Press, _ id: ObjectIdentifier) {
+        trigger.valueChangedHandler = { [weak self] _, value, _ in
             MainActor.assumeIsolated {
                 guard let self, let number = self.number(id) else { return }
-                self.last = id
-                self.press(what, .pad(number))
+                if value < 0.25 { self.pads[number].pulled.remove(turn) }
+                if value >= 0.5, self.pads[number].pulled.insert(turn).inserted { self.say([turn, turn], id) }
             }
         }
+    }
+
+    private func say(_ what: [Press], _ id: ObjectIdentifier) {
+        guard let number = number(id) else { return }
+        #if DEBUG
+        Diary.write("pad \(number) \(what)")
+        #endif
+        last = id
+        for press in what { self.press(press, .pad(number)) }
+    }
+
+    /// A, B, X and Y lie like the sides of a cross. In a maze they steer, and in the menus they say `what`.
+    private func round(_ button: GCControllerButtonInput, _ what: Press?, of pad: GCExtendedGamepad, _ id: ObjectIdentifier) {
+        button.pressedChangedHandler = { [weak self, weak pad] _, _, isPressed in
+            MainActor.assumeIsolated {
+                guard let self, let pad else { return }
+                func side(_ less: GCControllerButtonInput, _ more: GCControllerButtonInput) -> Float {
+                    (more.isPressed ? 1 : 0) - (less.isPressed ? 1 : 0)
+                }
+                let isSteering = self.isSteering()
+                if isSteering { self.steered = .now }
+                // they are followed in the menus too: one that is still down when the maze begins has not been pressed there
+                self.press(\.buttons, side(pad.buttonX, pad.buttonB), side(pad.buttonA, pad.buttonY), id, counts: isSteering)
+                if !isSteering, isPressed, let what { self.say([what], id) }
+            }
+        }
+    }
+
+    private func press(_ which: WritableKeyPath<Pad, Cross>, _ x: Float, _ y: Float, _ id: ObjectIdentifier, counts: Bool = true) {
+        guard let number = number(id) else { return }
+        touched = .now
+        last = id
+        let direction = pads[number][keyPath: which].press(x, y, at: CACurrentMediaTime(), heading: heading(.pad(number)))
+        #if DEBUG
+        Diary.write("cross \(number) \(x) \(y)\(direction.map { " -> \($0)" } ?? "")")
+        #endif
+        if counts, let direction { press(Press(direction), .pad(number)) }
     }
 
     /// A stick has to go halfway to one side, and most of the way back before that side counts again.

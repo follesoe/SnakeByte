@@ -135,10 +135,14 @@ private nonisolated let languages = ["en", "de", "fr", "es", "pt-BR", "it", "nb"
             for gateIsOpen in [false, true] {
                 let plan = screen.plan(), room = screen.wide - 2 * screen.side - plan.edge.leading - plan.edge.trailing
                 let numbers = Play.Numbers(score: 123_456, lives: 28, stage: 4, maze: 28, apples: 13, extra: gateIsOpen ? 0 : 3, time: 0.5, gateIsOpen: gateIsOpen)
-                let signs = NumbersView(numbers: numbers, best: 654_321, isStrip: plan.isStrip, isNarrow: plan.isLow && !plan.isStrip)
-                let high = size(signs.frame(height: plan.isStrip ? 200 * plan.unit : nil), language, wide: room, unit: plan.unit).height
-                #expect(plan.isStrip || high <= plan.panel.height + 1)
-                check("numbers on \(screen.testDescription)", least: 0.41)
+                for stage in [1, 4] {
+                    var shown = numbers
+                    shown.stage = stage
+                    let signs = NumbersView(numbers: shown, best: 654_321, isStrip: plan.isStrip, isNarrow: plan.isLow && !plan.isStrip)
+                    let high = size(signs.frame(height: plan.isStrip ? 200 * plan.unit : nil), language, wide: room, unit: plan.unit).height
+                    #expect(plan.isStrip || high <= plan.panel.height + 1)
+                    check("numbers at stage \(stage) on \(screen.testDescription)", least: 0.41)
+                }
 
                 let duel = screen.plan(.together), side = Race.Side(eaten: 10, won: 3, left: 10)
                 let both = size(DuelNumbers(sides: [side, side], isStrip: duel.isStrip, isNarrow: duel.isLow && !duel.isStrip), language, wide: screen.wide - 2 * duel.away * duel.unit, unit: duel.unit)

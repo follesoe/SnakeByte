@@ -39,9 +39,13 @@ struct Steering: Sendable {
     mutating func take() -> Key? { typed.isEmpty ? nil : typed.removeFirst().key }
 
     mutating func type(_ key: Key, for snake: some Steered, isCrawling: Bool = true) {
-        if let way = key.direction {
-            // while a turn waits for an opening, the player can think better of it
-            if waits(snake), typed.count == 1, let old = typed[0].key.direction, way == old || way == old.opposite { clear() }
+        if key.steers {
+            // while a turn waits for an opening, the player can think better of it. To the same side again is the next turn when it was
+            // a button for turning, and otherwise only an impatient thumb. A trigger types two of those turns at once.
+            if waits(snake), typed.count == 1 || typed.allSatisfy({ $0.key == typed[0].key && $0.key.direction == nil }) {
+                let old = typed[0].key.steers(snake.direction), way = key.direction ?? key.steers(snake.direction)
+                if way == old.opposite || way == old && key.direction != nil { clear() }
+            }
             // a thumb that stays on one side does not fill the queue
             let last = typed.reduce(snake.direction) { $1.key.steers($0) }
             if key.steers(last) == last && isCrawling { return }
@@ -66,8 +70,8 @@ struct Steering: Sendable {
         typed[0].waited += 1
         guard typed[0].waited > Steering.patience else { return }
         typed.removeFirst()
-        // what came after it has lost its sense
-        while let next = typed.first, next.key.direction != nil, next.key.steers(snake.direction) == snake.direction { typed.removeFirst() }
+        // what came after it has lost its sense, and so has another turn to its own left or right, which was meant from there
+        while let next = typed.first, next.key.steers, next.key.direction == nil || next.key.steers(snake.direction) == snake.direction { typed.removeFirst() }
     }
 
     /// The snake stands in front of a wall, or of a snake, and a turn can still save it. Its step was over at `due`.

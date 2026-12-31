@@ -3,15 +3,33 @@ import SnakeByteArt
 
 /// The music that goes on and on, and the effects.
 @MainActor final class Sound {
-    nonisolated enum Tune: String, CaseIterable, Codable {
-        case king, slither, fugue, storm, newworld, moonlight
+    /// Every world has a piece of its own.
+    nonisolated enum Tune: String, CaseIterable {
+        case meadow, island, garden, desert, lake, autumn, volcano, snow, cave, castle
 
-        /// Another one after every six mazes
-        static func of(maze: Int) -> Tune { [.king, .slither, .fugue, .storm, .newworld][min((maze - 1) / 6, 4)] }
+        static let title = Tune.meadow
+
+        /// There are three mazes in a world.
+        static func of(maze: Int) -> Tune { allCases[max(0, min(allCases.count - 1, (maze - 1) / 3))] }
+
+        /// How many semitones its major key is above C, or that of the same notes, when it is in minor. Those far above are taken an octave lower.
+        var key: Int {
+            switch self {
+            case .meadow: 4
+            case .island, .autumn: 5
+            case .garden: 2
+            case .desert, .volcano, .cave: 0
+            case .lake, .snow: -5
+            case .castle: -2
+            }
+        }
     }
 
     enum Effect: String, CaseIterable {
-        case bite, gate, late, crash, climb, perfect, over, tick, start
+        case bite, note, gate, late, crash, climb, perfect, over, tick, start
+
+        /// These are written in C, and are played in the key of the music.
+        var isInKey: Bool { [.note, .gate, .climb, .perfect, .over, .start].contains(self) }
     }
 
     /// Two of these take turns, so that one tune fades out while the next one begins.
@@ -27,7 +45,7 @@ import SnakeByteArt
 
     private let engine = AVAudioEngine()
     private let decks = [Deck(), Deck()]
-    private let voices = (0..<6).map { _ in Voice() }
+    private let voices = (0..<8).map { _ in Voice() }
     private var files: [Tune: AVAudioFile] = [:]
     private var effects: [Effect: AVAudioPCMBuffer] = [:]
     private var playing = 0, nextVoice = 0
@@ -36,16 +54,13 @@ import SnakeByteArt
     private let isSilent = UserDefaults.standard.bool(forKey: "silent")
     private var isDucked = false
 
-    /// Somebody listens to music of their own.
-    private var othersPlay: Bool {
-        #if os(macOS)
-        false
-        #else
-        AVAudioSession.sharedInstance().secondaryAudioShouldBeSilencedHint
-        #endif
-    }
+    /// Somebody listens to music of their own, and then only the effects of the game are heard. A Mac does not tell.
+    private(set) var othersPlay = false
 
-    var hasEffects = true
+    /// Whether the player wants to hear the music of the game. The effects stay.
+    var hasMusic = true {
+        didSet { if hasMusic != oldValue { again() } }
+    }
 
     init() {
         for tune in Tune.allCases {
@@ -78,9 +93,16 @@ import SnakeByteArt
             engine.attach(deck.player)
             try? engine.connectNode(deck.player, to: engine.mainMixerNode, format: files.values.first?.processingFormat)
         }
+        // room for an apple and a note on top of the music
+        engine.mainMixerNode.outputVolume = 0.8
         #if !os(macOS)
         // other people's music goes on, and the switch on the side of the phone works
         try? AVAudioSession.sharedInstance().setCategory(.ambient)
+        // it may also begin or end in the middle of a maze
+        NotificationCenter.default.addObserver(forName: AVAudioSession.silenceSecondaryAudioHintNotification, object: nil, queue: .main) { [weak self] news in
+            let type = (news.userInfo?[AVAudioSessionSilenceSecondaryAudioHintTypeKey] as? UInt).flatMap(AVAudioSession.SilenceSecondaryAudioHintType.init)
+            MainActor.assumeIsolated { self?.hear(others: type == .begin) }
+        }
         #endif
     }
 
@@ -91,11 +113,20 @@ import SnakeByteArt
         try? AVAudioSession.sharedInstance().setActive(true)
         #endif
         try? engine.start()
+        #if !os(macOS)
+        othersPlay = AVAudioSession.sharedInstance().secondaryAudioShouldBeSilencedHint
+        #endif
         again()
     }
 
     func sleep() {
         engine.pause()
+    }
+
+    func hear(others: Bool) {
+        guard others != othersPlay else { return }
+        othersPlay = others
+        again()
     }
 
     private func again() {
@@ -108,7 +139,7 @@ import SnakeByteArt
         guard next != tune else { return }
         tune = next
         decks[playing].target = 0
-        guard !othersPlay, engine.isRunning, let next, let file = files[next] else { return }
+        guard hasMusic, !othersPlay, engine.isRunning, let next, let file = files[next] else { return }
         playing = 1 - playing
         let deck = decks[playing]
         deck.player.stop()
@@ -146,11 +177,19 @@ import SnakeByteArt
         }
     }
 
-    func play(_ effect: Effect, speed: Float = 1, volume: Float = 0.85) {
-        guard hasEffects, engine.isRunning, let buffer = effects[effect] else { return }
+    /// The first apple of a maze has a low note, and with each one it goes up the scale of the music, to the tenth two octaves higher.
+    func bite(_ number: Int) {
+        play(.bite)
+        play(.note, up: Self.scale[max(0, min(Self.scale.count, number) - 1)] - 12, volume: 0.8)
+    }
+    private static let scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 24]
+
+    /// `up` is how many semitones higher than it is written.
+    func play(_ effect: Effect, up: Int = 0, volume: Float = 0.85) {
+        guard engine.isRunning, let buffer = effects[effect] else { return }
         let voice = voices[nextVoice]
         nextVoice = (nextVoice + 1) % voices.count
-        voice.speed.rate = speed
+        voice.speed.rate = pow(2, Float(up + (effect.isInKey ? (tune ?? .title).key : 0)) / 12)
         voice.player.volume = volume
         voice.player.stop()
         voice.player.scheduleBuffer(buffer)

@@ -11,7 +11,7 @@ struct Playback {
 
     init(_ recording: Recording) {
         climb = Climb(minute: recording.minute, second: recording.second)
-        climb.beginsGently = false
+        climb.keepsTime = true
     }
 
     /// Each key is pressed at another moment of the step before the one that takes it.

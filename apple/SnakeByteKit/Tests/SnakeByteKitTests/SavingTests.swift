@@ -12,7 +12,7 @@ import Testing
             failed = true
             return
         }
-        climb.beginsGently = false
+        climb.keepsTime = true
         // another device has another clock, and some time goes by
         climb.frame(now: 7_000)
         climb.frame(now: 9_000)

@@ -52,9 +52,9 @@ public struct Duel: Sendable {
         return arenas[place.arena].snakes[place.snake]
     }
 
-    public mutating func steer(_ player: Int, _ direction: Direction) {
+    public mutating func steer(_ player: Int, _ key: Key) {
         let place = place(of: player)
-        arenas[place.arena].steer(place.snake, direction)
+        arenas[place.arena].steer(place.snake, key)
     }
 
     public func heading(of player: Int) -> Direction {

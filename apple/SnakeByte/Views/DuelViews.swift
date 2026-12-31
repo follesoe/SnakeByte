@@ -204,7 +204,7 @@ struct ClimberNumbers: View {
             .frame(width: (isTight ? 82 : 96) * unit, alignment: .leading)
             Spacer(minLength: (isTight ? 6 : 12) * unit)
             VStack(spacing: 10 * unit) {
-                count("Lives", numbers.lives, isLow: numbers.lives <= 1)
+                count(nil, numbers.lives, isLow: numbers.lives <= 1)
                 count("Maze", numbers.maze)
             }
             .frame(width: (isTight ? 66 : 82) * unit)
@@ -233,11 +233,13 @@ struct ClimberNumbers: View {
         .plate()
     }
 
-    private func count(_ title: LocalizedStringResource, _ value: Int, isLow: Bool = false) -> some View {
-        HStack(spacing: 0) {
-            Sign(title, size: isTight ? 9 : 11, colour: Ink.plain.opacity(0.8))
+    /// Without a title, these are the lives, with a head of the snake.
+    private func count(_ title: LocalizedStringResource?, _ value: Int, isLow: Bool = false) -> some View {
+        let size: CGFloat = isTight ? 15 : 17
+        return HStack(spacing: 0) {
+            if let title { Sign(title, size: isTight ? 9 : 11, colour: Ink.plain.opacity(0.8)) } else { SnakeHead(player: player, size: size) }
             Spacer(minLength: 4 * unit)
-            Sign(verbatim: "\(value)", size: isTight ? 15 : 17, colour: isLow ? Ink.special : Ink.plain).layoutPriority(1)
+            Sign(verbatim: "\(value)", size: size, colour: isLow ? Ink.special : Ink.plain).layoutPriority(1)
         }
         .accessibilityElement(children: .combine)
     }

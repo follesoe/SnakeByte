@@ -34,6 +34,9 @@ import simd
         /// How much of the time for this apple is left, from 0 to 1
         var time = 1.0
         var gateIsOpen = false
+
+        /// Few get past the roof, and until then nobody needs to know that there are stages.
+        var hasStages: Bool { stage > 1 }
     }
 
     /// The maze from above, for cameras that do not see all of it
@@ -65,7 +68,7 @@ import simd
     /// A line in a menu. Some have a price or a score beside them.
     struct Choice: Identifiable, Equatable {
         enum Kind: Hashable {
-            case play, scores, goOn, later, end
+            case play, scores, music, goOn, later, end
             /// A climb from another day, or the way to all of them
             case climb(UUID), climbs
             case back, boards, challenge
@@ -84,6 +87,13 @@ import simd
     }
 
     private(set) var page = Page.loading
+    /// Whether the game plays its music, which is the only thing one can set
+    private(set) var hasMusic = UserDefaults.standard.object(forKey: Kept.key("music")) as? Bool ?? true {
+        didSet {
+            UserDefaults.standard.set(hasMusic, forKey: Kept.key("music"))
+            sound.hasMusic = hasMusic
+        }
+    }
     private(set) var numbers = Numbers()
     /// The part of the way up that can be seen
     private(set) var zone = 0
@@ -120,7 +130,9 @@ import simd
     @ObservationIgnored private let kept = Kept()
     @ObservationIgnored let gameCenter = GameCenter()
     @ObservationIgnored let shop: Shop
-    @ObservationIgnored private let sound = Sound()
+    @ObservationIgnored let sound = Sound()
+    /// When Menu on a game controller last spoke for itself
+    @ObservationIgnored private var menuTaken = Date.distantPast
     @ObservationIgnored private var climb = Climb(minute: 0, second: 0)
     /// Which one it is, on all devices
     @ObservationIgnored private var climbID = UUID()
@@ -168,12 +180,13 @@ import simd
 
     init(shop: Shop = Shop()) {
         self.shop = shop
-        controls.heading = { [weak self] in self?.heading }
+        controls.heading = { [weak self] in self?.heading(for: $0) }
+        controls.isSteering = { [weak self] in self.map { [.maze, .duel].contains($0.page) && !$0.isDemo } ?? false }
         controls.press = { [weak self] press, source in
             guard let self else { return }
             #if os(tvOS)
             // in the menus the remote speaks through the system, see Keys
-            guard [.maze, .duel].contains(self.page), press.direction != nil else { return }
+            guard self.isForControls(press) else { return }
             #endif
             self.press(press, from: source)
         }
@@ -183,6 +196,7 @@ import simd
             if let self { self.meet(controllers: self.controls.count) }
         }
         seats.pads = controls.count
+        sound.hasMusic = hasMusic
         highScores = kept.load("scores") ?? highScores
         climbs = kept.load("climbs") ?? climbs
         kept.hasNews = { [weak self] in self?.meetOthers() }
@@ -245,7 +259,7 @@ import simd
         zone = 0
         stage.bits?.clear()
         choice = 0
-        sound.play(.moonlight)
+        sound.play(.title)
         scene += 1
         Task { [scene] in
             await stage.blocks?.build(maze: 1)
@@ -324,7 +338,7 @@ import simd
     // MARK: What the player does
 
     /// How many lines the menu of the title has
-    var titleLines: Int { (climbs.open.isEmpty ? 2 : 3) + (shop.isOpen ? 0 : 1) + (hasTwoPlayers ? 1 : 0) }
+    var titleLines: Int { (climbs.open.isEmpty ? 3 : 4) + (shop.isOpen ? 0 : 1) + (hasTwoPlayers ? 1 : 0) }
 
     /// The snake stands in front of the first maze that is not free.
     var isAtTower: Bool { page == .tower && sight.place == .maze }
@@ -334,12 +348,12 @@ import simd
         case .title:
             let open = climbs.open
             let two = hasTwoPlayers ? [Choice(kind: .two, title: "Two players")] : []
-            let scores = two + [Choice(kind: .scores, title: "High scores")] + (shop.isOpen ? [] : [Choice(kind: .tower, title: "All \(Maze.count) mazes", value: shop.price.map(Words.asItIs) ?? .said(LocalizedStringResource("shop.open", defaultValue: "Open", comment: "Opens the page where one can buy the rest of the mazes")))])
+            let scores = two + [Choice(kind: .scores, title: "High scores")] + (shop.isOpen ? [] : [Choice(kind: .tower, title: "All \(Maze.count) mazes", value: shop.price.map(Words.asItIs) ?? .said(LocalizedStringResource("shop.open", defaultValue: "Open", comment: "Opens the page where one can buy the rest of the mazes")))]) + [music]
             guard let last = open.first else { return [Choice(kind: .play, title: "Play")] + scores }
             let goOn = open.count > 1 ? Choice(kind: .climbs, title: "Continue") : Choice(kind: .climb(last.id), title: "Continue maze \(last.maze)")
             return [goOn, Choice(kind: .play, title: "New game")] + scores
         case .climbs:
-            return climbs.open.map { Choice(kind: .climb($0.id), title: "Maze \($0.maze)", value: .said("Stage \($0.stage)   \(String($0.score))")) } + [Choice(kind: .back, title: "Back")]
+            return climbs.open.map { Choice(kind: .climb($0.id), title: "Maze \($0.maze)", value: $0.stage > 1 ? .said("Stage \($0.stage)   \(String($0.score))") : .asItIs(String($0.score))) } + [Choice(kind: .back, title: "Back")]
         case .two:
             return [
                 Choice(kind: .duel(.together), title: "Same maze"), Choice(kind: .duel(.apart), title: "Side by side"),
@@ -362,6 +376,12 @@ import simd
         }
     }
 
+    private var music: Choice {
+        Choice(kind: .music, title: LocalizedStringResource("Music", comment: "In the menu of the title: whether the game plays its music"), value: .said(hasMusic
+            ? LocalizedStringResource("music.on", defaultValue: "On", comment: "Beside Music: the game plays its music")
+            : LocalizedStringResource("music.off", defaultValue: "Off", comment: "Beside Music: the game plays only its effects")))
+    }
+
     func press(_ press: Press, from source: Source = .touch) {
         #if DEBUG
         Diary.write("press \(press) from \(source), \(page), snake \(heading.map(String.init(describing:)) ?? "-")")
@@ -374,7 +394,7 @@ import simd
         case .name: if press == .back { finishName() }
         case .maze: steer(press)
         case .duel:
-            if let direction = press.direction, let player = seats.player(source) { match?.steer(player, direction) }
+            if let key = press.key, let player = seats.player(source) { match?.steer(player, key) }
             if [.menu, .back].contains(press) { pause() }
         case .won where now - pageSince < 0.8: break  // the hands are still in the maze
         case .title, .paused, .climbs, .tower, .two, .won: choose(press)
@@ -390,9 +410,10 @@ import simd
     }
 
     /// Where the snake goes, for a finger that is not quite clear about it
-    var heading: Direction? {
-        // only the remote steers one of two
-        if page == .duel { return seats.player(.remote).flatMap { match?.heading(of: $0) } }
+    var heading: Direction? { heading(for: .remote) }
+
+    private func heading(for source: Source) -> Direction? {
+        if page == .duel { return seats.player(source).flatMap { match?.heading(of: $0) } }
         return page == .maze && !isDemo ? climb.heading : nil
     }
 
@@ -408,6 +429,24 @@ import simd
     /// What the system takes for a tap: a press on a game controller, or on a remote that the controls do not know.
     func select() {
         if controls.pressed.timeIntervalSinceNow < -1 { press(.select) }
+    }
+
+    /// The way back and Play/Pause, as the system understands them. On Apple TV they can also be B and X on a game controller, and in a
+    /// maze those steer.
+    func system(_ what: Press) {
+        guard !isDeafToSystem, menuTaken.timeIntervalSinceNow < -0.5 else { return }
+        press(what)
+    }
+
+    private var isDeafToSystem: Bool { [.maze, .duel].contains(page) && controls.steered.timeIntervalSinceNow > -0.5 }
+
+    /// On Apple TV a game controller only steers, and the system says the rest. But as long as nobody listens to the system, Menu has to
+    /// speak for itself, and what the system makes of the same press must not end the pause at once.
+    func isForControls(_ press: Press) -> Bool {
+        guard [.maze, .duel].contains(page) else { return false }
+        guard press == .menu, isDeafToSystem else { return press.key != nil }
+        menuTaken = .now
+        return true
     }
 
     /// Somebody swipes in a maze, where only the ring of the remote steers. Who presses it also swipes, without meaning it, and mostly
@@ -465,11 +504,11 @@ import simd
             return
         }
         // a climb from another day waits for this
-        if climb.isPaused, press == .select || press.direction != nil { letGo() }
+        if climb.isPaused, press == .select || press.key != nil { letGo() }
         switch press {
         case .menu, .back: pause()
         case .select: break
-        default: if let direction = press.direction { climb.type(Key(direction)) }
+        default: if let key = press.key { climb.type(key) }
         }
     }
 
@@ -484,7 +523,8 @@ import simd
             sound.play(.tick, volume: 0.5)
         case .left where page == .two && choices[choice].kind == .world: turnWorld(by: -1)
         case .right where page == .two && choices[choice].kind == .world: turnWorld(by: 1)
-        case .left, .right: break
+        case .left where choices[choice].kind == .music, .right where choices[choice].kind == .music: take(.music)
+        case .left, .right, .turnLeft, .turnRight: break
         case .select: take(choices[choice].kind)
         case .menu, .back:
             switch page {
@@ -520,6 +560,9 @@ import simd
             world = min(world, (lastMazeForTwo - 1) / 3)
             go(to: .two)
         case .world: turnWorld(by: 1)
+        case .music:
+            hasMusic.toggle()
+            sound.play(.tick)
         case .duel(let mode): start(mode, maze: 1 + 3 * world)
         case .again:
             guard let match, seats.isReady else { return sound.play(.late) }
@@ -869,7 +912,7 @@ import simd
         case .entered(let climbing): enter(climbing: climbing)
         case .swallowed(let cell, let points):
             sight.flash = 1
-            sound.play(.bite, speed: 1 + 0.05 * Float(10 - climb.game.apples))
+            sound.bite(10 - climb.game.apples)
             controls.rumble(0.55, sharp: 0.7, seconds: 0.05)
             let place = World.middle(cell) + Vector(0, 0.45, 0)
             stage.bits?.throwing(.red, 14, from: place, speed: 3.4, size: 0.13)
@@ -912,7 +955,7 @@ import simd
         hasArrived = true
         sight = Sight(maze: maze)
         zone = BlockZone.number(of: maze)
-        say(Banner(text: "Maze \(maze)", below: .said("Stage \(climb.game.stage)"), seconds: 1.5))
+        say(Banner(text: "Maze \(maze)", below: climb.game.stage > 1 ? .said("Stage \(climb.game.stage)") : nil, seconds: 1.5))
         isDark = false
         playTune()
         // the player went away while it was dark
@@ -974,7 +1017,7 @@ import simd
     }
 
     /// Every part of the way up has a tune of its own.
-    private func playTune() { sound.play([.maze, .paused].contains(page) ? .of(maze: climb.game.maze) : .moonlight) }
+    private func playTune() { sound.play([.maze, .paused].contains(page) ? .of(maze: climb.game.maze) : .title) }
 
     private func finish() {
         guard !isDemo else { return leave() }
@@ -995,7 +1038,7 @@ import simd
             result = Result(score: score, seconds: seconds, entry: entry, rank: entry.flatMap(highScores.rank))
             banner = nil
             if entry != nil { sound.play(.perfect) }
-            sound.play(.moonlight)
+            sound.play(.title)
             go(to: .result)
         }
     }
@@ -1007,7 +1050,7 @@ import simd
         roofWords = 0
         sight = Sight(place: .roof)
         banner = nil
-        sound.play(.moonlight)
+        sound.play(.title)
         go(to: .roof)
         keep()
         if counts { gameCenter.earn(Trophy.earned(maze: Maze.count, stage: climb.game.stage, isOnTheRoof: true)) }

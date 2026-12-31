@@ -62,7 +62,7 @@ import SnakeByteKit
     }()
 
     /// Tests can have a drawer of their own.
-    private static func key(_ name: String) -> String {
+    static func key(_ name: String) -> String {
         #if DEBUG
         (UserDefaults.standard.string(forKey: "drawer") ?? "") + name
         #else

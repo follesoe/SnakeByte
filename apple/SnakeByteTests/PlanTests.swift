@@ -170,11 +170,13 @@ struct PlanTests {
         let size = CGSize(width: wide, height: high), insets = EdgeInsets(top: 0, leading: side, bottom: side > 0 ? 21 : 0, trailing: side)
         let plan = Plan(size, insets, unit: GameView.unit(size), lines: 2)
         #expect(!plan.isStrip)
-        // the signs are not larger than the camera thinks, with all that can be in them
-        let numbers = Play.Numbers(score: 123_456, lives: 12, stage: 4, maze: 28, apples: 13, extra: 3, time: 0.5, gateIsOpen: false)
-        let signs = ImageRenderer(content: NumbersView(numbers: numbers, best: 999_999, isStrip: false, isNarrow: plan.isLow && !plan.isStrip).frame(width: wide)
-            .environment(\.unit, plan.unit).environment(\.isStill, true))
-        #expect(CGFloat(signs.cgImage?.height ?? 9999) <= plan.panel.height + 1)
+        // the signs are not larger than the camera thinks, with all that can be in them, and also before there is a stage
+        for stage in [1, 4] {
+            let numbers = Play.Numbers(score: 123_456, lives: 12, stage: stage, maze: 28, apples: 13, extra: 3, time: 0.5, gateIsOpen: false)
+            let signs = ImageRenderer(content: NumbersView(numbers: numbers, best: 999_999, isStrip: false, isNarrow: plan.isLow && !plan.isStrip).frame(width: wide)
+                .environment(\.unit, plan.unit).environment(\.isStill, true))
+            #expect(CGFloat(signs.cgImage?.height ?? 9999) <= plan.panel.height + 1, "stage \(stage)")
+        }
 
         var camera = Camera()
         camera.aspect = Float(plan.aspect)

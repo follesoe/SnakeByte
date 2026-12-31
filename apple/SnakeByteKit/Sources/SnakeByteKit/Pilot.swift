@@ -33,7 +33,7 @@ public struct Pilot: Sendable {
             guard arena.snakes[place.snake].isAlive, !arena.isOver, arena.snakes[place.snake].head != before[player] else { continue }
             before[player] = arena.snakes[place.snake].head
             let way = way(for: place.snake, in: arena)
-            if way != arena.heading(place.snake) { duel.steer(player, way) }
+            if way != arena.heading(place.snake) { duel.steer(player, Key(way)) }
         }
     }
 

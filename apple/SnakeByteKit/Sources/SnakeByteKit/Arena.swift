@@ -172,9 +172,9 @@ public struct Arena: Sendable {
         return Sense(direction: way, ahead: isDeadly(way), left: isDeadly(way.toLeft), right: isDeadly(way.toRight))
     }
 
-    public mutating func steer(_ number: Int, _ direction: Direction) {
+    public mutating func steer(_ number: Int, _ key: Key) {
         guard !isOver, snakes[number].isAlive else { return }
-        snakes[number].steering.type(Key(direction), for: sense(number))
+        snakes[number].steering.type(key, for: sense(number))
     }
 
     public func heading(_ number: Int) -> Direction { snakes[number].steering.heading(sense(number)) }
@@ -333,7 +333,7 @@ public struct Arena: Sendable {
     private mutating func climb(_ i: Int) {
         snakes[i].trail.climb()
         moveTail(i)
-        snakes[i].due += stepTime
+        snakes[i].due += stepTime / Climb.hurry(after: snakes[i].trail.head - (snakes[i].gate ?? snakes[i].trail.head))
         go(i)
     }
 

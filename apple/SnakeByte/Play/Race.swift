@@ -27,8 +27,8 @@ import simd
         super.init(mode == .together ? .together : .apart, maze: duel.maze, stages: stages, sound: sound, controls: controls)
     }
 
-    override func steer(_ player: Int, _ direction: Direction) {
-        if isReady { duel.steer(player, direction) }
+    override func steer(_ player: Int, _ key: Key) {
+        if isReady { duel.steer(player, key) }
     }
 
     override func heading(of player: Int) -> Direction { duel.heading(of: player) }
@@ -77,7 +77,7 @@ import simd
             say(Play.Banner(text: text, below: .asItIs(result), mood: .special))
             return after(2.4) { [self] in
                 beQuiet()
-                sound.play(.moonlight)
+                sound.play(.title)
                 isOver()
             }
         }
