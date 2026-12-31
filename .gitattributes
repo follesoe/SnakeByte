@@ -8,11 +8,14 @@
 *.woff2 binary
 *.bin binary
 *.gb binary
+*.pdf binary
 
-# The print sheets and the pictures of the boxes are in Git LFS. Nothing else is: the page and the tests need the real files,
-# and they get their files without LFS.
+# The print sheets and the pictures of the boxes and of the Xbox are in Git LFS. Nothing else is: the page and the
+# tests need the real files, and they get their files without LFS.
 boxart/**/*.png filter=lfs diff=lfs merge=lfs -text
+boxart/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 boxart/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+docs/images/xbox*.jpg filter=lfs diff=lfs merge=lfs -text
 
 site/js/program.js linguist-generated -diff
 docs/images/*.svg linguist-generated

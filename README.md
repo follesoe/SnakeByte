@@ -9,7 +9,7 @@ Original program, green screen and all.
 
 <a href="https://follesoe.github.io/SnakeByte/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/play-button-dark.svg"><img src="docs/images/play-button-light.svg" width="300" alt="Play in your browser"></picture></a>
 
-Now also as a cartridge for the [SEGA Mega Drive](megadrive/README.md) and the [Game Boy](gameboy/README.md)
+Now also as a cartridge for the [SEGA Mega Drive](megadrive/README.md) and the [Game Boy](gameboy/README.md), and in 3D for the [Xbox](xbox/README.md)
 
 </div>
 
@@ -17,17 +17,18 @@ Snake-Byte was written in Pascal by **Roland Jakobs** in 1983, and was passed ar
 
 I also had a look inside the program, and found a few surprises there. My favourite is [the plum he never used](#the-plum-he-never-used).
 
-## Three ways to play it
+## Four ways to play it
 
-<a href="#for-the-mega-drive-and-the-game-boy"><img src="docs/images/boxes.jpg" width="100%" alt="Two game boxes in the style of around 1990, with their cartridges. On the Mega Drive box a green snake hisses in a stone maze below a castle and a full moon. On the Game Boy box it winds around a tower."></a>
+<a href="#for-the-mega-drive-the-game-boy-and-the-xbox"><img src="docs/images/boxes.jpg" width="100%" alt="Two game boxes in the style of around 1990, with their cartridges. On the Mega Drive box a green snake hisses in a stone maze below a castle and a full moon. On the Game Boy box it winds around a tower."></a>
 
 | | What it is | Play |
 |---|---|---|
 | **Apricot PC** | The original program from 1983, on an emulated computer with its green screen | [In your browser](https://follesoe.github.io/SnakeByte/), or read [how to play](#play) |
 | **SEGA Mega Drive**, or Genesis | The same mazes, rules and pace in a castle by moonlight, with 16-bit graphics and music | [SnakeByte.bin](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.bin), 256 KB. [How to play](megadrive/README.md#play) |
 | **Game Boy**, Color and Super | The same castle in four shades of green, or in colour, from one cartridge | [SnakeByte.gb](https://follesoe.github.io/SnakeByte/cartridges/SnakeByte.gb), 128 KB. [How to play](gameboy/README.md#play) |
+| **Xbox**, the first one | The castle in 3D, with moonlight, shadows and a metal band | [Build the disc](xbox/README.md#build-it) yourself. [How to play](xbox/README.md#play) |
 
-The cartridges run in any good emulator. They are made for the real consoles too, but have not been tried on one yet.
+The cartridges run in any good emulator, and the disc in [xemu](https://xemu.app). They are made for the real consoles too, but have not been tried on one yet.
 
 ## Why I made this
 
@@ -70,7 +71,7 @@ On a phone, tap to start and swipe to steer.
 </tr>
 </table>
 
-## For the Mega Drive and the Game Boy
+## For the Mega Drive, the Game Boy and the Xbox
 
 The other machine of my childhood was a SEGA Mega Drive, so there is a version for that one too, and one for the Game Boy. They have the same 30 mazes, the same rules and the same pace, but everything you see is new. The mazes have become the floors of a castle, and you climb it from the gate to the moon above the roof. There is music by Bach, Grieg, Mussorgsky and Chopin, and one piece written for the game.
 
@@ -82,7 +83,11 @@ The other machine of my childhood was a SEGA Mega Drive, so there is a version f
 
 <a href="gameboy/README.md"><img src="docs/images/gameboy-color.png" width="100%" alt="The title screen and two mazes on a Game Boy Color: green snakes in front of a castle, bookshelves and a large clock."></a>
 
-If you would like them on your shelf, there are [boxes and labels to print](boxart/README.md).
+**[On the Xbox](xbox/README.md)** the mazes are the floors of a tower in three dimensions, and the classics are turned up to metal.
+
+<a href="xbox/README.md"><img src="docs/images/xbox.jpg" width="100%" alt="The title on the Xbox with a castle in front of the moon, a maze seen from the tower, a long snake up close, and the end of the climb."></a>
+
+If you would like them on your shelf, there are [boxes, covers and labels to print](boxart/README.md).
 
 ## The machine
 
@@ -219,7 +224,8 @@ The tests run the original program and check most of the claims in this README, 
 | [`tools/`](tools) | The autopilot that plays the game, and the scripts behind the pictures |
 | [`megadrive/`](megadrive) | [The same game for the SEGA Mega Drive](megadrive/README.md) |
 | [`gameboy/`](gameboy) | [The same game for the Game Boy](gameboy/README.md), with colours on a Game Boy Color and a Super Game Boy |
-| [`boxart/`](boxart) | [Boxes and labels](boxart/README.md) for both cartridges, ready to print |
+| [`xbox/`](xbox) | [The same game for the Xbox](xbox/README.md), in 3D |
+| [`boxart/`](boxart) | [Boxes, covers and labels](boxart/README.md) for all three consoles, ready to print |
 | [`docs/`](docs) | [Details about the program](docs/inside-the-program.md) and [references](docs/references.md) |
 
 Every push to `main` runs the tests. They also play all 30 mazes on both cartridges, on four emulated consoles, and compare every step with the original. If all is well, `site/` is published to GitHub Pages. The cartridges in it are links to the ones in the folders of the consoles.

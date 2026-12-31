@@ -13,7 +13,12 @@ S = 6.4  # dots in a millimetre
 
 
 def load(name):
+    if name in made:
+        return made[name]
     return Image.open(FOLDER / f'{name}.png').convert('RGBA')
+
+
+made = {}  # pictures that are only needed here
 
 
 def onto(canvas, picture, corners, light=1.0):
@@ -95,6 +100,24 @@ def stuck(cartridge, label, x, y, w, h, radius):
     return Image.alpha_composite(cartridge, layer)
 
 
+def xbox_case():
+    """The case is made of green plastic that light goes through, and the cover is behind a clear sheet."""
+    w, h, d, edge, k = 135, 190, 14, 3.2, 9.6
+    plastic = '<defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="#7ddc3c"/><stop offset=".3" stop-color="#2f8f16"/><stop offset=".7" stop-color="#1f6e10"/><stop offset="1" stop-color="#4fb524"/></linearGradient></defs>'
+    size = lambda a, b: (round(a * k), round(b * k))
+    front = drawn(plastic + f'<rect width="{w}" height="{h}" rx="2" fill="url(#g)"/><rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="1.6" fill="none" stroke="#b9f58a" stroke-width=".35" opacity=".7"/>', w, h).resize(size(w, h), Image.LANCZOS)
+    cover = load('xbox-front')
+    cw, ch = w - edge - 0.8, h - 2 * edge
+    front.paste(cover.resize(size(cw, ch), Image.LANCZOS), size(0.8, edge))
+    shine = Image.new('L', front.size)
+    ImageDraw.Draw(shine).polygon([size(w * 0.60, 0), size(w * 0.86, 0), size(w * 0.30, h), size(w * 0.04, h)], fill=15)
+    front.paste((255, 255, 255, 255), mask=ImageChops.multiply(shine.filter(ImageFilter.GaussianBlur(26)), front.getchannel('A')))
+    side = drawn(plastic + f'<rect width="{h}" height="{d}" fill="url(#g)"/>', h, d).resize(size(h, d), Image.LANCZOS)
+    side.paste(load('xbox-side').resize(size(h - 2 * edge, d - 0.8), Image.LANCZOS), size(edge, 0.4))
+    made['xbox-case-front'], made['xbox-case-side'] = front, side
+    return 'xbox-case', w, h, d
+
+
 def lying(canvas, picture, x, ground, turn):
     picture = picture.rotate(turn, Image.BICUBIC, expand=True)
     at = (round(x * 2), round(ground * 2 - picture.height))
@@ -145,4 +168,10 @@ small(together, 'boxes')
 small(scene(1840, 1330, (box, 'megadrive', 210, 1225, 122.5, 181, 28), (lying, megadrive_cartridge(), 985, 1255, 4)), 'megadrive-box')
 small(scene(1500, 1040, (box, 'gameboy', 230, 920, 125, 125, 21), (lying, gameboy_cartridge(), 1045, 965, -7)), 'gameboy-box', 1500)
 small(load('megadrive-cover'), 'megadrive-cover')
+name, *measures = xbox_case()
+disc = load('xbox-disc').resize((round(118 * S * 2),) * 2, Image.LANCZOS)
+xbox = scene(1840, 1390, (box, name, 170, 1285, *measures), (lying, disc, 1010, 1318, -9))
+xbox.save(FOLDER / 'xbox.png', optimize=True)
+small(xbox, 'xbox-box')
+small(load('xbox-cover'), 'xbox-cover')
 small(side_by_side('gameboy-back', 'gameboy-side', 'gameboy-front'), 'gameboy-cover')

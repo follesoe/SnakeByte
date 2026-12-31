@@ -1,4 +1,4 @@
-"""Lays out the boxes and the labels, in millimetres: layout.py PAINTINGS OUT
+"""Lays out the boxes and the labels, in millimetres: layout.py PAINTINGS OUT, and with xbox after it only those for the Xbox
 
 PAINTINGS is the folder with what paint has painted. In OUT there will be a PDF in real size for each thing to print,
 and a picture of each front. All letters become outlines, so the PDFs need no fonts.
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import segno
 import uharfbuzz as hb
-from PIL import Image
+from PIL import Image, ImageDraw
 
 PAINTINGS, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 HERE = Path(__file__).resolve().parent
@@ -23,6 +23,8 @@ GB_BOX = (125, 125, 21)  # width, height, depth
 GB_LABEL = (42, 37, 1.5)  # width, height, radius of the corners
 MD_COVER = (273, 181, 28)  # width of the whole cover, height, width of the spine
 MD_LABEL = (74.7, 67.7, 7.7)  # width, height, how much of it is folded over the top edge
+XBOX_COVER = (273, 183, 14)  # width of the whole cover, height, width of the spine
+XBOX_DISC = (118, 22)  # across the disc, across the hole in its label
 BLEED = 3
 
 # --- Letters ----------------------------------------------------------------------------------------------------------
@@ -286,8 +288,8 @@ def grid(x, y, w, h, step=4.2, left=0, top=0):
 
 
 # --- The names of the consoles ----------------------------------------------------------------------------------------
-# Drawn by hand after the originals, on European boxes. The names and the logos belong to Nintendo and SEGA. Where the
-# makers have their own names, it says HOMEBREW here.
+# Drawn by hand after the originals, on European boxes. The names and the logos belong to Nintendo, SEGA and Microsoft.
+# Where the makers have their own names, it says HOMEBREW here.
 
 GAME_BOY = (4313, 43, 766)  # length, top and bottom of the letters
 GAME_BOY_LETTERS = (
@@ -373,6 +375,69 @@ def mega_drive(x, y, w):
         f'<ellipse cx="1920" cy="155" rx="385" ry="90.5" fill="{oval}"/>' + text(HEAVY, 'HOMEBREW', 1920, 199, 122, '#000', 'middle', 7)
         + ''.join(f'<circle cx="{at}" cy="427.5" r="47" fill="{letters}"/>' for at in (265.5, EMBLEM[0] - 265.5))
         + f'<path transform="translate(-8 0)" d="{MEGA_DRIVE_LETTERS}" fill="{letters}"/></g>'
+    )
+
+
+XBOX_LETTERS = (
+    'M0 0H27L74.5 37L122 0H149L87 50L149 100H122L74.500 63L27 100H0L62 50Z',  # X
+    'M173 0H276Q290 20 291 38L283 50L291 60Q289 82 276 100H173Q163 82 159.500 58H142V42H159.500Q163 18 173 0Z'
+    'M184 16Q178 28 176 42H273Q272 28 266 16ZM176 58Q178 72 184 84H266Q272 72 273 58Z',  # B
+    'M323 0H426Q458 50 426 100H323Q293 50 323 0ZM334 16Q315 50 334 84H415Q434 50 415 16Z',  # O
+    'M450 0H477L524.5 37L572 0H599L537 50L599 100H572L524.500 63L477 100H450L512 50Z',  # X
+)
+XBOX_GREEN = '#9bd32b'
+
+
+def xbox(x, y, tall, turn=0, anchor='start', colour=XBOX_GREEN):
+    """The letters are as high as tall, and hang down from y."""
+    left = {'start': 0, 'middle': 299.5, 'end': 599}[anchor]
+    parts = ''.join(f'<path fill-rule="evenodd" d="{d}"/>' for d in XBOX_LETTERS)
+    return f'<g transform="translate({x} {y}) rotate({turn}) scale({tall / 100:.5f}) translate({-left} 0)" fill="{colour}">{parts}</g>'
+
+
+# The X, around 0: what of it is turned to the left, and its left leg. The right side is the same in a mirror.
+X_WING = 'M-168 -143Q-88 -80 0 -52V22L-51 69V-20Q-104 -72 -168 -143Z'
+X_LEG = 'M-51 -3V69Q-118 126 -206 177Q-122 96 -51 -3Z'
+X_EDGE = 'M-168 -143Q-88 -84 0 -64V-52Q-88 -80 -168 -143Z'  # the upper edge, which catches the light
+X_SIDE = 'M-51 -20V-3Q-122 96 -206 177Q-130 92 -51 -20Z'
+
+
+def x_mark(x, y, w, turn=0):
+    """The X beside the letters, w wide, cut like a stone"""
+    mirror = 'transform="scale(-1 1)"'
+    glow = named()
+    left, a = gradient([(0, '#4f9a1c'), (0.5, '#8ccb2a'), (1, '#d6ea3f')], 0, 0, 0.6, 1)
+    right, b = gradient([(0, '#2c7a1a'), (0.45, '#5fae24'), (1, '#c4e238')], 1, 0.1, 0.2, 1)
+    leg, c = gradient([(0, '#2d6f14'), (0.45, '#77b826'), (1, '#c9e63a')], 1, 0, 0.2, 1)
+    edge, d = gradient([(0, '#40502c'), (0.6, '#cfdccb'), (1, '#ffffff')], 0, 0, 1, 1)
+    side, e = gradient([(0, '#e9f3e2'), (1, '#4f6b34')], 1, 0, 0, 1)
+    return (
+        f'<g transform="translate({x} {y}) rotate({turn}) scale({w / 414:.5f})">{a}{b}{c}{d}{e}'
+        f'<radialGradient id="{glow}"><stop offset="0" stop-color="#dfe8dc" stop-opacity=".75"/><stop offset=".5" stop-color="#9aa89a" stop-opacity=".26"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
+        f'<ellipse cx="34" cy="-52" rx="150" ry="112" fill="url(#{glow})"/>'
+        f'<path d="{X_SIDE}" fill="url(#{side})"/><path d="{X_SIDE}" {mirror} fill="url(#{side})"/><path d="{X_LEG}" fill="url(#{leg})"/><path d="{X_LEG}" {mirror} fill="url(#{leg})"/>'
+        f'<path d="{X_EDGE}" fill="url(#{edge})"/><path d="{X_EDGE}" {mirror} fill="url(#{edge})"/><path d="{X_WING}" fill="url(#{left})"/><path d="{X_WING}" {mirror} fill="url(#{right})"/></g>'
+    )
+
+
+def jewel(x, y, r):
+    """The green stone in the corner of the cover, in its black ring. The X is cut into it."""
+    base, light, gloss, soft = named(), named(), named(), named()
+    mirror = 'transform="scale(-1 1)"'
+    wing, a = gradient([(0, '#5b9f1e', ), (0.5, '#8fc52c'), (1, '#c2dc34')], 0, 0, 0.7, 1)
+    dark, b = gradient([(0, '#a9cf35'), (0.55, '#6fb024'), (1, '#c9dd3a')], 0, 0, 0.8, 1)
+    leg, c = gradient([(0, '#4f8f1c'), (0.5, '#a4cb33'), (1, '#e6ee52')], 1, 0, 0.3, 1)
+    shape = 'M-68 -34C-86 -12 -92 6 -93 18C-84 -6 -62 -22 -32 -26C-46 -34 -56 -37 -68 -34Z'
+    return (
+        f'{a}{b}{c}<radialGradient id="{base}" cx=".62" cy=".62" r=".72"><stop offset="0" stop-color="#f7f56a"/><stop offset=".34" stop-color="#e2ec45"/><stop offset=".66" stop-color="#93c92f"/><stop offset=".92" stop-color="#4b9a20"/><stop offset="1" stop-color="#2c6c14"/></radialGradient>'
+        f'<radialGradient id="{light}" cx=".72" cy=".74" r=".42"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#ffffe4" stop-opacity=".92"/><stop offset="1" stop-color="#f6f668" stop-opacity="0"/></radialGradient>'
+        f'<linearGradient id="{gloss}" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        f'<linearGradient id="{soft}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a928a"/><stop offset=".3" stop-color="#2a2f2a"/><stop offset="1" stop-color="#101310"/></linearGradient>'
+        f'<g transform="translate({x} {y}) scale({r / 100:.5f})"><circle r="117.500" fill="#050705" stroke="url(#{soft})" stroke-width="1.2"/><circle r="103" fill="none" stroke="#1c221c" stroke-width="3"/>'
+        f'<circle r="100" fill="url(#{base})" stroke="#c6e04a" stroke-width="1.6"/><circle r="99" fill="url(#{light})"/>'
+        f'<g transform="translate(0 -7) scale(.292)"><path d="{X_LEG}" fill="url(#{leg})" opacity=".92"/><path d="{X_LEG}" {mirror} fill="url(#{leg})" opacity=".8"/><path d="{X_WING}" fill="url(#{wing})" opacity=".95"/><path d="{X_WING}" {mirror} fill="url(#{dark})" opacity=".95"/>'
+        '<path d="M-168 -143Q-88 -84 0 -56Q88 -84 168 -143" fill="none" stroke="#fdffd8" stroke-width="6" stroke-linejoin="round" opacity=".95"/><path d="M-206 177Q-126 94 -51 -12M206 177Q126 94 51 -12" fill="none" stroke="#fdffd8" stroke-width="6" stroke-linecap="round" opacity=".95"/>'
+        f'<path d="M0 -52V22" stroke="#5c9a20" stroke-width="3" opacity=".7"/></g><path d="{shape}" transform="translate(0 -14)" fill="url(#{gloss})"/></g>'
     )
 
 
@@ -674,6 +739,210 @@ def md_label():
     return w, h, out, 1.5, b, fold
 
 
+# --- The Xbox ---------------------------------------------------------------------------------------------------------
+
+# The letters of the title screen as lines, 4 wide and 6 high
+TUBES = {
+    'S': [[(4, 1), (3, 0), (1, 0), (0, 1), (0, 2), (1, 3), (3, 3), (4, 4), (4, 5), (3, 6), (1, 6), (0, 5)]],
+    'N': [[(0, 6), (0, 0), (0.8, 0), (3.2, 6), (4, 6), (4, 0)]],
+    'A': [[(0, 6), (0, 1.5), (1.5, 0), (2.5, 0), (4, 1.5), (4, 6)], [(0, 3.8), (4, 3.8)]],
+    'K': [[(0, 0), (0, 6)], [(4, 0), (1.2, 3), (4, 6)], [(0, 3), (1.2, 3)]],
+    'E': [[(4, 0), (1, 0), (0, 1), (0, 5), (1, 6), (4, 6)], [(0, 3), (3.2, 3)]],
+    'B': [[(0, 0), (3, 0), (4, 1), (4, 2), (3, 3), (4, 4), (4, 5), (3, 6), (0, 6), (0, 0), (0.5, 0)], [(0, 3), (3, 3)]],
+    'Y': [[(0, 0), (0, 1), (2, 3), (4, 1), (4, 0)], [(2, 3), (2, 6)]],
+    'T': [[(0, 0), (4, 0)], [(2, 0), (2, 6)]],
+    '-': [[(0, 3), (1.4, 3)]],
+}
+WORDS = (51.0, 7.5)  # the name on one line, with the thickness of the letters
+PAIR = (27.9, 16.0)  # on two lines
+
+
+def steel(x, y, width, line=True):
+    """The name in steel, with the green light of the title screen inside"""
+    scale = width / (WORDS if line else PAIR)[0]
+    d, extra = '', ''
+    rows = [('SNAKE-BYTE', 0, 0)] if line else [('SNAKE', 0, 0), ('BYTE', 2.8, 8.4)]
+    for words, at, down in rows:
+        for letter in words:
+            for tube in TUBES[letter]:
+                d += 'M' + 'L'.join(f'{at + a:g} {down + b:g}' for a, b in tube)
+            at += 3.05 if letter == '-' else 5.35
+    metal, defs = named(), ''
+    stops = [(0, '#ffffff'), (0.18, '#c9d6d2'), (0.44, '#8b9d98'), (0.5, '#22302b'), (0.56, '#53645e'), (0.8, '#d5e0dc'), (1, '#f8fffb')]
+    for i, (_, _, down) in enumerate(rows):
+        inside = ''.join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in stops)
+        defs += f'<linearGradient id="{metal}{i}" gradientUnits="userSpaceOnUse" x1="0" y1="{down - 0.75}" x2="0" y2="{down + 6.75}">{inside}</linearGradient>'
+    split = d if line else None
+
+    def stroke(colour, thick, more='', path=None):
+        return f'<path d="{path or d}" fill="none" stroke="{colour}" stroke-width="{thick}" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square" {more}/>'
+
+    glow = ''.join(stroke('#59e01c', 1.9 + i * 0.34, f'opacity="{0.10 * (1 - i / 12):.3f}" style="stroke-linejoin:round;stroke-linecap:round"') for i in range(12))
+    deep = ''.join(stroke(c, 1.62, f'transform="translate({k * 0.055:.3f} {k * 0.075:.3f})"') for k, c in zip(range(9, 0, -1), ['#020503'] * 2 + ['#0f1a15', '#16241d', '#1d2f26', '#24392e', '#2b4437', '#324f40', '#395a49']))
+    if split:
+        face = stroke(f'url(#{metal}0)', 1.36)
+    else:
+        first = d[: d.index('M2.8 8.4') if 'M2.8 8.4' in d else len(d)]
+        face = stroke(f'url(#{metal}0)', 1.36, path=first) + stroke(f'url(#{metal}1)', 1.36, path=d[len(first):])
+    return (
+        f'<g transform="translate({x + 0.72 * scale:.3f} {y + 0.75 * scale:.3f}) scale({scale:.5f})">{defs}{glow}{deep}{stroke("#030605", 1.78)}{stroke("#ffffff", 1.5, 'opacity=".85"')}{face}'
+        + stroke('#0b130f', 0.66) + stroke('#1f7a08', 0.5) + stroke('#57e01a', 0.34) + stroke('#eaffc8', 0.13) + '</g>'
+    )
+
+
+def techno(x, y, w, h, step=5.2, stream=7):
+    """Black, with a machine in the dark"""
+    lines, random = '', stream
+    a = named()
+    for i in range(int(w * h / 95)):
+        random = (random * 1103515245 + 12345) & 0x7FFFFFFF
+        px, py = x + (random >> 8) % 1000 / 1000 * w, y + (random >> 13) % 1000 / 1000 * h
+        long, turn = 6 + (random >> 5) % 23, 1 if random >> 17 & 1 else -1
+        c = 2 + (random >> 9) % 4
+        lines += f'M{px:.2f} {py:.2f}h{long}l{c} {c * turn}h{long * 0.6:.2f}' if random >> 11 & 1 else f'M{px:.2f} {py:.2f}v{long}l{c * turn} {c}v{long * 0.6:.2f}'
+    return (
+        f'<radialGradient id="{a}" cx=".5" cy=".32" r=".85"><stop offset="0" stop-color="#14300f"/><stop offset=".55" stop-color="#091408"/><stop offset="1" stop-color="#030503"/></radialGradient>'
+        + rect(x, y, w, h, f'url(#{a})') + f'<path d="{lines}" fill="none" stroke="#5fae1c" stroke-width=".22" opacity=".30"/><path d="{lines}" transform="translate(.35 .35)" fill="none" stroke="#000" stroke-width=".3" opacity=".6"/>'
+    )
+
+
+def plate(x, y, w, h, cut=3.2, fill='#050a06', veil=0.86, line='#7fcf1e'):
+    """A dark plate with two corners cut off"""
+    d = f'M{x + cut} {y}H{x + w}V{y + h - cut}L{x + w - cut} {y + h}H{x}V{y + cut}Z'
+    return f'<path d="{d}" fill="{fill}" opacity="{veil}"/><path d="{d}" fill="none" stroke="{line}" stroke-width=".3"/><path d="M{x} {y + cut + 7}V{y + cut}L{x + cut} {y}H{x + cut + 14}" fill="none" stroke="#c6f25a" stroke-width=".75"/>'
+
+
+def seen(name, x, y, w, cut=2.2):
+    """A picture from the console, which has enough dots of its own"""
+    picture = Image.open(HERE.parent / 'shots' / f'{name}.jpg').convert('RGB')
+    h = w * picture.height / picture.width
+    d = f'M{x + cut} {y}H{x + w}V{y + h - cut}L{x + w - cut} {y + h}H{x}V{y + cut}Z'
+    return clipped(image(picture, x, y, w, h), f'<path d="{d}"/>') + f'<path d="{d}" fill="none" stroke="#000" stroke-width="1"/><path d="{d}" fill="none" stroke="#9be02c" stroke-width=".4"/>', h
+
+
+HEADER = 18.1
+
+
+def xbox_header(w):
+    ribs = ''.join(f'M{-BLEED} {y / 100:.2f}H{w + BLEED}' for y in range(-290, int(HEADER * 100) - 20, 62))
+    x, badge, fade = 60, 29, named()
+    slanted = f'M{x + 2.6} 5.400H{x + badge + 2.6}L{x + badge} 12.900H{x}Z'
+    return (
+        rect(-BLEED, -BLEED, w + 2 * BLEED, HEADER + BLEED, '#070807') + f'<path d="{ribs}" stroke="#2f312d" stroke-width=".3"/>'
+        + f'<linearGradient id="{fade}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#070807"/><stop offset=".55" stop-color="#070807" stop-opacity=".9"/><stop offset="1" stop-color="#070807" stop-opacity="0"/></linearGradient>'
+        + rect(-BLEED, -BLEED, 80 + BLEED, HEADER + BLEED, f'url(#{fade})')
+        + x_mark(13.1, 9.9, 14.4) + xbox(21.8, 7.8, 5)
+        + f'<path d="{slanted}" fill="#070807" stroke="#a9b83c" stroke-width=".45"/>' + f'<g transform="translate({x + badge / 2 + 1.3} 10.600) skewX(-19)">{text(HEAVY, "HOMEBREW", 0, 0, 3.9, "#c3d048", "middle", 0.2)}</g>'
+        + clipped(jewel(w - 11.9, 8.3, 15.7), f'<path d="M{w - 45} {-BLEED}H{w + BLEED}V{HEADER}H{w - 45}Z"/>')
+        + rect(-BLEED, HEADER - 0.12, w + 2 * BLEED, 0.24, '#8d948b')
+    )
+
+
+def xbox_front(w, h):
+    high = h - HEADER + BLEED
+    dark, defs = named(), ''
+    defs = f'<linearGradient id="{dark}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#010302" stop-opacity="0"/><stop offset=".55" stop-color="#010302" stop-opacity=".62"/><stop offset="1" stop-color="#010302" stop-opacity=".93"/></linearGradient>'
+    title = 112
+    return (
+        fill_with(painting('roof'), 0, HEADER, w + BLEED, high, 0.5, 0.5) + defs + rect(0, h - 48, w + BLEED, 48 + BLEED, f'url(#{dark})')
+        + steel((w - title) / 2, h - 34.5, title)
+        + text(BOLD, '30 MAZES. ONE HUNGRY SNAKE. NO WAY BACK.', w / 2, h - 12.6, 3.1, '#d9f7a6', 'middle', 0.42)
+        + text(BOLD, 'CLAUDE & JONAS FOLLESOE', 6.5, h - 5, 2.2, '#c3cfc6', 'start', 0.24) + text(BOLD, '1 PLAYER', w - 6.5, h - 5, 2.2, '#c3cfc6', 'end', 0.24)
+        + xbox_header(w)
+    )
+
+
+XBOX_FACTS = ('Players 1', 'High scores on the hard disk', 'Controller that shakes', 'Widescreen', 'HDTV 720p')
+XBOX_NUMBERS = (('30', 'MAZES IN 3D'), ('6', 'METAL TUNES'), ('3', 'CAMERAS'))
+
+
+def xbox_back(w, h):
+    m, top = 7, 6.5
+    wide = 91.5
+    big, tall = seen('xbox-climb', m, 26.6, wide, 4)
+    side, room = m + wide + 3, w - 2 * m - wide - 3
+    each = (tall - 2 * 2.6) / 3
+    for i, (number, words) in enumerate(XBOX_NUMBERS):
+        y = 26.6 + i * (each + 2.6)
+        big += plate(side, y, room, each, 2.2) + text(HEAVY, number, side + room / 2, y + 9.6, 10, '#c6f25a', 'middle') + text(HEAVY, words, side + room / 2, y + 13.2, 2.1, '#f1f6ee', 'middle', 0.05)
+    y = 26.6 + tall + 3
+    across = (w - 2 * m - 6) / 3
+    small = ''
+    for i, (name, words) in enumerate((('xbox-behind', 'Get close to the snake'), ('xbox-names', 'Beat the high scores'), ('xbox-moon', 'And reach the moon'))):
+        picture, low = seen(name, m + i * (across + 3), y, across)
+        small += picture + text(STRONG, words, m + i * (across + 3) + across / 2, y + low + 3.2, 2.5, '#d9f7a6', 'middle')
+    y += low + 5.6
+    words, bottom = stories(m + 3, y + 5, w - 2 * m - 6, 2, 5, 2.4, '#b7ef3e', '#f1f6ee', 2.85)
+    foot, name = h - 23.2, 27
+    size, pad = 1.95, 1.3
+    widths = [BOLD.width(fact, size, 0.02) + 2 * pad for fact in XBOX_FACTS]
+    gap, x, chips = (w - 2 * m - sum(widths)) / (len(widths) - 1), m, ''
+    for fact, long in zip(XBOX_FACTS, widths):
+        chips += rect(x, foot, long, 3.6, '#000', 'stroke="#7fcf1e" stroke-width=".2"') + text(BOLD, fact, x + long / 2, foot + 2.5, size, '#ffffff', 'middle', 0.02)
+        x += long + gap
+    print_, end = paragraph(TEXT, f'{CREDIT}. Music by Beethoven, Grieg, Bach, Vivaldi and Dvořák, turned up to metal.', m, foot + 7.4, w - 2 * m - name, 1.95, '#b9c4ba')
+    more, _ = paragraph(TEXT, 'Homebrew, made by fans for fun. Not made, licensed or endorsed by Microsoft. It needs an Xbox that starts homebrew. Xbox is a trademark of Microsoft.', m, end, w - 2 * m - name, 1.95, '#b9c4ba')
+    return (
+        techno(-BLEED, -BLEED, w + BLEED, h + 2 * BLEED) + steel(m, top, 78) + text(BOLD, 'THE CASTLE IS DARK. THE APPLES GLOW.', m + 0.4, top + 15.9, 2.5, '#d9f7a6', tracking=0.24)
+        + code(w - m - 17.6, 5, 17.6) + big + small + plate(m, y, w - 2 * m, bottom - y - 0.4) + words + chips + print_ + more + x_mark(w - m - 20.2, foot + 9.1, 8.6) + xbox(w - m - 15.2, foot + 7.9, 2.5)
+    )
+
+
+def xbox_spine(w, h):
+    """Read from top to bottom"""
+    line = 76
+    inside = (
+        rect(-BLEED, -w, h + 2 * BLEED, w, '#040704') + rect(-BLEED, -w, h + 2 * BLEED, 0.25, '#3c6a14') + rect(-BLEED, -0.25, h + 2 * BLEED, 0.25, '#3c6a14')
+        + x_mark(10.6, -w / 2, 9.6) + xbox(18.2, -w / 2 - 1.8, 3.6) + steel(66, -w / 2 - line / WORDS[0] * WORDS[1] / 2 - 0.2, line)
+        + text(BOLD, 'SB-001', h - 7, -w / 2 + 0.95, 2.6, '#9fb09f', 'end', 0.2)
+    )
+    return f'<g transform="rotate(90)">{clipped(inside, rect(-BLEED, -w, h + 2 * BLEED, w, "#000"))}</g>'
+
+
+def xbox_cover():
+    w, h, spine = XBOX_COVER
+    front = (w - spine) / 2
+    B = BLEED
+    at = lambda x, inside: f'<g transform="translate({x} 0)">{inside}</g>'
+    out = rect(-B, -B, w + 2 * B, h + 2 * B, '#040704') + at(0, xbox_back(front, h)) + at(front + spine, clipped(xbox_front(front, h), rect(0, -B, front + B, h + 2 * B, '#000'))) + at(front, xbox_spine(spine, h))
+    return w, h, out, [((x, 0), (x, h)) for x in (front, front + spine)]
+
+
+def below(words, radius, size, fill, tracking=0):
+    """Around the lower rim, read from the left to the right"""
+    angle, scale, d = -TEXT.width(words, size, tracking) / 2 / radius, size / TEXT.face.upem, []
+    for glyph, advance in TEXT.shape(words):
+        half = advance * size / 2 / radius
+        turn = angle + half
+        d.append(f'<path transform="translate({radius * math.sin(turn):.4f} {radius * math.cos(turn):.4f}) rotate({-math.degrees(turn):.3f}) translate({-advance * size / 2:.4f} 0) scale({scale:.6f} {-scale:.6f})" d="{TEXT.outline(glyph)}"/>')
+        angle += 2 * half + tracking / radius
+    return f'<g fill="{fill}">{"".join(d)}</g>'
+
+
+def xbox_disc():
+    """Around 0"""
+    across, hole = XBOX_DISC
+    r, side = across / 2, 122
+    sky = 25.5
+    black, defs = gradient([(0, '#000000'), (0.6, '#040a04'), (1, '#0c1d08')])
+    arc = f'M{-r - 4} {-r - 4}H{r + 4}V{-sky + 9}Q0 {-sky - 12.5} {-r - 4} {-sky + 9}Z'
+    title = 76
+    # the head comes out over the arc
+    whole = painting('coil').convert('RGBA')
+    whole.putalpha(Image.open(PAINTINGS / 'coil.pgm').convert('L'))
+    dots = whole.width / side
+    part = tuple(round((a + side / 2) * dots) for a in (-r, -36, -20, -8))
+    over = image(whole.crop(part), part[0] / dots - side / 2, part[1] / dots - side / 2, (part[2] - part[0]) / dots, (part[3] - part[1]) / dots, 'PNG')
+    metal, more = gradient([(0, '#f4f8f5'), (0.5, '#8d9a92'), (1, '#e2e9e4')], 0, 0, 1, 1)
+    teeth = ''.join(f'<path d="M0 -13.200V-16.800" transform="rotate({i * 6})" stroke="#4c5a50" stroke-width=".35"/>' for i in range(60))
+    return (
+        defs + more + image(painting('coil'), -side / 2, -side / 2, side, side) + f'<path d="{arc}" fill="url(#{black})"/><path d="M{-r - 4} {-sky + 9}Q0 {-sky - 12.5} {r + 4} {-sky + 9}" fill="none" stroke="#f4fff0" stroke-width="1.1"/>'
+        + xbox(0, -53.6, 6.4, anchor='middle') + steel(-title / 2, -43.2, title) + over
+        + f'<circle r="17.6" fill="#0a120b"/><circle r="17" fill="url(#{metal})"/>{teeth}<circle r="13" fill="none" stroke="#33403a" stroke-width=".3"/><circle r="17.1" fill="none" stroke="#8ed21f" stroke-width=".5"/>'
+        + below(f'{CREDIT}. Homebrew, made by fans for fun. Not made, licensed or endorsed by Microsoft. Xbox is a trademark of Microsoft.', r - 2.2, 2.0, '#eef5ee', 0.05)
+    )
+
+
 # --- Paper ------------------------------------------------------------------------------------------------------------
 
 
@@ -726,6 +995,37 @@ def picture(name, w, h, inside, dots):
     convert([file], OUT / f'{name}.png', '-w', str(round(w * dots)), '-h', str(round(h * dots)))
 
 
+def xbox_paper(A4):
+    w, h, art, folds = xbox_cover()
+    x, y = (A4[0] - w) / 2, (A4[1] - h) / 2 - 1.5
+    cover = clipped(art, f'<rect x="{-BLEED}" y="{-BLEED}" width="{w + 2 * BLEED}" height="{h + 2 * BLEED}"/>')
+    body = f'<g transform="translate({x} {y})">{cover}</g>' + marks(x, y, w, h, BLEED + 0.5) + fold_marks(folds, x, y, 0, h, BLEED + 0.5)
+    to_pdf([sheet('xbox-cover', *A4, body + ruler(x + 6, y + h + BLEED + 6))], OUT / 'xbox-cover.pdf')
+    front = (w - XBOX_COVER[2]) / 2
+    picture('xbox-cover', w, h, art, 9.6)
+    picture('xbox-side', h, XBOX_COVER[2], f'<g transform="translate(0 {XBOX_COVER[2]}) rotate(-90)"><g transform="translate({-front} 0)">{art}</g></g>', 9.6)
+    picture('xbox-front', front, h, f'<g transform="translate({-w + front} 0)">{art}</g>', 9.6)
+
+    across, hole = XBOX_DISC
+    disc, b = xbox_disc(), 1.5
+    inside = text(STRONG, 'Labels for the disc, the same twice. Cut along the thin circles.', 15, 12, 4, '#000') + ruler(15, 22)
+    for i in range(2):
+        cx, cy = A4[1] / 2, 90 + i * (across + 2 * b + 14)
+        ring = f'M{-across / 2 - b} 0A{across / 2 + b} {across / 2 + b} 0 1 0 {across / 2 + b} 0A{across / 2 + b} {across / 2 + b} 0 1 0 {-across / 2 - b} 0Z'
+        inside += f'<g transform="translate({cx} {cy})">{clipped(disc, f"<path d={chr(34)}{ring}{chr(34)}/>")}<circle r="{across / 2}" fill="none" stroke="#000" stroke-width=".1"/><circle r="{hole / 2}" fill="#fff" stroke="#000" stroke-width=".1"/></g>'
+    to_pdf([sheet('xbox-disc', A4[1], A4[0], inside)], OUT / 'xbox-disc.pdf')
+    dots = 14
+    picture('xbox-disc', across, across, f'<g transform="translate({across / 2} {across / 2})">{disc}</g>', dots)
+    # what is outside of the disc and in the hole is not there
+    flat = Image.open(OUT / 'xbox-disc.png').convert('RGBA')
+    size = flat.width
+    mask = Image.new('L', (size * 2, size * 2))
+    ImageDraw.Draw(mask).ellipse((0, 0, size * 2 - 1, size * 2 - 1), fill=255)
+    ImageDraw.Draw(mask).ellipse([size + s * hole * dots for s in (-1, -1, 1, 1)], fill=0)
+    flat.putalpha(mask.resize((size, size), Image.LANCZOS))
+    flat.save(OUT / 'xbox-disc.png', optimize=True)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     A4, A3 = (297, 210), (420, 297)
@@ -775,6 +1075,12 @@ def main():
     to_pdf([sheet('labels', *A4, inside)], OUT / 'labels.pdf')
     picture('gameboy-label', gw, gh, gb, 28)
     picture('megadrive-label', mw, mh, md, 17)
+    xbox_paper(A4)
 
 
-main()
+if __name__ == '__main__':
+    if len(sys.argv) > 3:  # only what is for the Xbox
+        OUT.mkdir(exist_ok=True)
+        xbox_paper((297, 210))
+    else:
+        main()

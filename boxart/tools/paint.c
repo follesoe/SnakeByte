@@ -4,6 +4,9 @@
  * SCENE is tower (the Game Boy) or maze (the Mega Drive), or one of those with -wide, for the labels. Everything is a
  * distance field that rays are marched into. Then the picture gets dark outlines and is smeared into strokes, like the
  * airbrushed covers of the time.
+ *
+ * roof and coil are for the cover and the disc of the Xbox. By then covers came out of a computer, and it was allowed to
+ * show: hard moonlight, wet stone that mirrors everything, and a glow around whatever shines.
  */
 #include <math.h>
 #include <pthread.h>
@@ -65,9 +68,9 @@ static struct { V at, back, side, along; float r, s; } snake[POINTS];
 static struct { V at; float r; } chunk[POINTS / CHUNK];
 static Tower towers[16];
 static Box boxes[80];
-static int tower_count, box_count, is_maze, is_wide;
+static int tower_count, box_count, is_maze, is_wide, is_cg, is_disc;
 static V head, forward, up, right, apples[4];
-static float head_size, apple_size[4], jaw, tilt, floor_level = -1e9f;
+static float head_size, apple_size[4], jaw, tilt, floor_level = -1e9f, taper = .2f;
 static int apple_count;
 static V eye, look;
 static float zoom;
@@ -310,9 +313,12 @@ static float skin(V p, V *colour, float *shine) {
   V q = sub(p, head);
   V dark = rgb(0x0b5a24), green = rgb(0x2fae32), light = rgb(0x9be23c), gold = rgb(0xffc62e), belly = rgb(0xf0e08a);
   *shine = .75f;
+  V mark_colour = gold;
+  if (is_cg) green = rgb(0x6cc41e), light = rgb(0xc4ee3c), gold = rgb(0x118a26), dark = rgb(0x06501a), belly = rgb(0xe8eca0), mark_colour = rgb(0x0d7a22);
   V in = mul(v(dot(q, forward), dot(q, up), dot(q, right)), 1 / head_size);
   float d = snake_field(p, &i, &h);
   int on_head = in.x > -.4f && len(in) < 4 && d > .02f * head_size;
+  if (is_disc && on_head) on_head = head_field(in, NULL) * head_size < d; /* the rest of the snake is close by */
   if (on_head) {
     V u = tip(in, tilt);
     float a = u.x * 3.6f + fabsf(u.z) * 3.9f, b = u.x * 3.6f - fabsf(u.z) * 3.9f - u.y * 2;
@@ -322,7 +328,7 @@ static float skin(V p, V *colour, float *shine) {
     float stripe = step2(.2f, .08f, fabsf(u.y - .4f + (u.x - 1.f) * .16f)) * step2(1.2f, .6f, u.x) * step2(.45f, .75f, fabsf(u.z));
     back = mix(back, dark, stripe * .9f);
     float mark = step2(.34f, .26f, fabsf(fabsf(u.z) - .34f * (1.1f - u.x * .5f)) * 1.8f + fabsf(u.x - .2f) * .24f) * step2(.3f, .5f, u.y);
-    back = mix(back, gold, mark);
+    back = mix(back, mark_colour, mark);
     float lip = step2(.16f, .06f, fabsf(u.y + .03f)) * step2(.3f, .8f, u.x);
     back = mix(back, light, lip);
     V low = tip(in, -jaw);
@@ -424,6 +430,133 @@ static V sky(float x, float y, float *glow) {
 
 typedef struct { V colour; float depth; int kind; V normal; } Sample;
 
+/* --- The light of the Xbox --------------------------------------------------------------------------------- */
+
+static V look_x, look_y, look_z; /* where the camera looks */
+static struct { V at, colour; float reach; } lamps[4];
+static int lamp_count;
+
+static V cg_sky(float x, float y) {
+  float h = clamp(y, 0, 1);
+  V c = h < .5f ? mix(rgb(0x1d5a4e), rgb(0x0d2b4e), step2(.12f, .5f, h)) : mix(rgb(0x0d2b4e), rgb(0x02040c), step2(.5f, 1, h));
+  float dx = x - moon_x, dy = y - moon_y, far = sqrtf(dx * dx + dy * dy);
+  float sx = floorf(x * 110), sy = floorf(y * 110), seed = hash((int)sx, (int)sy, 11);
+  if (seed > .9f) {
+    float a = x * 110 - sx - .2f - .6f * hash((int)sx, (int)sy, 12), b = y * 110 - sy - .2f - .6f * hash((int)sx, (int)sy, 13), size = (seed - .9f) * 2.4f;
+    c = add(c, mul(v(.8f, .95f, 1), 1.7f * step2(size, 0, sqrtf(a * a + b * b)) * step2(.35f, .75f, h)));
+  }
+  c = add(c, mul(v(.45f, .85f, .95f), .55f * expf(-powf(fmaxf(far - moon_r, 0) / .10f, .75f) * 1.25f)));
+  if (far < moon_r) {
+    float nx = dx / moon_r, ny = dy / moon_r, round = sqrtf(fmaxf(1 - nx * nx - ny * ny, 0));
+    V on = v(nx * 1.5f + 3, ny * 1.5f + 1, round * 1.5f);
+    float seas = step2(.42f, .58f, fbm(on, 5)), pits = fbm(mul(on, 5), 4);
+    V moon = mul(mix(rgb(0xe9f2e6), rgb(0x6d868e), seas * .9f), (.86f + .62f * pits) * (.45f + .6f * powf(round, .6f)));
+    c = mix(c, moon, step2(moon_r, moon_r - .003f, far));
+  }
+  V q = v(x * 1.7f + 2, y * 6.5f, 9.f);
+  float warp = fbm(v(q.x + 5, q.y, q.z), 4), cloud = fbm(v(q.x * 1.4f + warp * 2.4f, q.y + warp * 1.3f, q.z + 8), 6);
+  float above = fbm(v(q.x * 1.4f + warp * 2.4f, q.y + .3f + warp * 1.3f, q.z + 8), 6), thick = step2(.5f, .72f, cloud + .12f * (1 - h));
+  V puff = mix(rgb(0x0a1a2a), rgb(0x9fd8d0), clamp(.35f + (cloud - above) * 5, 0, 1) * (.12f + .9f * expf(-fmaxf(far - moon_r * .6f, 0) * 5)));
+  return mix(c, puff, thick * lerp(.2f, .8f, step2(moon_r * .75f, moon_r * 1.3f, far)));
+}
+
+/* The same sky, for a ray that goes anywhere */
+static V cg_sky_of(V to) {
+  float z = fmaxf(dot(to, look_z), .15f);
+  return cg_sky(dot(to, look_x) / z * zoom / 2, clamp(.5f + fabsf(dot(to, look_y)) / z * zoom / 2, 0, 1));
+}
+
+static Sample cg_trace(V from, V to, float sx, float sy, int bounces) {
+  Sample out = {.depth = 1e9f};
+  float t = bounces ? .05f : .5f;
+  int kind = NOTHING, hit = 0;
+  for (int i = 0; i < (bounces ? 90 : 280) && t < 70; i++) {
+    float d = field(add(from, mul(to, t)), NULL);
+    if (d < .0006f * (t + bounces * 4)) { hit = 1; break; }
+    t += d * .92f;
+  }
+  if (!hit) {
+    out.colour = bounces ? cg_sky_of(to) : cg_sky(sx, sy);
+    return out;
+  }
+  V p = add(from, mul(to, t)), n = surface_normal(p, .0008f * (t + bounces * 6)), c = v(0, 0, 0), smooth = n, own = v(0, 0, 0), none;
+  field(p, &kind);
+  float shine = 0, e = .0022f * (t + bounces * 6), s0, mirror = 0, open_floor = 1;
+  if (kind == EYE) {
+    V q = mul(sub(p, head), 1 / head_size), u = tip(v(dot(q, forward), dot(q, up), dot(q, right)), tilt), o = norm(sub(v(u.x, u.y, fabsf(u.z)), v(1.02f, .43f, .7f)));
+    V gaze = norm(v(.55f, .05f, .85f)), across = norm(cross(v(0, 1, 0), gaze));
+    float a = dot(o, across), b = o.y - gaze.y, ring = sqrtf(a * a + b * b), rays = noise(v(atan2f(b, a) * 9, ring * 3, 1));
+    c = mix(rgb(0xff3a00), rgb(0xffd23a), step2(.7f, .1f, ring));
+    own = mul(c, 1.5f * (.6f + .7f * rays));
+    if (fabsf(a) < .15f * (1 - b * b * 2.2f)) c = own = v(0, 0, 0);
+    if (ring > .8f) c = rgb(0x0c1a08), own = v(0, 0, 0);
+    shine = 2.2f, mirror = .12f;
+  } else {
+    float high = kind == SKIN ? skin(p, &c, &shine) : relief(p, kind, &c, &shine);
+    V g = v(0, 0, 0), axis[3] = {v(1, 0, 0), v(0, 1, 0), v(0, 0, 1)};
+    for (int i = 0; i < 3; i++) {
+      V q = add(p, mul(axis[i], e));
+      float a = kind == SKIN ? skin(q, &none, &s0) : relief(q, kind, &none, &s0);
+      g = add(g, mul(axis[i], (a - high) / e));
+    }
+    g = sub(g, mul(n, dot(g, n)));
+    float steep = len(g), most = kind == FLOOR ? .5f : 1.3f;
+    if (steep > most) g = mul(g, most / steep);
+    n = norm(sub(n, g));
+    float grey = dot(c, v(.3f, .59f, .11f));
+    if (kind == STONE || kind == ROCK || kind == FLOOR || kind == ROOF) {
+      /* there was rain, and it stands in the hollows between the stones */
+      float wet = kind == FLOOR ? step2(.42f, .56f, fbm(v(p.x * .45f + 7, 3, p.z * .45f), 4)) : .15f * step2(.3f, .9f, n.y);
+      c = had(mix(v(grey, grey, grey), c, .25f), kind == ROOF ? v(.55f, .8f, 1.f) : v(.80f, .95f, 1.10f));
+      c = mul(c, 1 - .55f * wet);
+      n = norm(mix(n, smooth, wet * .88f));
+      shine = lerp(.25f, 1.3f, wet), mirror = lerp(.03f, .30f, wet), open_floor = lerp(1, .8f, wet);
+    } else if (kind == SKIN) {
+      /* deeper colours than on paper of 1990 */
+      c = v(powf(c.x, 1.18f) * .92f, powf(c.y, 1.06f) * 1.05f, powf(c.z, 1.2f) * .8f), shine = 1.15f, mirror = .05f;
+    } else if (kind == APPLE) c = had(c, v(1, .55f, .5f)), shine = 2.4f, mirror = .10f, own = v(.10f, .004f, .002f);
+    else if (kind == FANG) shine = 1.8f, mirror = .05f;
+    else if (kind == MOUTH || kind == TONGUE) shine = 1.8f, c = mul(c, .8f);
+  }
+  if (kind == WINDOW) {
+    out.colour = mul(rgb(0xffa030), 2.2f), out.depth = t, out.kind = kind, out.normal = n;
+  } else {
+    V start = add(p, mul(smooth, .012f * (1 + t * .1f)));
+    float open = bounces ? .8f : openness(p, smooth), facing = fmaxf(-dot(n, to), 0);
+    float key = fmaxf(dot(n, key_light), 0), moon = fmaxf(dot(n, moon_light), 0);
+    float lit = key > 0 ? key * (bounces ? .7f : shadow(start, key_light, 7, 14)) : 0, back = moon > 0 ? moon * (bounces ? .7f : shadow(start, moon_light, 14, 14)) : 0;
+    V light = add(add(mul(v(1.75f, 1.85f, 1.75f), lit), mul(v(1.3f, 2.3f, 2.7f), back)), mul(mix(v(.03f, .085f, .05f), v(.07f, .13f, .20f), n.y * .5f + .5f), open * 1.2f));
+    float gloss = 0;
+    V directions[2] = {key_light, moon_light};
+    float strong[2] = {lit > 0 ? 1.8f * fminf(lit * 4, 1) : 0, back > 0 ? 2.2f * fminf(back * 4, 1) : 0};
+    for (int i = 0; i < 2; i++) {
+      float close = fmaxf(dot(n, norm(sub(directions[i], to))), 0);
+      gloss += strong[i] * (powf(close, 110) + .22f * powf(close, 18));
+    }
+    V sheen = mul(v(.85f, 1, 1), gloss * shine * .75f);
+    for (int i = 0; i < lamp_count; i++) {
+      V way = sub(lamps[i].at, p);
+      float far = len(way), falls = powf(clamp(1 - far / lamps[i].reach, 0, 1), 2);
+      if (falls <= 0) continue;
+      way = mul(way, 1 / far);
+      light = add(light, mul(lamps[i].colour, fmaxf(dot(n, way), 0) * falls * (.35f + .65f * open)));
+      sheen = add(sheen, mul(lamps[i].colour, .35f * shine * falls * powf(fmaxf(dot(n, norm(sub(way, to))), 0), 40)));
+    }
+    float edge = powf(1 - facing, 4), rim = powf(1 - facing, 3) * step2(-.3f, .7f, dot(n, moon_light)) * (.3f + .7f * open);
+    V result = add(add(had(c, light), sheen), own);
+    result = add(result, mul(v(.55f, 1.1f, 1.15f), rim * (kind == SKIN || kind == APPLE || kind == FANG ? .95f : .10f)));
+    if (mirror > 0 && bounces < 1) {
+      V away = norm(sub(to, mul(n, 2 * dot(to, n))));
+      if (dot(away, smooth) < .02f) away = norm(add(away, mul(smooth, .1f)));
+      V seen = kind == SKIN ? cg_sky_of(away) : cg_trace(start, away, 0, 0, bounces + 1).colour;
+      result = add(mul(result, open_floor), mul(seen, (mirror + (1 - mirror) * edge * (kind == SKIN ? .25f : .7f)) * (.4f + .6f * open)));
+    }
+    out.colour = result, out.depth = t, out.kind = kind, out.normal = n;
+  }
+  if (!is_disc) out.colour = mix(out.colour, rgb(0x17463f), step2(12, 46, t) * .72f);
+  return out;
+}
+
 static Sample trace(V from, V to, float sx, float sy) {
   Sample out = {.depth = 1e9f};
   float glow, t = .5f;
@@ -514,7 +647,7 @@ static void lay_snake(const V *k, const V *back, int n, float r, float neck) {
     while (j < FINE - 2 && reach[j + 1] < s) j++;
     snake[i].at = fine[j], snake[i].back = wards[j];
     snake[i].s = s;
-    snake[i].r = r * powf(clamp(s / (all * .2f), .02f, 1), .7f) * lerp(neck, 1, step2(0, r * 6, to_neck));
+    snake[i].r = r * powf(clamp(s / (all * taper), .02f, 1), .7f) * lerp(neck, 1, step2(0, r * 6, to_neck));
   }
   for (int i = 0; i < POINTS; i++) {
     V along = norm(sub(snake[i < POINTS - 1 ? i + 1 : i].at, snake[i ? i - 1 : 0].at));
@@ -563,6 +696,66 @@ static void tower_scene(int wide) {
   moon_x = -.262f, moon_y = .565f, moon_r = .125f;
   if (wide) eye = v(-.9f, .3f, 13.9f), look = v(-.05f, 2.05f, 0), zoom = 2.3f, moon_x = -.385f, moon_y = .47f, moon_r = .13f;
   key_light = norm(v(-.55f, .62f, .85f)), moon_light = norm(v(-.75f, .35f, -.62f));
+}
+
+static void add_lamp(V at, V colour, float reach) {
+  lamps[lamp_count].at = at, lamps[lamp_count].colour = colour, lamps[lamp_count++].reach = reach;
+}
+
+/* The end of the climb: the snake is on the roof of the highest tower, in front of the moon. */
+static void roof_scene(void) {
+  is_cg = 1, floor_level = 0;
+  static const float way[][6] = {{-9, -2.5f, -9, 0, 1, 0}, {-6.6f, 1.2f, -5.8f, 0, 1, 0}, {-5.4f, 2.15f, -4.6f, 0, 1, 0}, {-3.9f, .85f, -3.f, 0, 1, 0}, {-1.2f, .62f, -2.4f, 0, 1, 0},
+      {2.0f, .62f, -2.3f, 0, 1, 0}, {4.1f, .62f, -.9f, 0, 1, 0}, {4.4f, .62f, 1.4f, 0, 1, 0}, {2.9f, .62f, 3.4f, 0, 1, 0}, {.4f, .62f, 4.2f, 0, 1, 0}, {-2.2f, .62f, 3.5f, 0, 1, 0},
+      {-3.3f, .72f, 1.6f, 0, 1, 0}, {-2.5f, 1.05f, -.2f, .2f, 1, 0}, {-.7f, 1.6f, -.9f, .1f, 1, -.3f}, {1.1f, 2.5f, -.9f, .3f, .8f, -.6f}, {2.05f, 3.75f, -.6f, .75f, .4f, -.6f},
+      {1.95f, 5.05f, -.05f, .5f, .5f, -.8f}, {1.25f, 5.95f, .8f, .2f, 1, -.4f}, {.45f, 6.15f, 1.8f, 0, 1, .1f}};
+  V k[40], b[40];
+  int n = 0;
+  for (unsigned i = 0; i < sizeof way / sizeof *way; i++) k[n] = v(way[i][0], way[i][1], way[i][2]), b[n++] = v(way[i][3], way[i][4], way[i][5]);
+  lay_snake(k, b, n, .66f, .84f);
+  place_head(v(-.42f, -.36f, .84f), v(-.12f, 1, .3f), .86f);
+  jaw = .60f, tilt = .30f;
+  /* the wall around the roof, with its teeth */
+  boxes[box_count++] = (Box){v(0, .55f, -6), v(12, .6f, .5f), 0};
+  for (int i = -5; i <= 5; i++) boxes[box_count++] = (Box){v(i * 2.05f + .5f, 1.45f, -6), v(.62f, .5f, .5f), 0};
+  /* the other towers are all lower */
+  static const float at[][6] = {{-8.6f, -20, 1.5f, 5.0f, 4.2f, 1.45f}, {-13.2f, -25, 1.5f, 4.2f, 4.2f, 1.7f}, {9.4f, -23, 1.7f, 5.9f, 4.7f, 1.7f}, {13.6f, -27, 1.4f, 4.4f, 4.4f, 1.45f}, {5.6f, -30, 1.2f, 3.0f, 3.6f, 1.5f}, {-5.4f, -30, 1.2f, 3.4f, 3.8f, 1.6f}};
+  for (unsigned i = 0; i < sizeof at / sizeof *at; i++) towers[tower_count++] = (Tower){v(at[i][0], -6, at[i][1]), at[i][2], at[i][3] + 6, at[i][4], at[i][5], 0};
+  apples[apple_count] = v(-2.0f, .66f, 6.4f), apple_size[apple_count++] = .66f;
+  apples[apple_count] = v(-.55f, .44f, 6.0f), apple_size[apple_count++] = .44f;
+  eye = v(-.6f, 2.5f, 16.5f), look = v(.1f, 2.62f, 0), zoom = 2.42f;
+  moon_x = .02f, moon_y = .745f, moon_r = .225f;
+  key_light = norm(v(-.65f, .75f, .8f)), moon_light = norm(v(.25f, .55f, -.8f));
+  add_lamp(v(-.6f, 4.0f, 4.6f), v(.25f, 1.1f, .15f), 6.5f);
+  add_lamp(v(-1.8f, 1.3f, 7.8f), v(1.3f, .25f, .1f), 3.5f);
+  add_lamp(v(2, 1.6f, 6.5f), v(.12f, .9f, .1f), 8);
+}
+
+/* From above, wound around the hole in the disc. The disc has a radius of 6. */
+static void coil_scene(void) {
+  is_cg = is_disc = 1, floor_level = 0;
+  V k[90], b[90];
+  int n = 0;
+  /* once around close to the hole, and a good half round more outside of that: each angle in degrees and how far out it is */
+  static const float way[][2] = {{-408, 2.12f}, {-360, 2.12f}, {-315, 2.14f}, {-270, 2.17f}, {-225, 2.19f}, {-180, 2.21f}, {-135, 2.24f}, {-90, 2.32f}, {-45, 2.56f}, {0, 2.86f}, {45, 3.10f}, {90, 3.24f}, {135, 3.36f}, {165, 3.50f}, {184, 3.66f}};
+  const int last = sizeof way / sizeof *way - 1;
+  const float r = .50f;
+  for (int i = 0; i <= last; i++) {
+    float part = (float)i / last, angle = way[i][0] * .0174533f;
+    k[n] = v(cosf(angle) * way[i][1], r * (.12f + .88f * step2(0, .6f, part)) + .34f * step2(.88f, 1, part), sinf(angle) * way[i][1]), b[n++] = v(0, 1, 0);
+  }
+  taper = .62f;
+  lay_snake(k, b, n, r, .86f);
+  place_head(v(-.24f, .02f, -.97f), v(-.12f, 1, .1f), .70f);
+  jaw = .34f, tilt = .2f;
+  apples[apple_count] = v(3.45f, .66f, 3.0f), apple_size[apple_count++] = .66f;
+  apples[apple_count] = v(-3.75f, .5f, 3.2f), apple_size[apple_count++] = .5f;
+  apples[apple_count] = v(4.75f, .42f, .9f), apple_size[apple_count++] = .42f;
+  eye = v(0, 30, 6), look = v(0, 0, 0), zoom = 5.0f;
+  moon_x = 0, moon_y = 3, moon_r = .1f;
+  key_light = norm(v(-.62f, .62f, -.45f)), moon_light = norm(v(.75f, .42f, -.5f));
+  add_lamp(v(-4.2f, 2.6f, 4.4f), v(.3f, 1.1f, .15f), 6);
+  add_lamp(v(3.5f, 2.6f, 3.4f), v(.12f, .8f, .1f), 7);
 }
 
 static void maze_scene(int wide) {
@@ -615,6 +808,7 @@ static atomic_int row;
 static void *work(void *unused) {
   (void)unused;
   V z = norm(sub(look, eye)), x = norm(cross(z, v(0, 1, 0))), y = cross(x, z);
+  look_x = x, look_y = y, look_z = z;
   for (int j; (j = atomic_fetch_add(&row, 1)) < height;)
     for (int i = 0; i < width; i++) {
       V sum = v(0, 0, 0);
@@ -622,7 +816,7 @@ static void *work(void *unused) {
         float a = i + (s % samples + .5f) / samples, b = j + (s / samples + .5f) / samples;
         float sx = (a - width / 2.f) / height, sy = 1 - b / height;
         V to = norm(add(mul(z, zoom), add(mul(x, sx * 2), mul(y, sy * 2 - 1))));
-        Sample hit = trace(eye, to, sx, sy);
+        Sample hit = is_cg ? cg_trace(eye, to, sx, sy, 0) : trace(eye, to, sx, sy);
         V c = hit.colour;
         c = v(c.x / (1 + c.x * .32f), c.y / (1 + c.y * .32f), c.z / (1 + c.z * .32f));
         sum = add(sum, c);
@@ -678,6 +872,28 @@ static void *smear(void *unused) {
   return NULL;
 }
 
+/* What is very bright shines into its neighbours. */
+static V *bright;
+static int bright_step;
+static void *spread(void *unused) {
+  (void)unused;
+  const int across = bright_step == 1;
+  for (int j; (j = atomic_fetch_add(&row, 1)) < height;)
+    for (int i = 0; i < width; i++) {
+      V sum = v(0, 0, 0);
+      float weights = 0;
+      const float reach = height / 42.f;
+      for (int k = -24; k <= 24; k++) {
+        int x = across ? i + (int)(k * reach / 12) : i, y = across ? j : j + (int)(k * reach / 12);
+        if (x < 0 || y < 0 || x >= width || y >= height) continue;
+        float w = expf(-k * k / 40.f) + .12f * expf(-k * k / 260.f);
+        sum = add(sum, mul((across ? bright : smeared)[y * width + x], w)), weights += w;
+      }
+      (across ? smeared : bright)[j * width + i] = mul(sum, 1 / weights);
+    }
+  return NULL;
+}
+
 static void together(void *(*what)(void *)) {
   pthread_t threads[8];
   row = 0;
@@ -688,18 +904,33 @@ static void together(void *(*what)(void *)) {
 int main(int n, char **arguments) {
   if (n != 6 && n != 7) return fprintf(stderr, "paint SCENE WIDTH HEIGHT SAMPLES OUT.ppm [MASK.pgm]\n"), 1;
   int wide = is_wide = strstr(arguments[1], "-wide") != NULL;
-  if (!strncmp(arguments[1], "maze", 4)) maze_scene(wide);
+  if (!strcmp(arguments[1], "roof")) roof_scene();
+  else if (!strcmp(arguments[1], "coil")) coil_scene();
+  else if (!strncmp(arguments[1], "maze", 4)) maze_scene(wide);
   else tower_scene(wide);
   width = atoi(arguments[2]), height = atoi(arguments[3]), samples = atoi(arguments[4]);
   int all = width * height;
   picture = malloc(all * sizeof *picture), smeared = malloc(all * sizeof *smeared), depth = malloc(all * sizeof *depth);
   kinds = malloc(all * sizeof *kinds), normals = malloc(all * sizeof *normals), front = calloc(all, sizeof *front);
   together(work);
-  for (int i = 0; i < all; i++) smeared[i] = picture[i];
-  for (int j = 0; j < height; j++)
-    for (int i = 0; i < width; i++) smeared[j * width + i] = mul(picture[j * width + i], 1 - .82f * line_at(i, j));
-  memcpy(picture, smeared, all * sizeof *picture);
-  together(smear);
+  if (is_cg) {
+    bright = malloc(all * sizeof *bright);
+    for (int i = 0; i < all; i++) bright[i] = mul(picture[i], step2(.55f, 1.2f, fmaxf(picture[i].x, fmaxf(picture[i].y, picture[i].z))));
+    bright_step = 1, together(spread);
+    bright_step = 2, together(spread);
+    for (int i = 0; i < all; i++) {
+      V c = add(picture[i], mul(bright[i], .42f));
+      float dx = (float)(i % width) / width - .5f, dy = (float)(i / width) / height - .5f, veil = is_disc ? 1 : 1 - .9f * step2(.25f, .85f, sqrtf(dx * dx + dy * dy));
+      c = mul(c, 1.05f * veil);
+      /* dark places get darker */
+      picture[i] = smeared[i] = v(c.x * c.x / (c.x + .035f), c.y * c.y / (c.y + .035f), c.z * c.z / (c.z + .035f));
+    }
+  } else {
+    for (int j = 0; j < height; j++)
+      for (int i = 0; i < width; i++) smeared[j * width + i] = mul(picture[j * width + i], 1 - .82f * line_at(i, j));
+    memcpy(picture, smeared, all * sizeof *picture);
+    together(smear);
+  }
   FILE *f = fopen(arguments[5], "wb");
   if (!f) return perror(arguments[5]), 1;
   fprintf(f, "P6\n%d %d\n255\n", width, height);
