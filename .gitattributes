@@ -12,12 +12,13 @@
 *.m4a binary
 *.wav binary
 
-# The print sheets, the pictures of the boxes and of the Xbox, and the sounds and icons of the app are in Git LFS. Nothing else is:
-# the page and the tests need the real files, and they get their files without LFS.
+# The print sheets, the pictures of the boxes, of the Xbox and of the app, and the sounds and icons of the app are in Git LFS.
+# Nothing else is: the page and the tests need the real files, and they get their files without LFS.
 boxart/**/*.png filter=lfs diff=lfs merge=lfs -text
 boxart/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 boxart/**/*.pdf filter=lfs diff=lfs merge=lfs -text
 docs/images/xbox*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/images/apple*.jpg filter=lfs diff=lfs merge=lfs -text
 apple/SnakeByte/**/*.m4a filter=lfs diff=lfs merge=lfs -text
 apple/SnakeByte/**/*.wav filter=lfs diff=lfs merge=lfs -text
 apple/SnakeByte/**/*.png filter=lfs diff=lfs merge=lfs -text

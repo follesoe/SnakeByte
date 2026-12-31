@@ -1,0 +1,18 @@
+// Settings for the project. What is only true for you goes into Team.xcconfig, which Git does not know:
+//
+//     DEVELOPMENT_TEAM = ABCDE12345
+//     SNAKEBYTE_ONLINE = YES
+//
+// The second line switches Game Center and iCloud on. Apple allows them only for a team with a paid membership, so without
+// it the app is built without them, and keeps everything on the device.
+
+SNAKEBYTE_ONLINE = NO
+
+// With YES only the first 6 mazes are free, and the others are a purchase in the App Store. Whoever builds the game has all of it.
+SNAKEBYTE_SHOP = NO
+
+SNAKEBYTE_ENTITLEMENTS_NO =
+SNAKEBYTE_ENTITLEMENTS_YES = SnakeByte/SnakeByte.entitlements
+CODE_SIGN_ENTITLEMENTS = $(SNAKEBYTE_ENTITLEMENTS_$(SNAKEBYTE_ONLINE))
+
+#include? "Team.xcconfig"

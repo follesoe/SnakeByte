@@ -1,0 +1,219 @@
+<div align="center">
+
+# Snake Summit
+
+**30 mazes up a mountain of blocks, on iPhone, iPad, Mac, Apple TV and Vision Pro.**
+
+[How to play](#play) · [Two players](#two-players) · [Ten worlds](#ten-worlds) · [iPhone Duo](#on-iphone-duo) · [Build the app](#build-it) · [Game Center and iCloud](#game-center-and-icloud)
+
+</div>
+
+This is one app for all five, written in Swift with RealityKit and SwiftUI. The mazes and the rules are those of [Snake-Byte](../README.md#five-ways-to-play-it) from 1983, only the way leads up a mountain here, and so the game has a name of its own. In the code it is still called SnakeByte, like the rest of the repository.
+
+<img src="../docs/images/apple.jpg" width="100%" alt="Six pictures of the game: the title, with the mountain and the castle on its top, and mazes on a beach with palms, between rows of tulips, between streams of lava, in the snow, and at night with lights in the windows.">
+
+It speaks English, German, French, Spanish, Portuguese as in Brazil, Italian and Norwegian, and follows the language of the device.
+
+It runs on a Mac, an iPhone and an Apple TV, and is tested in the simulators of iPhone, iPhone Duo, iPad, Apple TV and Vision Pro. It has not been on a real Vision Pro yet.
+
+## Play
+
+Eat ten apples, and the gate in the north wall opens: its lamps turn green, and a carpet with arrows leads there. Every apple makes you longer, and if you take too long, three more appear. The way out leads up the stairs to the next maze. You have three lives, and get another one for every maze you finish. After maze 30 there is only the roof, and then it all begins again at the next stage, which is faster. There are four.
+
+| | Steer | Choose | Pause |
+|---|---|---|---|
+| **iPhone and iPad** | Swipe. The finger can stay on the glass and go on to the next corner | Tap | The button in the corner |
+| **Mac**, or any keyboard | <kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd>, <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, or <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>M</kbd> as in 1983 | <kbd>Return</kbd> | <kbd>Esc</kbd> or <kbd>P</kbd> |
+| **Apple TV** | Press the ring of the remote. On the older remote, which has none, swipe | Click | Play/Pause or Back |
+| **Vision Pro** | Pinch, and move the hand | Look and pinch | The button beside the numbers |
+| **Game controller**, on all of them | Left stick or pad | A | Menu |
+
+You see the whole maze at once, as from a tower. On Vision Pro you walk around it yourself.
+
+### A little kinder than in 1983
+
+A turn does not have to come at exactly the right moment, whatever you steer with:
+
+- **Too late.** In front of a wall, or of itself, the snake stops for up to two cells' time. A turn that comes in that moment still counts, and without one it crashes.
+- **Too early.** A turn that would lead straight into a wall waits for an opening, for up to three cells. Steer the other way, and it is forgotten.
+- **Not quite straight.** On a phone or a tablet, a swipe counts after 8 points. As the snake can only turn to its sides, a slanting one means the turn.
+
+The first three mazes are a little slower, at 75, 85 and 95 percent of the pace of the original, so that one can find the way around. From maze 4 on, and everywhere from the second stage on, the snake is as quick as in 1983.
+
+The rest is as it was: the mazes, the apples and the points.
+
+### Climbs that wait for you
+
+A climb does not have to be done in one go. The game keeps it at the entrance of every maze, when you pause, and when you leave the app, also in the middle of a maze. The title then says *Continue maze 14*, and the snake stands exactly where you left it, until you steer. Up to three climbs can wait side by side, so a new game costs you nothing.
+
+The eight best scores are kept with the name and the time.
+
+With [iCloud](#game-center-and-icloud), all of this is the same on all your devices: begin on the iPhone and go on at the Mac. With Game Center there are two leaderboards, one for ever and one that begins again every Monday, nine achievements, and challenges among friends, which you start from the high scores on iPhone, iPad and Mac.
+
+<img src="../docs/images/apple-screens.jpg" width="100%" alt="The title on an upright iPhone, a half-open iPhone Duo on a table with the maze on its upper half and the numbers on the lower one, an upright iPad, a green maze as a model of about a metre in a living room on Vision Pro, and an iPhone Duo held like a book.">
+
+## Two players
+
+Green plays against blue, on a Mac and on Apple TV, and on an iPhone or iPad as soon as two game controllers are connected. There are three ways to play it:
+
+<img src="../docs/images/apple-two.jpg" width="100%" alt="Four pictures. A green and a blue snake in the same maze on a beach, with the numbers of both in the corners. A split screen with the same maze twice: the green snake still eats apples, while the gate is open for the blue one. A split screen where green is in a flower garden with 640 points, and blue goes up the stairs from a lake with 1680. And the end of such a game: blue wins, and is on the list of high scores.">
+
+| | Same maze | Side by side | High score |
+|---|---|---|---|
+| **The maze** | Both snakes are in it, one from below and one from above, and they change places for the next one | Each has the same maze in a half of the screen, with the apples in the same places | Each has a half of the screen and climbs alone from maze 1, at their own pace |
+| **To win** | Eat more of the ten apples than the other one. When both have as many, the next apple decides | Eat ten apples, and be the first one out through the gate | Have more points when both are out of lives |
+| **A crash** | Into a wall, yourself or the other snake costs you an apple, and you come back through your door | You come back through your door, and that costs you time | Costs one of your three lives. Every maze you finish gives you another one |
+| **It is over** | When one has won three mazes | When one has won three mazes | When both are out of lives. Whoever is out first can watch the other one |
+
+*High score* is the game for one, twice at the same time, with the same rules and points. So it counts: whoever is good enough comes on the list of high scores, and can write a name there. It does not count for Game Center, which only knows one of you. On the roof above maze 30 you go on by steering, and the other one does not have to wait.
+
+| | Green | Blue |
+|---|---|---|
+| **Mac** | Arrow keys | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> |
+| **Mac with one controller** | Keyboard | Controller |
+| **Apple TV with one controller** | Remote | Controller |
+| **Two controllers**, on all but Vision Pro | The first one | The second one |
+
+For the first two you choose the world where you begin, and the mazes go on from there. When a controller is gone, the game waits for it. The snakes are as quick as for one player, so also a little slower in the first three mazes, and turns are forgiven in the same way. A game for two is not kept for another day.
+
+## Ten worlds
+
+The mountain is built of blocks and stands in the sun, with ten worlds of three mazes each. The way up begins in a green meadow and goes past a tropical island, a flower garden, a desert, a lake with water lilies, a forest in autumn, a volcano, the snow and a cave of crystals, to a castle at night. Water and lava move, but only beside the maze: the snake never gets there. The walls stand out clearly from the floor everywhere, so that a maze is easy to read.
+
+The signs with the numbers are built from the walls of the maze you are in, so they change with the mountain, from earth with grass and bamboo with flowers to ice with snow and purple stone at night. The time left for an apple is a ring of blocks around it, and a small mountain shows how far up you are.
+
+The music is that of the Xbox: Grieg, Bach, Vivaldi, Dvořák, Beethoven and one tune of the game's own, [played by a metal band](../xbox/README.md#up-the-tower). It changes as you climb. On iPhone and iPad your own music goes on instead, if there is any, together with the effects.
+
+## On iPhone Duo
+
+The game fills both screens, and goes on where it was when you fold or unfold the phone. It pauses at that moment, so that the snake does not run into a wall while your hands are busy.
+
+- **Open**, it has the large screen to itself, upright or sideways.
+- **Half open**, nothing important lies in the fold. Stand it on a table, and the maze is on the upper half, with the numbers and the menus on a board on the lower one. Hold it like a book, and they are on the left and on the right. You can swipe on both halves.
+- **Closed**, the numbers and the name keep clear of the camera in the corner.
+
+It is only tested in the simulator so far.
+
+## How it is made
+
+There are two parts. [`SnakeByteKit`](SnakeByteKit) is a package without any graphics, and [`SnakeByte`](SnakeByte) is the app that shows it.
+
+- **The rules** are written anew in Swift, from what the original program does. 43 recorded games of the original run through them in the tests, and every single pause has to come at the same time, with the same apples, points and lives.
+- **The way of the snake** is worked out as on the Xbox: a key turns the nose in the very cell that it is in, and the body follows exactly. So a turn is seen as soon as the key is pressed.
+- **On the remote of the Apple TV** only the ring steers. A thumb that presses it also slides over the pad, and in a recorded game more than a third of all turns were swipes that nobody meant. A thumb in a hurry goes on to the next side without letting go, and [`Thumb`](SnakeByteKit/Sources/SnakeByteKit/Thumb.swift) counts that as one more turn. Who swipes in a maze and has not pressed the ring yet is told to. In the menus, swipes work as everywhere on Apple TV.
+- **The rules for a race** are in [`Arena`](SnakeByteKit/Sources/SnakeByteKit/Arena.swift) and [`Duel`](SnakeByteKit/Sources/SnakeByteKit/Duel.swift), beside those of the original and not in them. In the tests two players made of code play all 30 mazes against each other, both ways. Two who play for the high score have the rules of one player each.
+- **No picture and no model in the game comes from a file.** The blocks, the water, the moon and the snake are worked out from numbers when the game starts, the next maze always while you play the one below it.
+- **RealityKit** does the light: the moon or the sun with shadows, lamps that move, reflections of the sky, and the glow around everything that shines.
+- **On Apple TV** the world is drawn with as many points as there is time for, and made as large as the television, while signs and menus stay as sharp as the screen. An Apple TV 4K of 2021 needs 60 ms to light all points of a 4K picture, and has 20. With 900 lines it is always in time. The Apple TV 4K of the fourth generation draws 1800 lines. All 2160 look possible there at first, but within a minute and a half every second picture came too late. [`Detail`](SnakeByteKit/Sources/SnakeByteKit/Detail.swift) chooses, and goes further down by itself where that is not enough.
+- **On Vision Pro** the same maze is a model of about a metre that leans a little towards you, with the numbers above it. There is no camera that could climb there, so the tower comes down instead.
+
+## Words and languages
+
+All words are in one string catalogue, [`Localizable.xcstrings`](SnakeByte/Localizable.xcstrings), which Xcode opens as a table with a column for each language. The English text is the key, so the code reads like the game. Where a word means two things, such as *Open* for the gate and for the shop, it has a name of its own.
+
+To add a language, choose the project in Xcode, then *Info* and the plus below *Localizations*, and fill in the new column. Game Center has its own texts in [`SnakeByte.gamekit`](SnakeByte.gamekit). To see the game in another language than that of the Mac, start it with `-AppleLanguages "(de)"`.
+
+- **The letters** are the game's own, and are built of blocks. They have all that the Latin languages of Europe need: accents are put together with their letters, so nearly all of them are there without being drawn one by one. A text with any other sign, such as a name in Greek or Japanese, is shown in the letters of the system.
+- **Long words get smaller letters.** German often needs a third more room than English. A sign takes as much as there is and makes its blocks smaller, if it can by whole pixels, so that they stay sharp.
+- **The tests** go through all languages on six screens: every text is translated, the letters know every sign, nothing goes over an edge, and nothing gets too small.
+
+## Build it
+
+You need Xcode 27 and a device with system version 27, or its simulator. The sounds and the icons are in [Git LFS](https://git-lfs.com), so get them first with `git lfs pull`. Then open the project, choose a device and press Run:
+
+```sh
+open SnakeByte.xcodeproj
+```
+
+For a device of your own, choose your team under *Signing & Capabilities*, and change the bundle identifier to one of yours. Or write the team into a file `Team.xcconfig` beside the project, which Git ignores.
+
+The tests of the rules take a few seconds:
+
+```sh
+cd SnakeByteKit
+swift test
+```
+
+The tests of the menus, the controls, the layout, the purchase and the end of a game run in the app itself, on a simulator:
+
+```sh
+xcodebuild test -scheme SnakeByte -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+```
+
+### Pictures
+
+The debug build for the Mac paints pictures of the game without opening it, at twice the size. Build it without a signature, or the sandbox keeps it from writing them where you want:
+
+```sh
+xcodebuild -scheme SnakeByte -configuration Debug -destination platform=macOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+"build/Build/Products/Debug/Snake Summit.app/Contents/MacOS/Snake Summit" -silent YES -picture maze.png -size 1280x720 -after 8 \
+  -recording SnakeByteKit/Tests/SnakeByteKitTests/Recordings/maze-19.txt
+```
+
+`-maze 13` starts in that maze, and `-page` shows `pause`, `scores`, `result`, `name`, `roof`, `saved`, `climbs`, `goon`, `tower`, `ring`, which is the hint for those who swipe on Apple TV, or `gate`, where the way out is open from the start. `-duel together`, `-duel apart` or `-duel score` lets two players made of code play against each other, and `-page two` shows the menu for it, with `-pads 2` as if there were two controllers. For the high score, `-other 14` is the maze of the blue one, `-steered blue` leaves the green one to itself, and `-page won`, `names` or `list` shows how it ends. `-shop pretend` acts as if the shop were there, and `-bare YES` leaves out all signs. `-free 62,0,34,0` keeps the edges free as on an iPhone: the points at the top, the left, the bottom and the right.
+
+### Speed and steering on a real Apple TV
+
+The simulator says nothing about how fast a device is, and its remote has no pad for a thumb. With `-meter YES`, a debug build on a real one plays by itself and says every two seconds how many pictures there were, and how late the worst of them was. Add `SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG` to a release build, so that it is as fast as the finished game. On Apple TV, `-speed 2` draws as if the graphics chip were twice as fast as that of 2021:
+
+```sh
+xcrun devicectl device process launch --console --device "Living Room" -- no.follesoe.snakebyte -silent YES -meter YES -maze 25
+```
+
+Such a build also writes down what the remote says and what the game makes of it, and only there. This fetches it:
+
+```sh
+xcrun devicectl device copy from --device "Living Room" --domain-type appDataContainer --domain-identifier no.follesoe.snakebyte \
+  --source Library/Caches/diary.txt --destination diary.txt
+```
+
+## Game Center and iCloud
+
+The game is complete without them, and as it is here, it is built without them. Apple allows both only for a team with a paid membership. To switch them on, make a file `Team.xcconfig` beside the project:
+
+```
+DEVELOPMENT_TEAM = ABCDE12345
+SNAKEBYTE_ONLINE = YES
+```
+
+- **iCloud** then needs nothing more. The climbs and the high scores go into its key-value storage. When two devices have both been used without a network, nothing is lost: every climb stands for itself, of the same climb the one that went further stays, and two lists of scores become one.
+- **Game Center** has to know the leaderboards and achievements first. They are all described in [`SnakeByte.gamekit`](SnakeByte.gamekit), with texts and pictures. Make the app in App Store Connect, open that file in Xcode, and send it there from the editor. The names in it begin with `no.follesoe.snakebyte.`, and the game uses the same ones in [`GameCenter.swift`](SnakeByte/Play/GameCenter.swift). A score that can't be sent, on a plane for example, waits on the device until Game Center has it.
+
+[`tools/trophies.sh`](tools/trophies.sh) lets the game paint the pictures for Game Center.
+
+## The purchase
+
+Whoever builds the game from here has all 30 mazes. Only an app for the App Store has a shop, with this line in `Team.xcconfig`:
+
+```
+SNAKEBYTE_SHOP = YES
+```
+
+Mazes 1 to 6 are free then, and one purchase opens the other 24, for good and on all devices of the player. There are no ads and no subscription. The snake climbs up to maze 7, sees what comes next, and waits there. After the purchase it goes on from where it is, with its score and its lives, and whoever would rather think about it can save the climb for later.
+
+- **To try it**, choose the scheme *SnakeByte with shop* in Xcode and press Run. It uses [`SnakeByte.storekit`](SnakeByteTests/SnakeByte.storekit), a shop that only exists on your Mac: nobody pays, and no account is needed. If no price shows up, choose that file under *Edit Scheme > Run > Options > StoreKit Configuration*. *Debug > StoreKit > Manage Transactions* takes a purchase back.
+- **For the App Store**, make a non-consumable purchase in App Store Connect with the product ID `no.follesoe.snakebyte.tower`, and switch on Family Sharing. The price is set there, and the game shows it as the App Store writes it in each country.
+- **When Apple has not answered yet**, nothing is closed, and the game only asks at the entrance of a maze. So nobody who has paid is stopped in the middle of one. Money that is given back closes the gate again, and a child can ask a parent.
+
+All of it is in [`Shop.swift`](SnakeByte/Play/Shop.swift), and the tests go through it with real purchases in the test shop.
+
+## Files
+
+| | |
+|---|---|
+| `SnakeByteKit/Sources/SnakeByteKit` | The rules, the way of the snake, the cameras, swipes, high scores and climbs that wait |
+| `SnakeByteKit/Sources/SnakeByteArt` | Everything that is drawn or built from numbers |
+| `SnakeByteKit/Tests` | The tests, and the recordings of the original program |
+| `SnakeByte/Play` | The game from the title to the high scores, controls, music, iCloud, Game Center and the purchase |
+| `SnakeByte/Stage` | The mountain, the snake and the light in RealityKit |
+| `SnakeByte/Views` | Everything that lies over the picture, in SwiftUI |
+| `SnakeByte/Localizable.xcstrings` | All words, in seven languages |
+| `SnakeByteTests` | The tests of the purchase, of the end of a game, of the menus, of steering, of where things go on every screen, and of the words in every language, and the shop they use |
+| `SnakeByte.gamekit` | The leaderboards, achievements and the challenge, for Xcode and App Store Connect |
+| `SnakeByte.xcconfig` | The switches for Game Center and iCloud, and for the purchase |
+| `tools/mazes.js`, `tools/record.js` | Get the mazes and the recordings from the original program |
+| `tools/sounds.js` | Turns the sounds of the Xbox version into files for the app |
+| `tools/icons.sh` | Lets the game paint the icons, and the picture above them on Apple TV |
+| `tools/trophies.sh` | Lets the game paint the pictures for Game Center |
+
+© 2026 Jonas Follesø. Apple, iPhone, iPad, Mac, Apple TV and Apple Vision Pro are trademarks of Apple, who have nothing to do with this.

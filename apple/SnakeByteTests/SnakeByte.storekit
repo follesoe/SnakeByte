@@ -1,0 +1,34 @@
+{
+  "identifier" : "5B0A11E0",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "49.00",
+      "familyShareable" : true,
+      "internalID" : "5B0A11E1",
+      "localizations" : [
+        {
+          "description" : "Mazes 7 to 30, all the way to the roof.",
+          "displayName" : "The whole tower",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "no.follesoe.snakebyte.tower",
+      "referenceName" : "The whole tower",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_locale" : "nb_NO",
+    "_storefront" : "NOR"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

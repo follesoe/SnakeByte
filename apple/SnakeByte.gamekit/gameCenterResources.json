@@ -1,0 +1,1227 @@
+{
+  "meta": {
+    "version": "2024-11-15"
+  },
+  "resources": {
+    "achievementImages": {
+      "no.follesoe.snakebyte.gate-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.gate-en-US",
+          "url": "images/gate.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part2-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.part2-en-US",
+          "url": "images/part2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part3-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.part3-en-US",
+          "url": "images/part3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part4-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.part4-en-US",
+          "url": "images/part4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part5-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.part5-en-US",
+          "url": "images/part5.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.roof-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.roof-en-US",
+          "url": "images/roof.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage2-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.stage2-en-US",
+          "url": "images/stage2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage3-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.stage3-en-US",
+          "url": "images/stage3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage4-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.stage4-en-US",
+          "url": "images/stage4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.gate-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.gate-de-DE",
+          "url": "images/gate.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.gate-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.gate-fr-FR",
+          "url": "images/gate.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.gate-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.gate-es-ES",
+          "url": "images/gate.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.gate-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.gate-pt-BR",
+          "url": "images/gate.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.gate-it": [
+        {
+          "localID": "no.follesoe.snakebyte.gate-it",
+          "url": "images/gate.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.gate-no": [
+        {
+          "localID": "no.follesoe.snakebyte.gate-no",
+          "url": "images/gate.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part2-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.part2-de-DE",
+          "url": "images/part2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part2-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.part2-fr-FR",
+          "url": "images/part2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part2-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.part2-es-ES",
+          "url": "images/part2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part2-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.part2-pt-BR",
+          "url": "images/part2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part2-it": [
+        {
+          "localID": "no.follesoe.snakebyte.part2-it",
+          "url": "images/part2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part2-no": [
+        {
+          "localID": "no.follesoe.snakebyte.part2-no",
+          "url": "images/part2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part3-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.part3-de-DE",
+          "url": "images/part3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part3-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.part3-fr-FR",
+          "url": "images/part3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part3-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.part3-es-ES",
+          "url": "images/part3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part3-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.part3-pt-BR",
+          "url": "images/part3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part3-it": [
+        {
+          "localID": "no.follesoe.snakebyte.part3-it",
+          "url": "images/part3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part3-no": [
+        {
+          "localID": "no.follesoe.snakebyte.part3-no",
+          "url": "images/part3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part4-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.part4-de-DE",
+          "url": "images/part4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part4-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.part4-fr-FR",
+          "url": "images/part4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part4-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.part4-es-ES",
+          "url": "images/part4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part4-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.part4-pt-BR",
+          "url": "images/part4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part4-it": [
+        {
+          "localID": "no.follesoe.snakebyte.part4-it",
+          "url": "images/part4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part4-no": [
+        {
+          "localID": "no.follesoe.snakebyte.part4-no",
+          "url": "images/part4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part5-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.part5-de-DE",
+          "url": "images/part5.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part5-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.part5-fr-FR",
+          "url": "images/part5.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part5-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.part5-es-ES",
+          "url": "images/part5.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part5-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.part5-pt-BR",
+          "url": "images/part5.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part5-it": [
+        {
+          "localID": "no.follesoe.snakebyte.part5-it",
+          "url": "images/part5.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.part5-no": [
+        {
+          "localID": "no.follesoe.snakebyte.part5-no",
+          "url": "images/part5.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.roof-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.roof-de-DE",
+          "url": "images/roof.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.roof-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.roof-fr-FR",
+          "url": "images/roof.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.roof-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.roof-es-ES",
+          "url": "images/roof.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.roof-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.roof-pt-BR",
+          "url": "images/roof.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.roof-it": [
+        {
+          "localID": "no.follesoe.snakebyte.roof-it",
+          "url": "images/roof.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.roof-no": [
+        {
+          "localID": "no.follesoe.snakebyte.roof-no",
+          "url": "images/roof.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage2-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.stage2-de-DE",
+          "url": "images/stage2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage2-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.stage2-fr-FR",
+          "url": "images/stage2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage2-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.stage2-es-ES",
+          "url": "images/stage2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage2-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.stage2-pt-BR",
+          "url": "images/stage2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage2-it": [
+        {
+          "localID": "no.follesoe.snakebyte.stage2-it",
+          "url": "images/stage2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage2-no": [
+        {
+          "localID": "no.follesoe.snakebyte.stage2-no",
+          "url": "images/stage2.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage3-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.stage3-de-DE",
+          "url": "images/stage3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage3-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.stage3-fr-FR",
+          "url": "images/stage3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage3-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.stage3-es-ES",
+          "url": "images/stage3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage3-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.stage3-pt-BR",
+          "url": "images/stage3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage3-it": [
+        {
+          "localID": "no.follesoe.snakebyte.stage3-it",
+          "url": "images/stage3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage3-no": [
+        {
+          "localID": "no.follesoe.snakebyte.stage3-no",
+          "url": "images/stage3.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage4-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.stage4-de-DE",
+          "url": "images/stage4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage4-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.stage4-fr-FR",
+          "url": "images/stage4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage4-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.stage4-es-ES",
+          "url": "images/stage4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage4-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.stage4-pt-BR",
+          "url": "images/stage4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage4-it": [
+        {
+          "localID": "no.follesoe.snakebyte.stage4-it",
+          "url": "images/stage4.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.stage4-no": [
+        {
+          "localID": "no.follesoe.snakebyte.stage4-no",
+          "url": "images/stage4.jpg"
+        }
+      ]
+    },
+    "achievementLocalizations": {
+      "no.follesoe.snakebyte.gate": [
+        {
+          "afterEarnedDescription": "You climbed out of a maze.",
+          "beforeEarnedDescription": "Climb out of a maze.",
+          "localID": "no.follesoe.snakebyte.gate-en-US",
+          "locale": "en-US",
+          "name": "The first gate"
+        },
+        {
+          "afterEarnedDescription": "Du bist aus einem Labyrinth geklettert.",
+          "beforeEarnedDescription": "Klettere aus einem Labyrinth.",
+          "localID": "no.follesoe.snakebyte.gate-de-DE",
+          "locale": "de-DE",
+          "name": "Das erste Tor"
+        },
+        {
+          "afterEarnedDescription": "Tu es sorti d’un labyrinthe.",
+          "beforeEarnedDescription": "Sors d’un labyrinthe.",
+          "localID": "no.follesoe.snakebyte.gate-fr-FR",
+          "locale": "fr-FR",
+          "name": "La première porte"
+        },
+        {
+          "afterEarnedDescription": "Has salido de un laberinto.",
+          "beforeEarnedDescription": "Sal de un laberinto.",
+          "localID": "no.follesoe.snakebyte.gate-es-ES",
+          "locale": "es-ES",
+          "name": "La primera puerta"
+        },
+        {
+          "afterEarnedDescription": "Você saiu de um labirinto.",
+          "beforeEarnedDescription": "Saia de um labirinto.",
+          "localID": "no.follesoe.snakebyte.gate-pt-BR",
+          "locale": "pt-BR",
+          "name": "O primeiro portão"
+        },
+        {
+          "afterEarnedDescription": "Hai trovato l’uscita di un labirinto.",
+          "beforeEarnedDescription": "Esci da un labirinto.",
+          "localID": "no.follesoe.snakebyte.gate-it",
+          "locale": "it",
+          "name": "Il primo cancello"
+        },
+        {
+          "afterEarnedDescription": "Du klatret ut av en labyrint.",
+          "beforeEarnedDescription": "Klatre ut av en labyrint.",
+          "localID": "no.follesoe.snakebyte.gate-no",
+          "locale": "no",
+          "name": "Den første porten"
+        }
+      ],
+      "no.follesoe.snakebyte.part2": [
+        {
+          "afterEarnedDescription": "You climbed to maze 7.",
+          "beforeEarnedDescription": "Climb to maze 7.",
+          "localID": "no.follesoe.snakebyte.part2-en-US",
+          "locale": "en-US",
+          "name": "Getting higher"
+        },
+        {
+          "afterEarnedDescription": "Du bist bis Labyrinth 7 gestiegen.",
+          "beforeEarnedDescription": "Steige bis Labyrinth 7.",
+          "localID": "no.follesoe.snakebyte.part2-de-DE",
+          "locale": "de-DE",
+          "name": "Höher hinauf"
+        },
+        {
+          "afterEarnedDescription": "Tu es arrivé jusqu’au labyrinthe 7.",
+          "beforeEarnedDescription": "Monte jusqu’au labyrinthe 7.",
+          "localID": "no.follesoe.snakebyte.part2-fr-FR",
+          "locale": "fr-FR",
+          "name": "De plus en plus haut"
+        },
+        {
+          "afterEarnedDescription": "Has subido hasta el laberinto 7.",
+          "beforeEarnedDescription": "Sube hasta el laberinto 7.",
+          "localID": "no.follesoe.snakebyte.part2-es-ES",
+          "locale": "es-ES",
+          "name": "Cada vez más alto"
+        },
+        {
+          "afterEarnedDescription": "Você subiu até o labirinto 7.",
+          "beforeEarnedDescription": "Suba até o labirinto 7.",
+          "localID": "no.follesoe.snakebyte.part2-pt-BR",
+          "locale": "pt-BR",
+          "name": "Cada vez mais alto"
+        },
+        {
+          "afterEarnedDescription": "Hai raggiunto il labirinto 7.",
+          "beforeEarnedDescription": "Sali fino al labirinto 7.",
+          "localID": "no.follesoe.snakebyte.part2-it",
+          "locale": "it",
+          "name": "Sempre più in alto"
+        },
+        {
+          "afterEarnedDescription": "Du klatret til labyrint 7.",
+          "beforeEarnedDescription": "Klatre til labyrint 7.",
+          "localID": "no.follesoe.snakebyte.part2-no",
+          "locale": "no",
+          "name": "Stadig høyere"
+        }
+      ],
+      "no.follesoe.snakebyte.part3": [
+        {
+          "afterEarnedDescription": "You climbed to maze 13.",
+          "beforeEarnedDescription": "Climb to maze 13.",
+          "localID": "no.follesoe.snakebyte.part3-en-US",
+          "locale": "en-US",
+          "name": "No way back"
+        },
+        {
+          "afterEarnedDescription": "Du bist bis Labyrinth 13 gestiegen.",
+          "beforeEarnedDescription": "Steige bis Labyrinth 13.",
+          "localID": "no.follesoe.snakebyte.part3-de-DE",
+          "locale": "de-DE",
+          "name": "Kein Zurück"
+        },
+        {
+          "afterEarnedDescription": "Tu es arrivé jusqu’au labyrinthe 13.",
+          "beforeEarnedDescription": "Monte jusqu’au labyrinthe 13.",
+          "localID": "no.follesoe.snakebyte.part3-fr-FR",
+          "locale": "fr-FR",
+          "name": "Pas de retour"
+        },
+        {
+          "afterEarnedDescription": "Has subido hasta el laberinto 13.",
+          "beforeEarnedDescription": "Sube hasta el laberinto 13.",
+          "localID": "no.follesoe.snakebyte.part3-es-ES",
+          "locale": "es-ES",
+          "name": "Sin vuelta atrás"
+        },
+        {
+          "afterEarnedDescription": "Você subiu até o labirinto 13.",
+          "beforeEarnedDescription": "Suba até o labirinto 13.",
+          "localID": "no.follesoe.snakebyte.part3-pt-BR",
+          "locale": "pt-BR",
+          "name": "Sem volta"
+        },
+        {
+          "afterEarnedDescription": "Hai raggiunto il labirinto 13.",
+          "beforeEarnedDescription": "Sali fino al labirinto 13.",
+          "localID": "no.follesoe.snakebyte.part3-it",
+          "locale": "it",
+          "name": "Nessun ritorno"
+        },
+        {
+          "afterEarnedDescription": "Du klatret til labyrint 13.",
+          "beforeEarnedDescription": "Klatre til labyrint 13.",
+          "localID": "no.follesoe.snakebyte.part3-no",
+          "locale": "no",
+          "name": "Ingen vei tilbake"
+        }
+      ],
+      "no.follesoe.snakebyte.part4": [
+        {
+          "afterEarnedDescription": "You climbed to maze 19.",
+          "beforeEarnedDescription": "Climb to maze 19.",
+          "localID": "no.follesoe.snakebyte.part4-en-US",
+          "locale": "en-US",
+          "name": "Thin air"
+        },
+        {
+          "afterEarnedDescription": "Du bist bis Labyrinth 19 gestiegen.",
+          "beforeEarnedDescription": "Steige bis Labyrinth 19.",
+          "localID": "no.follesoe.snakebyte.part4-de-DE",
+          "locale": "de-DE",
+          "name": "Dünne Luft"
+        },
+        {
+          "afterEarnedDescription": "Tu es arrivé jusqu’au labyrinthe 19.",
+          "beforeEarnedDescription": "Monte jusqu’au labyrinthe 19.",
+          "localID": "no.follesoe.snakebyte.part4-fr-FR",
+          "locale": "fr-FR",
+          "name": "L’air se fait rare"
+        },
+        {
+          "afterEarnedDescription": "Has subido hasta el laberinto 19.",
+          "beforeEarnedDescription": "Sube hasta el laberinto 19.",
+          "localID": "no.follesoe.snakebyte.part4-es-ES",
+          "locale": "es-ES",
+          "name": "Aire de altura"
+        },
+        {
+          "afterEarnedDescription": "Você subiu até o labirinto 19.",
+          "beforeEarnedDescription": "Suba até o labirinto 19.",
+          "localID": "no.follesoe.snakebyte.part4-pt-BR",
+          "locale": "pt-BR",
+          "name": "Ar rarefeito"
+        },
+        {
+          "afterEarnedDescription": "Hai raggiunto il labirinto 19.",
+          "beforeEarnedDescription": "Sali fino al labirinto 19.",
+          "localID": "no.follesoe.snakebyte.part4-it",
+          "locale": "it",
+          "name": "Aria sottile"
+        },
+        {
+          "afterEarnedDescription": "Du klatret til labyrint 19.",
+          "beforeEarnedDescription": "Klatre til labyrint 19.",
+          "localID": "no.follesoe.snakebyte.part4-no",
+          "locale": "no",
+          "name": "Tynn luft"
+        }
+      ],
+      "no.follesoe.snakebyte.part5": [
+        {
+          "afterEarnedDescription": "You climbed to maze 25.",
+          "beforeEarnedDescription": "Climb to maze 25.",
+          "localID": "no.follesoe.snakebyte.part5-en-US",
+          "locale": "en-US",
+          "name": "Nearly there"
+        },
+        {
+          "afterEarnedDescription": "Du bist bis Labyrinth 25 gestiegen.",
+          "beforeEarnedDescription": "Steige bis Labyrinth 25.",
+          "localID": "no.follesoe.snakebyte.part5-de-DE",
+          "locale": "de-DE",
+          "name": "Fast da"
+        },
+        {
+          "afterEarnedDescription": "Tu es arrivé jusqu’au labyrinthe 25.",
+          "beforeEarnedDescription": "Monte jusqu’au labyrinthe 25.",
+          "localID": "no.follesoe.snakebyte.part5-fr-FR",
+          "locale": "fr-FR",
+          "name": "Presque arrivé"
+        },
+        {
+          "afterEarnedDescription": "Has subido hasta el laberinto 25.",
+          "beforeEarnedDescription": "Sube hasta el laberinto 25.",
+          "localID": "no.follesoe.snakebyte.part5-es-ES",
+          "locale": "es-ES",
+          "name": "Ya casi"
+        },
+        {
+          "afterEarnedDescription": "Você subiu até o labirinto 25.",
+          "beforeEarnedDescription": "Suba até o labirinto 25.",
+          "localID": "no.follesoe.snakebyte.part5-pt-BR",
+          "locale": "pt-BR",
+          "name": "Quase lá"
+        },
+        {
+          "afterEarnedDescription": "Hai raggiunto il labirinto 25.",
+          "beforeEarnedDescription": "Sali fino al labirinto 25.",
+          "localID": "no.follesoe.snakebyte.part5-it",
+          "locale": "it",
+          "name": "Ci siamo quasi"
+        },
+        {
+          "afterEarnedDescription": "Du klatret til labyrint 25.",
+          "beforeEarnedDescription": "Klatre til labyrint 25.",
+          "localID": "no.follesoe.snakebyte.part5-no",
+          "locale": "no",
+          "name": "Nesten fremme"
+        }
+      ],
+      "no.follesoe.snakebyte.roof": [
+        {
+          "afterEarnedDescription": "You climbed all 30 mazes and saw the moon.",
+          "beforeEarnedDescription": "Climb past maze 30, to the very top.",
+          "localID": "no.follesoe.snakebyte.roof-en-US",
+          "locale": "en-US",
+          "name": "By the light of the moon"
+        },
+        {
+          "afterEarnedDescription": "Du hast alle 30 Labyrinthe erklommen und den Mond gesehen.",
+          "beforeEarnedDescription": "Klettere über Labyrinth 30 hinaus, bis ganz nach oben.",
+          "localID": "no.follesoe.snakebyte.roof-de-DE",
+          "locale": "de-DE",
+          "name": "Im Licht des Mondes"
+        },
+        {
+          "afterEarnedDescription": "Tu as gravi les 30 labyrinthes et vu la lune.",
+          "beforeEarnedDescription": "Dépasse le labyrinthe 30, jusqu’au sommet.",
+          "localID": "no.follesoe.snakebyte.roof-fr-FR",
+          "locale": "fr-FR",
+          "name": "Au clair de lune"
+        },
+        {
+          "afterEarnedDescription": "Has subido los 30 laberintos y has visto la luna.",
+          "beforeEarnedDescription": "Pasa del laberinto 30, hasta lo más alto.",
+          "localID": "no.follesoe.snakebyte.roof-es-ES",
+          "locale": "es-ES",
+          "name": "A la luz de la luna"
+        },
+        {
+          "afterEarnedDescription": "Você subiu os 30 labirintos e viu a lua.",
+          "beforeEarnedDescription": "Passe do labirinto 30, até o topo.",
+          "localID": "no.follesoe.snakebyte.roof-pt-BR",
+          "locale": "pt-BR",
+          "name": "À luz da lua"
+        },
+        {
+          "afterEarnedDescription": "Hai scalato tutti i 30 labirinti e visto la luna.",
+          "beforeEarnedDescription": "Supera il labirinto 30, fino in cima.",
+          "localID": "no.follesoe.snakebyte.roof-it",
+          "locale": "it",
+          "name": "Al chiaro di luna"
+        },
+        {
+          "afterEarnedDescription": "Du klatret gjennom alle 30 labyrintene og så månen.",
+          "beforeEarnedDescription": "Klatre forbi labyrint 30, helt til topps.",
+          "localID": "no.follesoe.snakebyte.roof-no",
+          "locale": "no",
+          "name": "I månens skinn"
+        }
+      ],
+      "no.follesoe.snakebyte.stage2": [
+        {
+          "afterEarnedDescription": "You began again at stage 2.",
+          "beforeEarnedDescription": "Begin the climb again, at stage 2.",
+          "localID": "no.follesoe.snakebyte.stage2-en-US",
+          "locale": "en-US",
+          "name": "Once more from below"
+        },
+        {
+          "afterEarnedDescription": "Du hast noch einmal begonnen, in Runde 2.",
+          "beforeEarnedDescription": "Beginne den Aufstieg noch einmal, in Runde 2.",
+          "localID": "no.follesoe.snakebyte.stage2-de-DE",
+          "locale": "de-DE",
+          "name": "Noch einmal von unten"
+        },
+        {
+          "afterEarnedDescription": "Tu as recommencé au tour 2.",
+          "beforeEarnedDescription": "Recommence l’ascension, au tour 2.",
+          "localID": "no.follesoe.snakebyte.stage2-fr-FR",
+          "locale": "fr-FR",
+          "name": "Encore une fois d’en bas"
+        },
+        {
+          "afterEarnedDescription": "Has empezado otra vez, en la ronda 2.",
+          "beforeEarnedDescription": "Empieza la escalada otra vez, en la ronda 2.",
+          "localID": "no.follesoe.snakebyte.stage2-es-ES",
+          "locale": "es-ES",
+          "name": "Otra vez desde abajo"
+        },
+        {
+          "afterEarnedDescription": "Você começou de novo, na rodada 2.",
+          "beforeEarnedDescription": "Comece a escalada de novo, na rodada 2.",
+          "localID": "no.follesoe.snakebyte.stage2-pt-BR",
+          "locale": "pt-BR",
+          "name": "Mais uma vez lá de baixo"
+        },
+        {
+          "afterEarnedDescription": "Hai ricominciato, al giro 2.",
+          "beforeEarnedDescription": "Ricomincia la scalata, al giro 2.",
+          "localID": "no.follesoe.snakebyte.stage2-it",
+          "locale": "it",
+          "name": "Ancora una volta dal basso"
+        },
+        {
+          "afterEarnedDescription": "Du begynte på nytt, i runde 2.",
+          "beforeEarnedDescription": "Begynn klatreturen på nytt, i runde 2.",
+          "localID": "no.follesoe.snakebyte.stage2-no",
+          "locale": "no",
+          "name": "En gang til nedenfra"
+        }
+      ],
+      "no.follesoe.snakebyte.stage3": [
+        {
+          "afterEarnedDescription": "You began again at stage 3.",
+          "beforeEarnedDescription": "Begin the climb again, at stage 3.",
+          "localID": "no.follesoe.snakebyte.stage3-en-US",
+          "locale": "en-US",
+          "name": "Quick tongue"
+        },
+        {
+          "afterEarnedDescription": "Du hast noch einmal begonnen, in Runde 3.",
+          "beforeEarnedDescription": "Beginne den Aufstieg noch einmal, in Runde 3.",
+          "localID": "no.follesoe.snakebyte.stage3-de-DE",
+          "locale": "de-DE",
+          "name": "Flinke Zunge"
+        },
+        {
+          "afterEarnedDescription": "Tu as recommencé au tour 3.",
+          "beforeEarnedDescription": "Recommence l’ascension, au tour 3.",
+          "localID": "no.follesoe.snakebyte.stage3-fr-FR",
+          "locale": "fr-FR",
+          "name": "Langue agile"
+        },
+        {
+          "afterEarnedDescription": "Has empezado otra vez, en la ronda 3.",
+          "beforeEarnedDescription": "Empieza la escalada otra vez, en la ronda 3.",
+          "localID": "no.follesoe.snakebyte.stage3-es-ES",
+          "locale": "es-ES",
+          "name": "Lengua veloz"
+        },
+        {
+          "afterEarnedDescription": "Você começou de novo, na rodada 3.",
+          "beforeEarnedDescription": "Comece a escalada de novo, na rodada 3.",
+          "localID": "no.follesoe.snakebyte.stage3-pt-BR",
+          "locale": "pt-BR",
+          "name": "Língua ligeira"
+        },
+        {
+          "afterEarnedDescription": "Hai ricominciato, al giro 3.",
+          "beforeEarnedDescription": "Ricomincia la scalata, al giro 3.",
+          "localID": "no.follesoe.snakebyte.stage3-it",
+          "locale": "it",
+          "name": "Lingua svelta"
+        },
+        {
+          "afterEarnedDescription": "Du begynte på nytt, i runde 3.",
+          "beforeEarnedDescription": "Begynn klatreturen på nytt, i runde 3.",
+          "localID": "no.follesoe.snakebyte.stage3-no",
+          "locale": "no",
+          "name": "Kvikk tunge"
+        }
+      ],
+      "no.follesoe.snakebyte.stage4": [
+        {
+          "afterEarnedDescription": "You began again at stage 4. It does not get faster than this.",
+          "beforeEarnedDescription": "Begin the climb again, at stage 4.",
+          "localID": "no.follesoe.snakebyte.stage4-en-US",
+          "locale": "en-US",
+          "name": "As fast as it goes"
+        },
+        {
+          "afterEarnedDescription": "Du hast noch einmal begonnen, in Runde 4. Schneller wird es nicht.",
+          "beforeEarnedDescription": "Beginne den Aufstieg noch einmal, in Runde 4.",
+          "localID": "no.follesoe.snakebyte.stage4-de-DE",
+          "locale": "de-DE",
+          "name": "So schnell es geht"
+        },
+        {
+          "afterEarnedDescription": "Tu as recommencé au tour 4. Ça ne va pas plus vite.",
+          "beforeEarnedDescription": "Recommence l’ascension, au tour 4.",
+          "localID": "no.follesoe.snakebyte.stage4-fr-FR",
+          "locale": "fr-FR",
+          "name": "Aussi vite que possible"
+        },
+        {
+          "afterEarnedDescription": "Has empezado otra vez, en la ronda 4. Más rápido no se puede.",
+          "beforeEarnedDescription": "Empieza la escalada otra vez, en la ronda 4.",
+          "localID": "no.follesoe.snakebyte.stage4-es-ES",
+          "locale": "es-ES",
+          "name": "A toda velocidad"
+        },
+        {
+          "afterEarnedDescription": "Você começou de novo, na rodada 4. Mais rápido que isso não fica.",
+          "beforeEarnedDescription": "Comece a escalada de novo, na rodada 4.",
+          "localID": "no.follesoe.snakebyte.stage4-pt-BR",
+          "locale": "pt-BR",
+          "name": "O mais rápido possível"
+        },
+        {
+          "afterEarnedDescription": "Hai ricominciato, al giro 4. Più veloce di così non si va.",
+          "beforeEarnedDescription": "Ricomincia la scalata, al giro 4.",
+          "localID": "no.follesoe.snakebyte.stage4-it",
+          "locale": "it",
+          "name": "Più veloce che si può"
+        },
+        {
+          "afterEarnedDescription": "Du begynte på nytt, i runde 4. Raskere enn dette blir det ikke.",
+          "beforeEarnedDescription": "Begynn klatreturen på nytt, i runde 4.",
+          "localID": "no.follesoe.snakebyte.stage4-no",
+          "locale": "no",
+          "name": "Så fort det går"
+        }
+      ]
+    },
+    "achievements": [
+      {
+        "activityProperties": {},
+        "archived": false,
+        "points": 10,
+        "referenceName": "The first gate",
+        "repeatable": false,
+        "showBeforeEarned": true,
+        "vendorIdentifier": "no.follesoe.snakebyte.gate"
+      },
+      {
+        "activityProperties": {},
+        "archived": false,
+        "points": 20,
+        "referenceName": "Getting higher",
+        "repeatable": false,
+        "showBeforeEarned": true,
+        "vendorIdentifier": "no.follesoe.snakebyte.part2"
+      },
+      {
+        "activityProperties": {},
+        "archived": false,
+        "points": 30,
+        "referenceName": "No way back",
+        "repeatable": false,
+        "showBeforeEarned": true,
+        "vendorIdentifier": "no.follesoe.snakebyte.part3"
+      },
+      {
+        "activityProperties": {},
+        "archived": false,
+        "points": 50,
+        "referenceName": "Thin air",
+        "repeatable": false,
+        "showBeforeEarned": true,
+        "vendorIdentifier": "no.follesoe.snakebyte.part4"
+      },
+      {
+        "activityProperties": {},
+        "archived": false,
+        "points": 80,
+        "referenceName": "Nearly there",
+        "repeatable": false,
+        "showBeforeEarned": true,
+        "vendorIdentifier": "no.follesoe.snakebyte.part5"
+      },
+      {
+        "activityProperties": {},
+        "archived": false,
+        "points": 100,
+        "referenceName": "By the light of the moon",
+        "repeatable": false,
+        "showBeforeEarned": true,
+        "vendorIdentifier": "no.follesoe.snakebyte.roof"
+      },
+      {
+        "activityProperties": {},
+        "archived": false,
+        "points": 100,
+        "referenceName": "Once more from below",
+        "repeatable": false,
+        "showBeforeEarned": true,
+        "vendorIdentifier": "no.follesoe.snakebyte.stage2"
+      },
+      {
+        "activityProperties": {},
+        "archived": false,
+        "points": 100,
+        "referenceName": "Quick tongue",
+        "repeatable": false,
+        "showBeforeEarned": true,
+        "vendorIdentifier": "no.follesoe.snakebyte.stage3"
+      },
+      {
+        "activityProperties": {},
+        "archived": false,
+        "points": 100,
+        "referenceName": "As fast as it goes",
+        "repeatable": false,
+        "showBeforeEarned": true,
+        "vendorIdentifier": "no.follesoe.snakebyte.stage4"
+      }
+    ],
+    "challengeDefaultImages": {
+      "no.follesoe.snakebyte.climb": {
+        "localID": "no.follesoe.snakebyte.climb",
+        "url": "images/climb.jpg"
+      }
+    },
+    "challengeLeaderboardRelationships": {
+      "no.follesoe.snakebyte.climb": [
+        {
+          "leaderboardLocalID": "no.follesoe.snakebyte.best",
+          "localID": "no.follesoe.snakebyte.climb"
+        }
+      ]
+    },
+    "challengeLocalizations": {
+      "no.follesoe.snakebyte.climb": [
+        {
+          "description": "Who gets the most points in one climb?",
+          "localID": "no.follesoe.snakebyte.climb-en-US",
+          "locale": "en-US",
+          "name": "Climb higher"
+        },
+        {
+          "description": "Wer holt die meisten Punkte in einem Aufstieg?",
+          "localID": "no.follesoe.snakebyte.climb-de-DE",
+          "locale": "de-DE",
+          "name": "Höher hinauf"
+        },
+        {
+          "description": "Qui marque le plus de points en une ascension ?",
+          "localID": "no.follesoe.snakebyte.climb-fr-FR",
+          "locale": "fr-FR",
+          "name": "Grimpe plus haut"
+        },
+        {
+          "description": "¿Quién consigue más puntos en una escalada?",
+          "localID": "no.follesoe.snakebyte.climb-es-ES",
+          "locale": "es-ES",
+          "name": "Sube más alto"
+        },
+        {
+          "description": "Quem faz mais pontos em uma escalada?",
+          "localID": "no.follesoe.snakebyte.climb-pt-BR",
+          "locale": "pt-BR",
+          "name": "Suba mais alto"
+        },
+        {
+          "description": "Chi fa più punti in una scalata?",
+          "localID": "no.follesoe.snakebyte.climb-it",
+          "locale": "it",
+          "name": "Sali più in alto"
+        },
+        {
+          "description": "Hvem får flest poeng på én klatretur?",
+          "localID": "no.follesoe.snakebyte.climb-no",
+          "locale": "no",
+          "name": "Klatre høyere"
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "archived": false,
+        "challengeType": "LEADERBOARD",
+        "referenceName": "Climb higher",
+        "repeatable": true,
+        "vendorIdentifier": "no.follesoe.snakebyte.climb"
+      }
+    ],
+    "leaderboardImages": {
+      "no.follesoe.snakebyte.best-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.best-en-US",
+          "url": "images/best.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.week-en-US": [
+        {
+          "localID": "no.follesoe.snakebyte.week-en-US",
+          "url": "images/week.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.best-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.best-de-DE",
+          "url": "images/best.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.week-de-DE": [
+        {
+          "localID": "no.follesoe.snakebyte.week-de-DE",
+          "url": "images/week.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.best-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.best-fr-FR",
+          "url": "images/best.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.week-fr-FR": [
+        {
+          "localID": "no.follesoe.snakebyte.week-fr-FR",
+          "url": "images/week.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.best-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.best-es-ES",
+          "url": "images/best.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.week-es-ES": [
+        {
+          "localID": "no.follesoe.snakebyte.week-es-ES",
+          "url": "images/week.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.best-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.best-pt-BR",
+          "url": "images/best.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.week-pt-BR": [
+        {
+          "localID": "no.follesoe.snakebyte.week-pt-BR",
+          "url": "images/week.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.best-it": [
+        {
+          "localID": "no.follesoe.snakebyte.best-it",
+          "url": "images/best.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.week-it": [
+        {
+          "localID": "no.follesoe.snakebyte.week-it",
+          "url": "images/week.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.best-no": [
+        {
+          "localID": "no.follesoe.snakebyte.best-no",
+          "url": "images/best.jpg"
+        }
+      ],
+      "no.follesoe.snakebyte.week-no": [
+        {
+          "localID": "no.follesoe.snakebyte.week-no",
+          "url": "images/week.jpg"
+        }
+      ]
+    },
+    "leaderboardLocalizations": {
+      "no.follesoe.snakebyte.best": [
+        {
+          "description": "The most points in one climb.",
+          "formatterSuffix": " points",
+          "formatterSuffixSingular": " point",
+          "localID": "no.follesoe.snakebyte.best-en-US",
+          "locale": "en-US",
+          "name": "The best climbs"
+        },
+        {
+          "description": "Die meisten Punkte in einem Aufstieg.",
+          "formatterSuffix": " Punkte",
+          "formatterSuffixSingular": " Punkt",
+          "localID": "no.follesoe.snakebyte.best-de-DE",
+          "locale": "de-DE",
+          "name": "Die besten Aufstiege"
+        },
+        {
+          "description": "Le plus de points en une ascension.",
+          "formatterSuffix": " points",
+          "formatterSuffixSingular": " point",
+          "localID": "no.follesoe.snakebyte.best-fr-FR",
+          "locale": "fr-FR",
+          "name": "Les meilleures ascensions"
+        },
+        {
+          "description": "El mayor número de puntos en una escalada.",
+          "formatterSuffix": " puntos",
+          "formatterSuffixSingular": " punto",
+          "localID": "no.follesoe.snakebyte.best-es-ES",
+          "locale": "es-ES",
+          "name": "Las mejores escaladas"
+        },
+        {
+          "description": "O maior número de pontos em uma escalada.",
+          "formatterSuffix": " pontos",
+          "formatterSuffixSingular": " ponto",
+          "localID": "no.follesoe.snakebyte.best-pt-BR",
+          "locale": "pt-BR",
+          "name": "As melhores escaladas"
+        },
+        {
+          "description": "Il maggior numero di punti in una scalata.",
+          "formatterSuffix": " punti",
+          "formatterSuffixSingular": " punto",
+          "localID": "no.follesoe.snakebyte.best-it",
+          "locale": "it",
+          "name": "Le scalate migliori"
+        },
+        {
+          "description": "Flest poeng på én klatretur.",
+          "formatterSuffix": " poeng",
+          "formatterSuffixSingular": " poeng",
+          "localID": "no.follesoe.snakebyte.best-no",
+          "locale": "no",
+          "name": "De beste klatreturene"
+        }
+      ],
+      "no.follesoe.snakebyte.week": [
+        {
+          "description": "The most points in one climb. It starts again every Monday.",
+          "formatterSuffix": " points",
+          "formatterSuffixSingular": " point",
+          "localID": "no.follesoe.snakebyte.week-en-US",
+          "locale": "en-US",
+          "name": "This week"
+        },
+        {
+          "description": "Die meisten Punkte in einem Aufstieg. Beginnt jeden Montag neu.",
+          "formatterSuffix": " Punkte",
+          "formatterSuffixSingular": " Punkt",
+          "localID": "no.follesoe.snakebyte.week-de-DE",
+          "locale": "de-DE",
+          "name": "Diese Woche"
+        },
+        {
+          "description": "Le plus de points en une ascension. Recommence chaque lundi.",
+          "formatterSuffix": " points",
+          "formatterSuffixSingular": " point",
+          "localID": "no.follesoe.snakebyte.week-fr-FR",
+          "locale": "fr-FR",
+          "name": "Cette semaine"
+        },
+        {
+          "description": "El mayor número de puntos en una escalada. Empieza de nuevo cada lunes.",
+          "formatterSuffix": " puntos",
+          "formatterSuffixSingular": " punto",
+          "localID": "no.follesoe.snakebyte.week-es-ES",
+          "locale": "es-ES",
+          "name": "Esta semana"
+        },
+        {
+          "description": "O maior número de pontos em uma escalada. Recomeça toda segunda-feira.",
+          "formatterSuffix": " pontos",
+          "formatterSuffixSingular": " ponto",
+          "localID": "no.follesoe.snakebyte.week-pt-BR",
+          "locale": "pt-BR",
+          "name": "Esta semana"
+        },
+        {
+          "description": "Il maggior numero di punti in una scalata. Ricomincia ogni lunedì.",
+          "formatterSuffix": " punti",
+          "formatterSuffixSingular": " punto",
+          "localID": "no.follesoe.snakebyte.week-it",
+          "locale": "it",
+          "name": "Questa settimana"
+        },
+        {
+          "description": "Flest poeng på én klatretur. Begynner på nytt hver mandag.",
+          "formatterSuffix": " poeng",
+          "formatterSuffixSingular": " poeng",
+          "localID": "no.follesoe.snakebyte.week-no",
+          "locale": "no",
+          "name": "Denne uken"
+        }
+      ]
+    },
+    "leaderboards": [
+      {
+        "archived": false,
+        "defaultFormatter": "INTEGER",
+        "referenceName": "The best climbs",
+        "scoreSortType": "DESC",
+        "submissionType": "BEST_SCORE",
+        "vendorIdentifier": "no.follesoe.snakebyte.best",
+        "visibility": "SHOW_FOR_ALL"
+      },
+      {
+        "archived": false,
+        "defaultFormatter": "INTEGER",
+        "recurrenceDuration": "P7D",
+        "recurrenceRule": "FREQ=WEEKLY;INTERVAL=1",
+        "recurrenceStartDate": "2027-02-01T00:00:00Z",
+        "referenceName": "The best climbs of the week",
+        "scoreSortType": "DESC",
+        "submissionType": "BEST_SCORE",
+        "vendorIdentifier": "no.follesoe.snakebyte.week",
+        "visibility": "SHOW_FOR_ALL"
+      }
+    ]
+  }
+}
