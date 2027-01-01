@@ -12,6 +12,8 @@ import simd
 @MainActor @Observable final class Play {
     enum Page: Equatable {
         case loading, title, maze, paused, roof
+        /// How to play
+        case help
         /// More than one climb can go on.
         case climbs
         /// Here the free part ends.
@@ -68,7 +70,7 @@ import simd
     /// A line in a menu. Some have a price or a score beside them.
     struct Choice: Identifiable, Equatable {
         enum Kind: Hashable {
-            case play, scores, music, goOn, later, end
+            case play, scores, help, music, goOn, later, end
             /// A climb from another day, or the way to all of them
             case climb(UUID), climbs
             case back, boards, challenge
@@ -131,8 +133,6 @@ import simd
     @ObservationIgnored let gameCenter = GameCenter()
     @ObservationIgnored let shop: Shop
     @ObservationIgnored let sound = Sound()
-    /// When Menu on a game controller last spoke for itself
-    @ObservationIgnored private var menuTaken = Date.distantPast
     @ObservationIgnored private var climb = Climb(minute: 0, second: 0)
     /// Which one it is, on all devices
     @ObservationIgnored private var climbID = UUID()
@@ -181,12 +181,11 @@ import simd
     init(shop: Shop = Shop()) {
         self.shop = shop
         controls.heading = { [weak self] in self?.heading(for: $0) }
-        controls.isSteering = { [weak self] in self.map { [.maze, .duel].contains($0.page) && !$0.isDemo } ?? false }
         controls.press = { [weak self] press, source in
             guard let self else { return }
             #if os(tvOS)
             // in the menus the remote speaks through the system, see Keys
-            guard self.isForControls(press) else { return }
+            guard [.maze, .duel].contains(self.page), press.key != nil else { return }
             #endif
             self.press(press, from: source)
         }
@@ -338,7 +337,7 @@ import simd
     // MARK: What the player does
 
     /// How many lines the menu of the title has
-    var titleLines: Int { (climbs.open.isEmpty ? 3 : 4) + (shop.isOpen ? 0 : 1) + (hasTwoPlayers ? 1 : 0) }
+    var titleLines: Int { (climbs.open.isEmpty ? 4 : 5) + (shop.isOpen ? 0 : 1) + (hasTwoPlayers ? 1 : 0) }
 
     /// The snake stands in front of the first maze that is not free.
     var isAtTower: Bool { page == .tower && sight.place == .maze }
@@ -348,10 +347,11 @@ import simd
         case .title:
             let open = climbs.open
             let two = hasTwoPlayers ? [Choice(kind: .two, title: "Two players")] : []
-            let scores = two + [Choice(kind: .scores, title: "High scores")] + (shop.isOpen ? [] : [Choice(kind: .tower, title: "All \(Maze.count) mazes", value: shop.price.map(Words.asItIs) ?? .said(LocalizedStringResource("shop.open", defaultValue: "Open", comment: "Opens the page where one can buy the rest of the mazes")))]) + [music]
+            let scores = two + [Choice(kind: .scores, title: "High scores"), Choice(kind: .help, title: "How to play")] + (shop.isOpen ? [] : [Choice(kind: .tower, title: "All \(Maze.count) mazes", value: shop.price.map(Words.asItIs) ?? .said(LocalizedStringResource("shop.open", defaultValue: "Open", comment: "Opens the page where one can buy the rest of the mazes")))]) + [music]
             guard let last = open.first else { return [Choice(kind: .play, title: "Play")] + scores }
             let goOn = open.count > 1 ? Choice(kind: .climbs, title: "Continue") : Choice(kind: .climb(last.id), title: "Continue maze \(last.maze)")
             return [goOn, Choice(kind: .play, title: "New game")] + scores
+        case .help: return [Choice(kind: .back, title: "Back")]
         case .climbs:
             return climbs.open.map { Choice(kind: .climb($0.id), title: "Maze \($0.maze)", value: $0.stage > 1 ? .said("Stage \($0.stage)   \(String($0.score))") : .asItIs(String($0.score))) } + [Choice(kind: .back, title: "Back")]
         case .two:
@@ -397,7 +397,7 @@ import simd
             if let key = press.key, let player = seats.player(source) { match?.steer(player, key) }
             if [.menu, .back].contains(press) { pause() }
         case .won where now - pageSince < 0.8: break  // the hands are still in the maze
-        case .title, .paused, .climbs, .tower, .two, .won: choose(press)
+        case .title, .paused, .help, .climbs, .tower, .two, .won: choose(press)
         case .scores where !choices.isEmpty: choose(press)
         case .result, .scores, .roof:
             if [.select, .menu, .back].contains(press) { goOn() }
@@ -429,24 +429,6 @@ import simd
     /// What the system takes for a tap: a press on a game controller, or on a remote that the controls do not know.
     func select() {
         if controls.pressed.timeIntervalSinceNow < -1 { press(.select) }
-    }
-
-    /// The way back and Play/Pause, as the system understands them. On Apple TV they can also be B and X on a game controller, and in a
-    /// maze those steer.
-    func system(_ what: Press) {
-        guard !isDeafToSystem, menuTaken.timeIntervalSinceNow < -0.5 else { return }
-        press(what)
-    }
-
-    private var isDeafToSystem: Bool { [.maze, .duel].contains(page) && controls.steered.timeIntervalSinceNow > -0.5 }
-
-    /// On Apple TV a game controller only steers, and the system says the rest. But as long as nobody listens to the system, Menu has to
-    /// speak for itself, and what the system makes of the same press must not end the pause at once.
-    func isForControls(_ press: Press) -> Bool {
-        guard [.maze, .duel].contains(page) else { return false }
-        guard press == .menu, isDeafToSystem else { return press.key != nil }
-        menuTaken = .now
-        return true
     }
 
     /// Somebody swipes in a maze, where only the ring of the remote steers. Who presses it also swipes, without meaning it, and mostly
@@ -529,7 +511,7 @@ import simd
         case .menu, .back:
             switch page {
             case .paused: resume()
-            case .climbs, .scores, .two, .won: take(.back)
+            case .help, .climbs, .scores, .two, .won: take(.back)
             case .tower: take(isAtTower ? .later : .back)
             default: if press == .menu { take(choices[0].kind) }
             }
@@ -544,10 +526,10 @@ import simd
         switch kind {
         case .play: start()
         case .climb(let id): goOn(with: id)
-        case .climbs, .scores:
+        case .help, .climbs, .scores:
             sound.play(.tick)
             choice = 0
-            go(to: kind == .climbs ? .climbs : .scores)
+            go(to: kind == .help ? .help : kind == .climbs ? .climbs : .scores)
         case .back:
             sound.play(.tick)
             choice = 0
@@ -669,6 +651,23 @@ import simd
         sound.play(.start)
         choice = 0
         go(to: .scores)
+    }
+
+    /// What there is to steer with. A game controller is only there because somebody wants to play with it.
+    var hands: Hands {
+        #if DEBUG
+        if let wanted = UserDefaults.standard.string(forKey: "hands").flatMap(Hands.init) { return wanted }
+        #endif
+        if seats.pads > 0 { return .controller }
+        #if os(macOS)
+        return .keys
+        #elseif os(tvOS)
+        return controls.hasRing ? .ring : .pad
+        #elseif os(visionOS)
+        return .hand
+        #else
+        return .finger
+        #endif
     }
 
     // MARK: Two players
@@ -1123,6 +1122,7 @@ import simd
                 if page == "names" { take(.names) }
                 if page == "list" { take(.back) }
             }
+        case "help": after(1) { [self] in take(.help) }
         case "tower": after(1) { [self] in sight.place == .maze ? stopAtTower() : showTower(for: nil) }
         case "saved", "climbs", "goon":
             after(0.2) { [self] in

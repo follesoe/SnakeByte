@@ -1,4 +1,4 @@
-/// The thumb on the cross of a game controller, or on its four round buttons.
+/// The thumb on the cross of a game controller.
 ///
 /// It has to do alone what three fingers do on the arrow keys. In a tight turn it does not let go of one side before it is on the
 /// next one, and that has to count at once. But a thumb that comes down between two sides only means one of them.

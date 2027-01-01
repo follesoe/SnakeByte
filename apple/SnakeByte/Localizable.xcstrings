@@ -398,6 +398,47 @@
         }
       }
     },
+    "A trigger turns it all the way around. So do two presses on a shoulder button." : {
+      "comment" : "How to play, with a game controller: L2 and R2, or LT and RT. It is the snake that turns",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Trigger dreht sie ganz um. Zweimal auf eine Schultertaste geht auch."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un gatillo le da la vuelta entera. También dos toques en un botón superior."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une gâchette lui fait faire demi-tour. Deux appuis sur un bouton d’épaule aussi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un grilletto gli fa fare dietrofront. Anche due colpi su un tasto dorsale."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En avtrekker snur den helt rundt. To trykk på en skulderknapp gjør det samme."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um gatilho faz a cobra dar meia-volta. Dois toques em um botão superior também."
+          }
+        }
+      }
+    },
     "A whole game for each of you." : {
       "localizations" : {
         "de" : {
@@ -1057,6 +1098,47 @@
         }
       }
     },
+    "Climb the mountain, maze by maze." : {
+      "comment" : "How to play: what the game is about",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erklimme den Berg, Labyrinth für Labyrinth."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sube la montaña, laberinto a laberinto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gravis la montagne, labyrinthe après labyrinthe."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scala la montagna, labirinto dopo labirinto."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klatre opp fjellet, labyrint for labyrint."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suba a montanha, labirinto por labirinto."
+          }
+        }
+      }
+    },
     "Congratulations" : {
       "localizations" : {
         "de" : {
@@ -1342,6 +1424,47 @@
         }
       }
     },
+    "Do not run into a wall, or into yourself." : {
+      "comment" : "How to play: the player is the snake",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoß nicht gegen eine Wand oder gegen dich selbst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No choques con los muros, ni con tu propio cuerpo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Évite les murs, et ton propre corps."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evita i muri, e il tuo stesso corpo."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke krasj i en vegg, eller i deg selv."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não bata nas paredes, nem no seu próprio corpo."
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "de" : {
@@ -1378,6 +1501,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pronto"
+          }
+        }
+      }
+    },
+    "Eat ten apples. Each one makes you longer." : {
+      "comment" : "How to play: the player is the snake",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friss zehn Äpfel. Jeder macht dich länger."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come diez manzanas. Cada una te alarga."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mange dix pommes. Chacune te rallonge."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mangia dieci mele. Ognuna ti allunga."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spis ti epler. Du blir lengre for hvert av dem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coma dez maçãs. Cada uma aumenta o seu tamanho."
           }
         }
       }
@@ -2079,6 +2243,47 @@
         }
       }
     },
+    "How to play" : {
+      "comment" : "On the title, and the title of the page behind it",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So geht’s"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo se juega"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment jouer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come si gioca"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slik spiller du"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como jogar"
+          }
+        }
+      }
+    },
     "In the first two, whoever wins" : {
       "comment" : "The first of two lines: about the first two games for two",
       "localizations" : {
@@ -2156,6 +2361,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acaba quando os dois ficam sem vidas."
+          }
+        }
+      }
+    },
+    "Keep pinching, and move on for the next turn." : {
+      "comment" : "How to play, on Vision Pro: with two fingers in the air",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lass nicht los, und bewege die Hand für die nächste Kurve einfach weiter."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No separes los dedos: sigue moviendo la mano para el siguiente giro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garde les doigts pincés, et continue vers le virage suivant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non aprire le dita: continua a muovere la mano per la svolta successiva."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke slipp taket. Flytt hånden videre til neste sving."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não solte os dedos: continue movendo a mão para a próxima curva."
+          }
+        }
+      }
+    },
+    "Keep your finger down, and swipe on for the next turn." : {
+      "comment" : "How to play, with a finger on the glass, or on the pad of the older remote of the Apple TV",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lass den Finger liegen, und wische für die nächste Kurve einfach weiter."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No levantes el dedo: sigue deslizando para el siguiente giro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garde le doigt posé, et balaie encore pour le virage suivant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non alzare il dito: continua a scorrere per la svolta successiva."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold fingeren nede, og sveip videre til neste sving."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não levante o dedo: continue deslizando para a próxima curva."
           }
         }
       }
@@ -3145,6 +3432,47 @@
         }
       }
     },
+    "Pinch, and move your hand the way you want to go." : {
+      "comment" : "How to play, on Vision Pro: with two fingers in the air",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücke zwei Finger zusammen, und bewege die Hand dorthin, wo du hinwillst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Junta los dedos y mueve la mano hacia donde quieras ir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pince les doigts, et bouge la main vers où tu veux aller."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unisci le dita, e muovi la mano verso dove vuoi andare."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knip fingrene sammen, og flytt hånden dit du vil."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Junte os dedos e mova a mão para onde você quer ir."
+          }
+        }
+      }
+    },
     "Play" : {
       "localizations" : {
         "de" : {
@@ -3303,6 +3631,170 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pressione o anel"
+          }
+        }
+      }
+    },
+    "Press the ring on the side where you want to go." : {
+      "comment" : "How to play, with the remote of the Apple TV",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücke den Ring auf der Seite, zu der du willst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presiona el anillo por el lado al que quieras ir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuie sur l’anneau, du côté où tu veux aller."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi l’anello dal lato in cui vuoi andare."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk på ringen på den siden du vil til."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pressione o anel do lado para onde você quer ir."
+          }
+        }
+      }
+    },
+    "Press two keys quickly, one after the other, to turn all the way around." : {
+      "comment" : "How to play, with a keyboard",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücke schnell zwei Tasten nacheinander, um ganz umzudrehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presiona rápido dos teclas, una tras otra, para dar la vuelta entera."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuie vite sur deux touches, l’une après l’autre, pour faire demi-tour."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi in fretta due tasti, uno dopo l’altro, per fare dietrofront."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk raskt på to taster etter hverandre for å snu helt rundt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pressione duas teclas rápido, uma depois da outra, para dar meia-volta."
+          }
+        }
+      }
+    },
+    "Press two sides quickly, one after the other, to turn all the way around." : {
+      "comment" : "How to play, with the remote of the Apple TV: two sides of the ring",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücke schnell zwei Seiten nacheinander, um ganz umzudrehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presiona rápido dos lados, uno tras otro, para dar la vuelta entera."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuie vite sur deux côtés, l’un après l’autre, pour faire demi-tour."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi in fretta due lati, uno dopo l’altro, per fare dietrofront."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk raskt på to sider etter hverandre for å snu helt rundt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pressione dois lados rápido, um depois do outro, para dar meia-volta."
+          }
+        }
+      }
+    },
+    "Quick turns" : {
+      "comment" : "How to play: above two tips for tight corners",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnell abbiegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giros rápidos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virages rapides"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svolte rapide"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raske svinger"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curvas rápidas"
           }
         }
       }
@@ -3844,6 +4336,129 @@
         }
       }
     },
+    "Steer with the arrow keys, or with W A S D." : {
+      "comment" : "How to play, with a keyboard",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lenke mit den Pfeiltasten, oder mit W A S D."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira con las flechas, o con W A S D."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirige avec les flèches, ou avec W A S D."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira con le frecce, o con W A S D."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Styr med piltastene, eller med W A S D."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vire com as setas, ou com W A S D."
+          }
+        }
+      }
+    },
+    "Steer with the stick or the D-pad." : {
+      "comment" : "How to play, with a game controller: the left stick, or the directional pad",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lenke mit dem Stick oder dem Steuerkreuz."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira con el stick o con la cruceta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirige avec le stick ou la croix."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira con la levetta o con la croce."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Styr med stikken eller retningsknappene."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vire com o analógico ou com o direcional."
+          }
+        }
+      }
+    },
+    "Swipe the way you want to go." : {
+      "comment" : "How to play, with a finger on the glass, or on the pad of the older remote of the Apple TV",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wische dorthin, wo du hinwillst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desliza hacia donde quieras ir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balaie vers où tu veux aller."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri verso dove vuoi andare."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sveip dit du vil."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deslize para onde você quer ir."
+          }
+        }
+      }
+    },
     "Swiping does not steer" : {
       "comment" : "Below Press the ring: a thumb that swipes over the pad of the remote does nothing in a maze",
       "localizations" : {
@@ -4206,6 +4821,47 @@
         }
       }
     },
+    "The shoulder buttons turn the snake to its own left or right." : {
+      "comment" : "How to play, with a game controller: L1 and R1, or LB and RB. Not to the left of the screen, but as seen by the snake",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Schultertasten drehen die Schlange nach links oder rechts, von ihr aus gesehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los botones superiores giran la serpiente hacia su izquierda o su derecha."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les boutons d’épaule font tourner le serpent vers sa gauche ou sa droite."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tasti dorsali girano il serpente alla sua sinistra o alla sua destra."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skulderknappene svinger slangen til venstre eller høyre, sett fra slangen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os botões superiores viram a cobra para a esquerda ou a direita dela."
+          }
+        }
+      }
+    },
     "The way goes on" : {
       "localizations" : {
         "de" : {
@@ -4282,6 +4938,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O caminho está livre"
+          }
+        }
+      }
+    },
+    "Then the gate at the top opens. That is the way up." : {
+      "comment" : "How to play: the gate is in the upper wall of the maze, and behind it stairs lead up to the next one",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dann öffnet sich oben das Tor. Dort geht es weiter hinauf."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después se abre la puerta de arriba. Por ahí se sube."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensuite, la porte du haut s’ouvre. C’est par là qu’on monte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poi si apre il cancello in alto. Da lì si sale."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da åpner porten øverst seg. Der går veien opp."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depois, o portão no alto se abre. É por ele que se sobe."
           }
         }
       }
@@ -4647,6 +5344,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escrever os nomes"
+          }
+        }
+      }
+    },
+    "You can turn a little early. The snake waits for the opening." : {
+      "comment" : "How to play: a turn that comes too early is made as soon as there is no wall",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst etwas früher lenken. Die Schlange wartet auf die Lücke."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes girar un poco antes. La serpiente espera el hueco."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu peux tourner un peu en avance. Le serpent attend le passage."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi girare un po’ in anticipo. Il serpente aspetta il varco."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan svinge litt tidlig. Slangen venter på åpningen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pode virar um pouco antes. A cobra espera a passagem."
           }
         }
       }

@@ -24,4 +24,7 @@ struct LetterTests {
 
     @Test("What they do not know is left to the letters of the system", arguments: ["59.000₫", "₹ 399", "₩5,500", "٤٩"])
     func unknown(text: String) { #expect(!Letters.know(text)) }
+
+    @Test("A text can be measured without its blocks", arguments: ["", "A", " ", "Snake Summit", "Straße", "L’été à Noël", "Du kannst etwas früher lenken.", "123 456"])
+    func measured(text: String) { #expect(Letters.columns(text) == Letters.blocks(text).columns) }
 }

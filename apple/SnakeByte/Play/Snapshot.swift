@@ -33,8 +33,8 @@ import SwiftUI
         for i in 0..<Int(UserDefaults.standard.double(forKey: "after") * 60) {
             play.frame(1 / 60)
             if i % 10 == 0 { try await Task.sleep(for: .milliseconds(4)) }
-            // between two mazes of two players
-            while play.match != nil && play.isDark {
+            // a maze may still have to be built
+            while play.isDark {
                 play.frame(1 / 60)
                 try await Task.sleep(for: .milliseconds(4))
             }

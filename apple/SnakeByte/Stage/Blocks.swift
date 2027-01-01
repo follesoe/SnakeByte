@@ -22,7 +22,42 @@ import simd
     /// A terrace, and what goes up and down on it
     private struct Built {
         let entity = Entity()
+        /// All that stands on its ground
+        let grown = Entity()
         var waves: [Entity] = [], floats: Entity?, drift: Float = 0
+
+        init() { entity.addChild(grown) }
+
+        /// From 0, where there is only the ground, to 1
+        @MainActor func grow(_ size: Float) {
+            grown.isEnabled = size > 0.01
+            grown.scale = Vector(1, max(0.01, size), 1)
+        }
+    }
+
+    /// The meshes of a terrace, for any number of them
+    private struct Parts {
+        var ground: [MeshResource] = [], grown: [MeshResource] = [], lamps: MeshResource?, waves: [MeshResource] = [], floats: MeshResource?
+        var drift: Float = 0, isLava = false
+
+        @MainActor init(_ floor: BlockFloor) {
+            func mesh(_ boxes: Boxes) -> MeshResource? { boxes.shape.isEmpty ? nil : .make(boxes.shape) }
+            ground = [mesh(floor.ground)].compactMap(\.self)
+            grown = [mesh(floor.walls), mesh(floor.scenery)].compactMap(\.self)
+            lamps = mesh(floor.lamps)
+            waves = floor.waves.compactMap(mesh)
+            floats = mesh(floor.floats)
+            (drift, isLava) = (floor.drift, floor.isLava)
+        }
+    }
+
+    /// A terrace becomes another one: what stands on the first one sinks into the ground, and then the second one grows.
+    private struct Turn {
+        let from: Built, to: Built
+        /// What was below the maze that the snake has left. It is seen until the camera is further up.
+        var last: Built?
+        var age: Float = 0
+        static let half: Float = 0.26
     }
 
     private var paint = PhysicallyBasedMaterial(), lamp = PhysicallyBasedMaterial(), wet = PhysicallyBasedMaterial()
@@ -31,6 +66,19 @@ import simd
     private var built: [Int: Built] = [:]
     private var here: Built?, below: Built?
     private var above = Built(), under = Built()
+    private var turns: [Turn] = []
+    /// Where there is height to spare one sees much of the terraces above and below the maze, so there are gardens. One of them
+    /// becomes the next maze when the snake gets there, and the maze that it has left becomes one.
+    var hasGardens = false {
+        didSet {
+            guard hasGardens != oldValue, !isEmpty else { return }
+            turn(for: .infinity)
+            fill()
+        }
+    }
+    /// The empty terraces that were made, by their names
+    private var empty: [String: Parts] = [:]
+    private var maze = 1
     private let coat: Coat
     private var snake: BlockSnake!
     /// The one of the second player, when both are in this maze
@@ -211,32 +259,51 @@ import simd
         root.addChild(cave)
     }
 
-    private func add(_ floor: BlockFloor, to terrace: inout Built) {
-        for boxes in [floor.ground, floor.walls, floor.scenery] where !boxes.shape.isEmpty { terrace.entity.addChild(Entity(.make(boxes.shape), paint)) }
-        if !floor.lamps.shape.isEmpty { terrace.entity.addChild(Entity(.make(floor.lamps.shape), lamp, castsShadow: false)) }
-        for boxes in floor.waves where !boxes.shape.isEmpty {
-            let wave = Entity(.make(boxes.shape), floor.isLava ? lamp : wet, castsShadow: false)
+    private func add(_ parts: Parts, to terrace: inout Built) {
+        for mesh in parts.ground { terrace.entity.addChild(Entity(mesh, paint)) }
+        for mesh in parts.grown { terrace.grown.addChild(Entity(mesh, paint)) }
+        if let lamps = parts.lamps { terrace.grown.addChild(Entity(lamps, lamp, castsShadow: false)) }
+        for mesh in parts.waves {
+            let wave = Entity(mesh, parts.isLava ? lamp : wet, castsShadow: false)
             terrace.waves.append(wave)
             terrace.entity.addChild(wave)
         }
-        if !floor.floats.shape.isEmpty {
-            let floats = Entity(.make(floor.floats.shape), paint, castsShadow: false)
+        if let mesh = parts.floats {
+            let floats = Entity(mesh, paint, castsShadow: false)
             terrace.entity.addChild(floats)
-            (terrace.floats, terrace.drift) = (floats, floor.drift)
+            (terrace.floats, terrace.drift) = (floats, parts.drift)
+        }
+    }
+
+    private func name(zone: Int, isAbove: Bool) -> String { hasGardens ? "\(zone) \(isAbove ? "above" : "below")" : "\(zone)" }
+
+    nonisolated private static func floor(zone: Int, isAbove: Bool, isGarden: Bool) -> BlockFloor {
+        isGarden ? .garden(zone: zone, isAbove: isAbove) : .empty(zone: zone)
+    }
+
+    /// The terraces above and below this maze, before they are needed
+    private func prepareEmpty(maze: Int) async {
+        for (zone, isAbove) in [(BlockZone.number(of: maze + 1), true), (BlockZone.number(of: maze - 1), false)] {
+            let name = name(zone: zone, isAbove: isAbove), isGarden = hasGardens
+            guard empty[name] == nil else { continue }
+            let floor = await Task.detached { BlockWorld.floor(zone: zone, isAbove: isAbove, isGarden: isGarden) }.value
+            if empty[name] == nil { empty[name] = Parts(floor) }
         }
     }
 
     /// Makes this maze ready, so that it can be shown at once.
     func build(maze: Int) async {
-        guard built[maze] == nil, 1...Maze.count + 1 ~= maze else { return }
+        guard 1...Maze.count + 1 ~= maze else { return }
+        if !Model.isOnTable { await prepareEmpty(maze: maze) }
+        guard built[maze] == nil else { return }
         let isRoof = maze > Maze.count, zone = BlockZone.number(of: maze), before = BlockZone.number(of: maze - 1)
         async let floor = Task.detached { BlockFloor(maze: maze, zone: zone, isRoof: isRoof) }.value
         async let landing = Task.detached { BlockFloor.landing(zone: before) }.value
         async let corners = Task.detached { BlockFloor.corners(maze: maze, isRoof: isRoof) }.value
         let shade = await TextureResource.make(corners), here = await floor
         var new = Built()
-        add(here, to: &new)
-        add(await landing, to: &new)
+        add(Parts(here), to: &new)
+        add(Parts(await landing), to: &new)
         let soft = Entity(.generatePlane(width: Float(Maze.width), depth: Float(Maze.height)), Glow.cover(Colour(red: 1, green: 1, blue: 1, alpha: 0.55), shade), castsShadow: false)
         soft.position.y = 0.006
         new.entity.addChild(soft)
@@ -254,8 +321,11 @@ import simd
     // MARK: Showing
 
     var isEmpty: Bool { here == nil }
+    /// A garden becomes a maze, or a maze a garden.
+    var isTurning: Bool { !turns.isEmpty }
 
     func show(maze: Int, climbing: Bool) {
+        turn(for: .infinity)
         below?.entity.removeFromParent()
         below = nil
         here?.entity.removeFromParent()
@@ -268,27 +338,73 @@ import simd
         if let here {
             here.entity.position = .zero
             root.addChild(here.entity)
+            here.grow(1)
         }
+        self.maze = maze
         built = built.filter { maze - 1...maze + 1 ~= $0.key }
         carpetRows = BlockThings.carpetRows(maze: maze)
         carpet.components.set(ModelComponent(mesh: .make(BlockThings.carpet(rows: carpetRows)), materials: [paint]))
         light(BlockZone.number(of: maze))
         guard !Model.isOnTable else { return }
-        // until the snake gets there, the terraces above and below are empty
+        // until the snake gets there, the terraces above and below are empty. Above the roof there is none.
+        if climbing && hasGardens && above.entity.isEnabled, let here {
+            // the garden above was where this maze is
+            above.entity.position = .zero
+            here.entity.isEnabled = false
+            under.entity.position *= 2
+            turns.append(Turn(from: above, to: here, last: under))
+            (above, under) = (Built(), Built())
+            root.addChild(above.entity)
+            root.addChild(under.entity)
+        }
+        fill()
         above.entity.isEnabled = maze <= Maze.count
-        under.entity.isEnabled = !climbing
-        fill(&above, zone: BlockZone.number(of: maze + 1), at: Vector(0, World.rise, -World.next))
-        fill(&under, zone: BlockZone.number(of: maze - 1), at: Vector(0, -World.rise, World.next))
+        under.entity.isEnabled = below == nil
     }
 
-    private func fill(_ terrace: inout Built, zone: Int, at place: Vector) {
-        let name = "\(zone)"
+    private func fill() {
+        guard !Model.isOnTable else { return }
+        // The mountain gets lower while the snake climbs it. On a high title it is smaller, or its castle would be behind the name of
+        // the game.
+        let number = BlockZone.number(of: maze)
+        mountain.position = Vector(14, -20 - Float(number) * 56 / Float(BlockZone.all.count - 1), -150)
+        mountain.scale = Vector(repeating: hasGardens && number == 0 ? 0.74 : 1)
+        fill(&above, zone: BlockZone.number(of: maze + 1), at: Vector(0, World.rise, -World.next), isAbove: true)
+        fill(&under, zone: BlockZone.number(of: maze - 1), at: Vector(0, -World.rise, World.next), isAbove: false)
+        let names = [above.entity.name, under.entity.name]
+        empty = empty.filter { names.contains($0.key) }
+    }
+
+    private func fill(_ terrace: inout Built, zone: Int, at place: Vector, isAbove: Bool) {
+        let name = name(zone: zone, isAbove: isAbove)
         guard terrace.entity.name != name else { return }
+        let parts = empty[name] ?? Parts(BlockWorld.floor(zone: zone, isAbove: isAbove, isGarden: hasGardens)), isShown = terrace.entity.isEnabled
+        empty[name] = parts
+        terrace.entity.removeFromParent()
+        terrace = Built()
+        add(parts, to: &terrace)
         terrace.entity.name = name
-        for child in Array(terrace.entity.children) { child.removeFromParent() }
-        (terrace.waves, terrace.floats) = ([], nil)
-        add(.empty(zone: zone), to: &terrace)
         terrace.entity.position = place
+        terrace.entity.isEnabled = isShown
+        root.addChild(terrace.entity)
+    }
+
+    /// Goes on with the terraces that become others.
+    private func turn(for time: Float) {
+        for i in turns.indices {
+            turns[i].age += time
+            let turn = turns[i], t = turn.age / Turn.half
+            turn.from.entity.isEnabled = t < 1
+            turn.from.grow(1 - smooth(t))
+            turn.to.entity.isEnabled = t >= 1
+            turn.to.grow(smooth(t - 1))
+            guard t >= 2 else { continue }
+            turn.last?.entity.removeFromParent()
+            turn.from.entity.removeFromParent()
+            turn.from.entity.isEnabled = true
+            turn.from.grow(1)
+        }
+        turns.removeAll { $0.age >= 2 * Turn.half }
     }
 
     func showRoof() {
@@ -302,8 +418,6 @@ import simd
         daylight.components.set(ImageBasedLightComponent(source: .single(skies[number]), intensityExponent: -1))
         for (i, dome) in domes.enumerated() { dome.isEnabled = i == number }
         night.isEnabled = zone.isNight
-        // the mountain gets lower while the snake climbs it
-        mountain.position = Vector(14, -20 - Float(number) * 56 / Float(BlockZone.all.count - 1), -150)
         mountain.isEnabled = !zone.isDark
         cave.isEnabled = zone.isDark && !zone.isNight
         for apple in apples { apple.paint(zone.isDark ? bright : ripe) }
@@ -355,7 +469,15 @@ import simd
             below.entity.isEnabled = sight.lightBelow > 0.02
             below.entity.components.set(OpacityComponent(opacity: sight.lightBelow))
         }
-        for terrace in [here, below, above, under].compactMap(\.self) {
+        if hasGardens, let below, sight.entrance >= 1, sight.place == .maze {
+            // the gate behind the snake is shut
+            turns.append(Turn(from: below, to: under))
+            self.below = nil
+        }
+        turn(for: time)
+        let grown = here?.grown.scale.y ?? 1, isThere = here?.entity.isEnabled ?? true
+        for door in [bars.entrance, bars.exit, signals.shut, signals.open] { door.scale.y = isThere ? grown : 0.01 }
+        for terrace in [here, below, above, under].compactMap(\.self) + turns.map(\.from) {
             for (i, wave) in terrace.waves.enumerated() { wave.position.y = 0.055 * sin(sight.seconds * 1.7 + Float(i) * 2.1) }
             terrace.floats?.position = Vector(0.5 * sin(sight.seconds * 0.9), 0.05 * sin(sight.seconds * 1.4), sin(sight.seconds * 0.6)) * Vector(terrace.drift, 1, terrace.drift)
         }
@@ -384,7 +506,8 @@ import simd
             // it falls down, and is flat for a moment
             let fall = clamp(bait.age / 0.22), high = (1 - fall * fall) * 5, flat = bait.age < 0.22 ? 0 : 0.42 * exp(-(bait.age - 0.22) * 9) * cos((bait.age - 0.22) * 24)
             let hop = bait.age < 0.8 ? 0 : max(0, sin(sight.seconds * 4.2 + number)) * 0.12
-            apple.isEnabled = true
+            // none before their maze is there
+            apple.isEnabled = isThere
             apple.scale = Vector(1 + 0.5 * flat, 1 - flat, 1 + 0.5 * flat)
             apple.position = bait.at + Vector(0, 0.36 * (1 - flat) + high + hop, 0)
             apple.orientation = simd_quatf(angle: sight.seconds * 0.9 + number, axis: Vector(0, 1, 0))

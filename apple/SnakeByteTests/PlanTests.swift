@@ -51,6 +51,21 @@ struct PlanTests {
         #expect(right.title.minY * 678 >= 84)
     }
 
+    @Test("The name of the game is large on every screen, however long the menu is, and never behind it", arguments: [
+        (874, 402, 62, 21), (812, 375, 50, 21), (667, 375, 0, 0), (402, 874, 0, 34), (375, 667, 0, 0), (1194, 834, 0, 20), (800, 600, 0, 0), (1280, 720, 0, 0),
+    ])
+    func name(wide: Double, high: Double, side: Double, bottom: Double) {
+        let room = CGSize(width: wide, height: high), insets = EdgeInsets(top: 0, leading: side, bottom: bottom, trailing: side), unit = GameView.unit(room)
+        for lines in 4...7 {
+            let plan = Plan(room, insets, unit: unit, lines: lines), title = plan.title
+            #expect(min(title.width * wide, title.height * high * 30 / 16) >= 200 * unit, "\(lines) lines: \(title)")
+            #expect(title.minX * wide >= side - 20 && title.maxX * wide <= wide - side + 20 && title.minY >= 0)
+            let menuTop = high - bottom - (CGFloat(lines) * MenuView.line + 26 + 2 * plan.margin) * unit
+            let menuEnd = plan.isHigh ? wide : side + plan.edge.leading + (MenuView.width + 2 * plan.margin) * unit
+            #expect(title.maxY * high <= menuTop + 1 || title.minX * wide >= menuEnd, "\(lines) lines: \(title)")
+        }
+    }
+
     @Test("The keyboard does not move the picture, and a low screen has a flat page for the name")
     func keyboard() {
         let without = plan(874, 402, EdgeInsets(top: 0, leading: 62, bottom: 21, trailing: 62))
@@ -145,6 +160,38 @@ struct PlanTests {
         #expect(table.halves[0].maxY <= 475.5 && table.halves[1].minY >= 475.5 && table.halfEdge(1).top >= 20)
         // in the same maze the numbers go to the board, as for one player
         #expect(plan(669, 951, fold: CGRect(x: 0, y: 455.5, width: 669, height: 40), duel: .together).board != nil)
+    }
+
+    @Test("A phone that is held upright shows the depth of the maze, and its last row is still easy to read", arguments: [
+        (402, 874, 62, 34), (440, 956, 62, 34), (375, 812, 50, 34), (375, 667, 20, 0),
+    ])
+    @MainActor func upright(wide: Double, high: Double, top: Double, bottom: Double) {
+        let room = CGSize(width: wide, height: high), plan = Plan(room, EdgeInsets(top: top, leading: 0, bottom: bottom, trailing: 0), unit: GameView.unit(room), lines: 2)
+        var camera = Camera()
+        (camera.aspect, camera.covered) = (Float(plan.aspect), plan.covered)
+        #expect(camera.spare == 1)
+        func at(_ x: Int, _ y: Int) -> SIMD2<Double> { SIMD2<Double>(camera.shot.place(of: World.middle(Cell(x, y)), aspect: Float(plan.aspect))) * SIMD2(wide, high) }
+        let first = at(Maze.width, Maze.height).x - at(1, Maze.height).x, last = at(Maze.width, 1).x - at(1, 1).x
+        #expect(first > 0.92 * wide && 0.80...0.90 ~= last / first, "\(first), \(last)")
+        #expect(at(10, 2).y - at(10, 1).y > 0.0215 * wide)
+        // all of it is below the numbers and above the end of the picture
+        for corner in field(aspect: plan.aspect, plan.covered) {
+            #expect(corner.y > CGFloat(plan.covered.top) && corner.y < 1 - CGFloat(plan.covered.bottom) && corner.x > 0 && corner.x < 1)
+        }
+    }
+
+    @Test("Where the maze needs the height, the camera is where it was", arguments: [(874, 402), (667, 375), (1194, 834), (951, 669), (1280, 720), (1920, 1080)] as [(Double, Double)])
+    @MainActor func noSpare(wide: Double, high: Double) {
+        let room = CGSize(width: wide, height: high)
+        // half of a wide screen is not high either, but half of an iPad or of an open phone is
+        for duel in [nil, Match.Mode.together, .apart] where duel != .apart || wide * 9 >= high * 16 {
+            let plan = Plan(room, EdgeInsets(), unit: GameView.unit(room), lines: 2, duel: duel)
+            for (size, covered) in plan.hasHalves ? [(plan.halves[0].size, plan.covered(half: 0))] : [(plan.stage.size, plan.covered)] {
+                var camera = Camera()
+                (camera.aspect, camera.covered) = (Float(size.width / size.height), covered)
+                #expect(camera.spare == 0, "\(size) \(covered)")
+            }
+        }
     }
 
     /// The corners of the maze in the picture, from 0 to 1, wherever the snake is

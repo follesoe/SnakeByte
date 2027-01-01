@@ -44,7 +44,10 @@ import simd
     /// The second one takes what it can from the first one, as that takes less time and room.
     func prepare(like first: Stage? = nil) async {
         let blocks = BlockWorld(coat)
+        blocks.hasGardens = rig.spare > 0
         await blocks.prepare(like: first?.blocks)
+        // the picture may have another shape by now
+        blocks.hasGardens = rig.spare > 0
         self.blocks = blocks
         world.addChild(blocks.root)
         blocks.root.addChild(blocks.bits.entity)
@@ -66,6 +69,7 @@ import simd
     func fit(aspect: CGFloat, _ covered: Cover) {
         rig.aspect = Float(aspect)
         rig.covered = covered
+        blocks?.hasGardens = rig.spare > 0
     }
 
     #if !os(visionOS)

@@ -26,9 +26,11 @@ Eat ten apples, and the gate in the north wall opens: its lamps turn green, and 
 | **Mac**, or any keyboard | <kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd>, <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, or <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>M</kbd> as in 1983 | <kbd>Return</kbd> | <kbd>Esc</kbd> or <kbd>P</kbd> |
 | **Apple TV** | Press the ring of the remote. On the older remote, which has none, swipe | Click | Play/Pause or Back |
 | **Vision Pro** | Pinch, and move the hand | Look and pinch | The button beside the numbers |
-| **Game controller**, on all of them | Left stick, pad, the four round buttons, shoulder buttons or triggers | A | Menu |
+| **Game controller**, on all of them | Left stick, pad, shoulder buttons or triggers | A | Menu |
 
-You see the whole maze at once, as from a tower. On Vision Pro you walk around it yourself.
+You see the whole maze at once, as from a tower. On a phone that is held upright, the camera looks at it from lower down, and above and below the maze there are gardens with a path, a pond and whatever grows in that world. When the snake climbs, the garden above becomes the next maze, and the maze behind it becomes a garden. On Vision Pro you walk around it yourself.
+
+*How to play* in the main menu explains the game in a few words and pictures. It shows the controls that are in your hands: as soon as a game controller is connected, that is what it shows.
 
 ### Tight corners with a controller
 
@@ -37,7 +39,6 @@ On a keyboard three fingers wait on the arrows, but on a controller one thumb ha
 - **Roll the thumb** over the pad from one side to the next, without lifting it. Every side counts as soon as it is reached.
 - **Shoulder buttons.** Left and right turn the snake to its own left and right, like <kbd>1</kbd> and <kbd>3</kbd> in 1983. Twice is all the way around.
 - **Triggers** turn it all the way around at once, to the left or to the right.
-- **The four round buttons** are a second pad for the other thumb: the upper one is up, the left one is left. In the menus, A and B choose and go back as always.
 
 ### A little kinder than in 1983
 
@@ -176,7 +177,7 @@ xcodebuild -scheme SnakeByte -configuration Debug -destination platform=macOS -d
   -recording SnakeByteKit/Tests/SnakeByteKitTests/Recordings/maze-19.txt
 ```
 
-`-maze 13` starts in that maze, and `-page` shows `pause`, `scores`, `result`, `name`, `roof`, `saved`, `climbs`, `goon`, `tower`, `ring`, which is the hint for those who swipe on Apple TV, or `gate`, where the way out is open from the start. `-duel together`, `-duel apart` or `-duel score` lets two players made of code play against each other, and `-page two` shows the menu for it, with `-pads 2` as if there were two controllers. For the high score, `-other 14` is the maze of the blue one, `-steered blue` leaves the green one to itself, and `-page won`, `names` or `list` shows how it ends. `-shop pretend` acts as if the shop were there, and `-bare YES` leaves out all signs. `-free 62,0,34,0` keeps the edges free as on an iPhone: the points at the top, the left, the bottom and the right.
+`-maze 13` starts in that maze, and `-page` shows `help`, with `-hands` and `controller`, `keys`, `finger`, `ring`, `pad` or `hand` for the controls on it, `pause`, `scores`, `result`, `name`, `roof`, `saved`, `climbs`, `goon`, `tower`, `ring`, which is the hint for those who swipe on Apple TV, or `gate`, where the way out is open from the start. `-duel together`, `-duel apart` or `-duel score` lets two players made of code play against each other, and `-page two` shows the menu for it, with `-pads 2` as if there were two controllers. For the high score, `-other 14` is the maze of the blue one, `-steered blue` leaves the green one to itself, and `-page won`, `names` or `list` shows how it ends. `-shop pretend` acts as if the shop were there, and `-bare YES` leaves out all signs. `-free 62,0,34,0` keeps the edges free as on an iPhone: the points at the top, the left, the bottom and the right.
 
 ### Speed and steering on a real Apple TV
 

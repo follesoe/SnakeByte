@@ -165,7 +165,8 @@ struct Plan: Equatable {
     /// Where the menu of the title begins, as a part of the height, when it goes from side to side of the picture
     var menuTop: CGFloat? { isHigh && fold == nil ? 1 - menu / size.height : nil }
 
-    /// The name of the game goes above the menu: on the left, or in the middle of a high picture.
+    /// The name of the game goes above the menu: on the left, or in the middle of a high picture. Where the menu leaves too little
+    /// for it, as on a phone on its side, it goes beside it.
     var title: CGRect {
         if fold != nil { return foldedTitle }
         let edge = edge
@@ -175,6 +176,11 @@ struct Plan: Equatable {
         let top = max(insets.top, isHigh ? corner?.maxY ?? 0 : 0) + 14 * unit
         let high = size.height - menu - top - (isHigh ? 40 : 8) * unit
         let wide = isHigh ? size.width - 2 * left : min(size.width * 0.5, 30.0 / 16 * high)
+        if !isHigh, wide < 220 * unit {
+            let left = left + (MenuView.width + 2 * margin + 14) * unit
+            let wide = min(size.width - insets.trailing - edge.trailing - 18 * unit - left, 0.55 * size.height * 30 / 16)
+            return CGRect(x: left / size.width, y: top / size.height, width: wide / size.width, height: 16.0 / 30 * wide / size.height)
+        }
         return CGRect(x: left / size.width, y: top / size.height, width: wide / size.width, height: min(high, isHigh ? 0.62 * wide : high) / size.height)
     }
 

@@ -81,9 +81,9 @@ extension BlockFloor {
     // MARK: On the land beside a maze
 
     /// Whether something larger grows here
-    mutating func plant(_ x: Int, _ y: Int, _ zone: BlockZone, _ salt: Int) -> Bool {
+    mutating func plant(_ x: Int, _ y: Int, _ zone: BlockZone, _ salt: Int, far: Float? = nil, share: Float = 1) -> Bool {
         // more of them further out
-        let far = Float(x < 1 ? 1 - x : x - Maze.width), chance = dice(x, y, salt + 11), at = World.middle(Cell(x, y))
+        let far = far ?? Float(x < 1 ? 1 - x : x - Maze.width), chance = dice(x, y, salt + 11) / share, at = World.middle(Cell(x, y))
         let kind = dice(x, y, salt + 12), tall = dice(x, y, salt + 13)
         if zone.plant == .tulips { return garden(at, far, y, zone, kind, tall) { dice(x, y, salt + 70 + $0) } }
         // there is not much land between the wall and the water of the island
@@ -308,6 +308,80 @@ extension BlockFloor {
             crystal(at + Vector(-0.10, 0, -0.08), 0.22, 0.44, colour, dark)
             crystal(at + Vector(0.17, 0, 0.02), 0.16, 0.28, colour, dark)
             crystal(at + Vector(-0.02, 0, 0.21), 0.14, 0.20, colour, dark)
+        }
+    }
+}
+
+// MARK: Terraces without a maze
+
+extension BlockFloor {
+    /// What one sees above and below the maze where there is much height to spare: a path from stairs to stairs, a pond, and
+    /// whatever grows in this world. The snake is never here.
+    public static func garden(zone number: Int, isAbove: Bool) -> BlockFloor {
+        var floor = BlockFloor()
+        floor.layOut(.all[number], salt: (isAbove ? 211 : 389) + number * 17, side: (number & 1 == 0) == isAbove ? -1 : 1)
+        // the steps down here belong to the maze above them
+        if isAbove { floor.bank(.all[number], from: World.z(1) - 0.5, y: 0) }
+        return floor
+    }
+
+    private mutating func layOut(_ zone: BlockZone, salt: Int, side: Float) {
+        let left = 1 - BlockFloor.beside, right = Maze.width + BlockFloor.beside, all = 1...Maze.width
+        isLava = zone.flood?.isLava ?? false
+        drift = zone.flood == nil ? 0 : zone.isDeck ? 0.09 : 0.3
+        ground.box(
+            Vector(World.x(Float(left)) - 0.5, BlockFloor.deep, World.z(1) - 0.5), Vector(World.x(Float(right)) + 0.5, -0.5, World.z(Float(Maze.height)) + 0.5),
+            zone.earth.0, side: zone.earth.1, [.south, .west, .east])
+        // there is a pond even where no water is around the mazes
+        var wet = zone
+        if wet.flood == nil { wet.flood = zone.pond }
+        // the path is of the ground that the mazes have, or of earth where that would not be seen
+        let slabs = zone.ground.0 != zone.beside.0 && zone.plant != .palm ? zone.ground : (Boxes.between(zone.earth.0, zone.beside.0, 0.42), Boxes.between(zone.earth.0, zone.beside.0, 0.30))
+        for y in 1...Maze.height {
+            // it goes to the one side and to the other between the stairs
+            let t = Float(y - 1) / Float(Maze.height - 1), path = Float(Maze.door) + side * 3.4 * sin(t * 2 * .pi) * smooth(min(t, 1 - t) * 6)
+            for x in left...right {
+                let at = World.middle(Cell(x, y)), isLight = (x + y) & 1 == 0, fromPath = abs(Float(x) - path), isPath = fromPath < 1.25
+                // how far it is from the middle of the pond, and 1 is its shore. A lake has one on each side.
+                func reach(_ side: Float, _ row: Float) -> Float {
+                    let across = (Float(x) - Float(Maze.door) - side * 8.5) / 5.2, down = (Float(y) - row) / 4.6
+                    return (across * across + down * down).squareRoot() + 0.12 * sin(Float(x) * 1.3 + Float(y) * 0.9)
+                }
+                let shore = zone.isDeck ? min(reach(side, 12.5), reach(-side, 7)) : reach(side, 12.5)
+                if let depth = all.contains(x) ? (shore < 1 && !isPath ? 0.35 + (1 - shore) * 3.4 : nil) : BlockFloor.depth(x, y, zone) {
+                    flow(x, y, depth, all.contains(x) ? wet : zone)
+                    continue
+                }
+                let colours = isPath ? slabs : zone.beside
+                ground.box(at + Vector(-0.5, -0.5, -0.5), at + Vector(0.5, 0, 0.5), isLight ? colours.0 : colours.1, .standing)
+                if fromPath < 2.2 { continue }
+                // they stand together in some places, and there is a glade between them
+                let grove = 0.5 + 0.5 * sin(Float(x) * 0.62 + Float(salt)) * sin(Float(y) * 0.55 + Float(salt) * 0.7)
+                if shore > 1.1, plant(x, y, zone, salt, far: 2 + fromPath * 0.62, share: mix(0.12, 0.95, smooth(grove, from: 0.3, to: 0.72))) { continue }
+                let chance = dice(x, y, salt + 1)
+                if chance < 0.12 { small(at + Vector(dice(x, y, 2) - 0.5, 0, dice(x, y, 3) - 0.5) * 0.6, zone, chance) }
+            }
+            if y % 6 == 3 {
+                // lamps beside the path
+                for way: Float in [-1, 1] {
+                    let at = Vector(World.x(path.rounded() + way * 2), 0, World.z(Float(y)))
+                    scenery.stand(at, Vector(0.16, 0.95, 0.16), zone.wall)
+                    lamps.stand(at + Vector(0, 0.95, 0), Vector(0.32, 0.32, 0.32), 0xffc23c, .standing)
+                    scenery.stand(at + Vector(0, 1.26, 0), Vector(0.44, 0.09, 0.44), zone.wall, .all)
+                }
+            }
+        }
+    }
+}
+
+private extension BlockZone {
+    /// The water of a pond where the mazes have none beside them
+    var pond: Flood {
+        switch plant {
+        case .pine: Flood(shades: (0xf2f9ff, 0xb8dcf4, 0x9accee), isLava: false)
+        case .crystal: Flood(shades: (0x4ce0f0, 0x2a9cb4, 0x1c6c88), isLava: false)
+        case .tower: Flood(shades: (0x8f84d8, 0x5a6cc8, 0x3c4aa0), isLava: false)
+        default: Flood(shades: (0xb4ecf0, 0x5cc4e4, 0x3a9fd0), isLava: false)
         }
     }
 }

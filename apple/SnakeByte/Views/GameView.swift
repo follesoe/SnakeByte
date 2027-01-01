@@ -269,6 +269,7 @@ struct Signs: View {
                 numbers
                 if play.page == .paused { PausedView(isLow: plan.isLow) }
             case .duel: numbers
+            case .help: HelpView(hands: play.hands, isWide: !plan.isHigh)
             case .two: TwoView(isFlat: plan.isLow)
             case .won:
                 numbers
@@ -357,8 +358,8 @@ struct Keys: ViewModifier {
                 }
             }
             .onTapGesture { play.select() }
-            .onPlayPauseCommand { play.system(.menu) }
-            .onExitCommand(perform: play.page == .title ? nil : { play.system(.back) })
+            .onPlayPauseCommand { play.press(.menu) }
+            .onExitCommand(perform: play.page == .title ? nil : { play.press(.back) })
             .onAppear { isFocused = true }
             .onChange(of: play.page) { isFocused = play.page != .name }
         #else

@@ -90,6 +90,12 @@ public enum Letters {
         return all
     }
 
+    /// How many columns a text has, without its blocks
+    public static func columns(_ text: String) -> Int { max(0, advance(text) - 1) }
+
+    /// The same with the free column behind the last letter. That of two texts after each other is the sum of both.
+    public static func advance(_ text: String) -> Int { capitals(text).reduce(0) { $0 + Int(width($1)) + 2 } }
+
     /// The blocks of a text: columns and rows. There are 7 rows, and one free column between two letters. Accents are above the
     /// first row, or below the last one.
     public static func blocks(_ text: String) -> (blocks: Set<SIMD2<Int>>, columns: Int) {

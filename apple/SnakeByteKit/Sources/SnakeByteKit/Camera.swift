@@ -64,12 +64,20 @@ public struct Camera: Sendable {
 
     /// 1 when there is something to see above the way out: the picture from the tower then goes a little higher.
     public var gate: Float = 0
+    /// How steep the camera looks down from the tower where there is height to spare, and how much it sees from the top to the bottom.
+    /// The maze is as wide as the picture then, so it can lie down and show its depth, with the world above and below it.
+    private static let tilted: (steep: Float, opening: Float) = (1.02, 1.0)
     /// Whether the picture from the tower goes a little to where the snake is
     public var leans = true
 
     public init(mode: Mode = .tower) {
         self.mode = mode
         before = mode
+    }
+
+    /// 1 where a maze as wide as the picture leaves much of the height free, as on a phone that is held upright, and 0 where it needs it all
+    public var spare: Float {
+        smooth(aspect * (1 - covered.left - covered.right) / max(0.1, 1 - covered.top - covered.bottom), from: 1.02, to: 0.84)
     }
 
     /// 1 while all of the maze is in the picture
@@ -145,8 +153,9 @@ public struct Camera: Sendable {
 
     /// From the tower one sees the whole maze, whatever the shape of the picture, and nothing of it is under a sign.
     private var towerShot: Shot {
-        // from further above when the picture is high
-        let steep = SnakeByteKit.mix(1.02, 1.25, smooth(aspect, from: 1.5, to: 0.7)), opening: Float = 0.55
+        // from further above when the picture is high, but not when it is much higher than the maze
+        let steep = SnakeByteKit.mix(SnakeByteKit.mix(1.02, 1.25, smooth(aspect, from: 1.5, to: 0.7)), Camera.tilted.steep, spare)
+        let opening = SnakeByteKit.mix(0.55, Camera.tilted.opening, spare)
         let edge = Vector(0, 1.7, -12.1) + Vector(0, 0.9, -0.5) * smooth(gate)
         let corners = [Vector(-15.2, 0.7, 12.1), Vector(15.2, 0.7, 12.1), edge + Vector(-15.2, 0, 0), edge + Vector(15.2, 0, 0)]
         let half = tan(opening / 2), back = Vector(0, sin(steep), cos(steep)), up = Vector(0, cos(steep), -sin(steep))

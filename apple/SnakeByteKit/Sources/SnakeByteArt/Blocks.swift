@@ -239,7 +239,7 @@ public struct BlockFloor: Sendable {
     }
 
     /// Three steps up to the next terrace, and the stairs through them. Water and lava come down on both sides.
-    private mutating func bank(_ zone: BlockZone, from: Float, y: Float) {
+    mutating func bank(_ zone: BlockZone, from: Float, y: Float) {
         let left = 1 - BlockFloor.beside, right = Maze.width + BlockFloor.beside, door = World.x(Float(Maze.door))
         let far = (left: World.x(Float(left)) - 0.5, right: World.x(Float(right)) + 0.5)
         // where something falls down, from the left to the right

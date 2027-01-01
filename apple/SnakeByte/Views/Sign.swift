@@ -60,7 +60,7 @@ struct Sign: View {
 
     private func drawn(_ text: String) -> some View {
         let clear = Double(colour.resolve(in: surroundings).opacity), dark = Color(red: 0.12, green: 0.12, blue: 0.22)
-        return Fitting(columns: Letters.blocks(text).columns, block: max(1, (size * unit / 7 * scale).rounded()) / scale, scale: scale, text: text) {
+        return Fitting(columns: Letters.columns(text), block: max(1, (size * unit / 7 * scale).rounded()) / scale, scale: scale, text: text) {
             ZStack {
                 if isOnPlate {
                     Lines(text: text, down: 1).fill(.black.opacity(0.45))

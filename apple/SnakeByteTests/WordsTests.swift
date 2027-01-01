@@ -56,6 +56,15 @@ private nonisolated let languages = ["en", "de", "fr", "es", "pt-BR", "it", "nb"
         return CGSize(width: CGFloat(picture.cgImage?.width ?? 9999) / 2, height: CGFloat(picture.cgImage?.height ?? 9999) / 2)
     }
 
+    /// The same without a picture, which is much quicker
+    private func measure(_ view: some View, _ language: String, unit: CGFloat, scale: CGFloat = 2) -> CGSize {
+        let picture = ImageRenderer(content: view.fixedSize().environment(Self.play).environment(\.unit, unit).environment(\.isStill, true).environment(\.language, Locale(identifier: language)))
+        picture.scale = scale
+        var found = CGSize(width: 9999, height: 9999)
+        picture.render { size, _ in found = size }
+        return found
+    }
+
     private struct Screen: CustomTestStringConvertible {
         let wide: CGFloat, high: CGFloat, side: CGFloat, bottom: CGFloat
         var testDescription: String { "\(Int(wide)) x \(Int(high))" }
@@ -109,6 +118,52 @@ private nonisolated let languages = ["en", "de", "fr", "es", "pt-BR", "it", "nb"
             fits(WonView(match: race, isLow: plan.isLow), "who has won")
             for words in 1...3 { fits(RoofView(words: words, stage: 4).frame(height: 300), "roof") }
         }
+    }
+
+    @Test("How to play fits on every screen, whatever one steers with, and can be read", arguments: languages) func help(language: String) {
+        let screens = Self.screens + [Screen(wide: 834, high: 1194, side: 0, bottom: 20), Screen(wide: 951, high: 669, side: 0, bottom: 34), Screen(wide: 800, high: 600, side: 0, bottom: 0)]
+        for screen in screens {
+            let plan = screen.plan(), room = CGSize(width: screen.wide - 2 * screen.side - plan.edge.leading - plan.edge.trailing, height: screen.high - screen.bottom - plan.edge.top - plan.edge.bottom)
+            for hands in Hands.allCases {
+                var last = CGSize.zero
+                let best = HelpView.sizes(isWide: !plan.isHigh).first {
+                    last = measure(HelpPage(hands: hands, isWide: !plan.isHigh, size: $0), language, unit: plan.unit)
+                    return last.width <= room.width && last.height <= room.height
+                }
+                #expect(best != nil, "\(hands) on \(screen.testDescription): \(last) in \(room)")
+                // no word is so long that it had to be made smaller
+                check("how to play with \(hands) on \(screen.testDescription)", least: 0.99)
+            }
+        }
+    }
+
+    @Test("How to play also fits on the half of an iPhone Duo that is half open", arguments: languages) func helpOnBoard(language: String) throws {
+        let insets = EdgeInsets(top: 62, leading: 0, bottom: 34, trailing: 0)
+        for plan in [
+            Plan(CGSize(width: 669, height: 951), insets, unit: 0.92, lines: 5, fold: CGRect(x: 0, y: 455.5, width: 669, height: 40)),
+            Plan(CGSize(width: 951, height: 669), insets, unit: 0.92, lines: 5, fold: CGRect(x: 455.5, y: 0, width: 40, height: 669)),
+        ] {
+            // as in Board
+            let board = try #require(plan.board), edge = plan.boardEdge, around = 2 * (plan.margin + 8) * plan.unit, isWide = board.width > board.height
+            let room = CGSize(width: board.width - edge.leading - edge.trailing - around, height: board.height - edge.top - edge.bottom - around)
+            for hands in Hands.allCases {
+                var last = CGSize.zero
+                let best = HelpView.sizes(isWide: isWide).first {
+                    last = measure(HelpPage(hands: hands, isWide: isWide, size: $0).environment(\.isOnPlate, true).environment(\.isOnBoard, true), language, unit: plan.unit * 1.1, scale: 3)
+                    return last.width <= room.width && last.height <= room.height
+                }
+                #expect(best != nil, "\(hands), \(isWide ? "on a table" : "as a book"): \(last) in \(room)")
+            }
+        }
+    }
+
+    @Test("A sentence is broken into as few lines as possible, and none is wider than the others by much") func sentences() {
+        let text = "Then the gate at the top opens. That is the way up."
+        let whole = Letters.blocks(text).columns
+        #expect(Saying.lines(of: text, columns: whole) == [text])
+        let two = Saying.lines(of: text, columns: whole * 3 / 4)
+        #expect(two.count == 2 && two.joined(separator: " ") == text)
+        #expect(abs(Letters.blocks(two[0]).columns - Letters.blocks(two[1]).columns) < whole / 4)
     }
 
     @Test("Every word that comes and goes fits above the maze", arguments: languages) func banners(language: String) {

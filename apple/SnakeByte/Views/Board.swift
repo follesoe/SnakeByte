@@ -43,6 +43,7 @@ struct Board: View {
                 Sign(verbatim: "© 2026 Jonas Follesø", size: 10)
             }
         case .climbs: menu("Your climbs")
+        case .help: HelpView(hands: play.hands, isWide: isWide)
         case .two: TwoView(isFlat: isWide)
         case .tower: TowerView(isFlat: isWide)
         case .result: if let result = play.result { ResultView(result: result) }
