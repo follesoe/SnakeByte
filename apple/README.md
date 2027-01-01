@@ -181,7 +181,7 @@ xcodebuild -scheme SnakeByte -configuration Debug -destination platform=macOS -d
 
 ### Speed and steering on a real device
 
-Apple TV, iPhone and iPad draw the world with as many points as their chip has the time for, and the signs always with all of them. How fast each chip is, is in [`Drawing.swift`](SnakeByte/Play/Drawing.swift). Two Apple TVs are measured, and all others are an estimate, so the game also goes down by itself when its pictures come too late.
+Apple TV, iPhone and iPad draw the world with as many points as their chip has the time for, and the signs always with all of them. How fast each chip is, is in [`Drawing.swift`](SnakeByte/Play/Drawing.swift). Two Apple TVs and an iPhone 16 Pro are measured, and all others are an estimate, so the game also goes down by itself when its pictures come too late.
 
 The simulator says nothing about how fast a device is, and its remote has no pad for a thumb. With `-meter YES`, a debug build on a real one plays by itself and says every two seconds how many pictures there were, and how late the worst of them was. Add `SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG` to a release build, so that it is as fast as the finished game. `-speed 2` draws as if the graphics chip were twice as fast as that of 2021:
 

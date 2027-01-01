@@ -1,4 +1,3 @@
-import CoreHaptics
 import Foundation
 import GameController
 import QuartzCore
@@ -65,7 +64,7 @@ enum Press: Hashable {
         var cross = Cross()
         /// The triggers that are pulled
         var pulled: Set<Press> = []
-        let engine: CHHapticEngine?
+        let shaker: Shaker?
     }
 
     /// In the order in which they came
@@ -74,8 +73,10 @@ enum Press: Hashable {
     private var last: ObjectIdentifier?
     /// The thumbs on the remotes
     private var thumbs: [ObjectIdentifier: Thumb] = [:]
+    #if os(iOS)
     /// What shakes the telephone
-    private var engine: CHHapticEngine?
+    private let telephone = Shaker()
+    #endif
     private var observers: [any NSObjectProtocol] = []
 
     init() {
@@ -118,8 +119,7 @@ enum Press: Hashable {
                 let id = ObjectIdentifier(controller)
                 guard number(id) == nil else { continue }
                 let engine = controller.haptics?.createEngine(withLocality: .default)
-                try? engine?.start()
-                pads.append(Pad(controller: controller, engine: engine))
+                pads.append(Pad(controller: controller, shaker: engine.map { Shaker($0) }))
                 pad.dpad.valueChangedHandler = { [weak self] _, x, y in MainActor.assumeIsolated { self?.cross(x, y, id) } }
                 pad.leftThumbstick.valueChangedHandler = { [weak self] _, x, y in MainActor.assumeIsolated { self?.steer(x, y, id) } }
                 pad.rightThumbstick.valueChangedHandler = { [weak self] _, x, y in
@@ -247,29 +247,16 @@ enum Press: Hashable {
     /// Shakes the controller, or the telephone.
     func rumble(_ strength: Float, sharp: Float, seconds: Double) {
         if let pad = pads.first(where: { ObjectIdentifier($0.controller) == last }) ?? pads.last {
-            return shake(pad.engine, strength, sharp: sharp, seconds: seconds)
+            pad.shaker?.shake(strength, sharp: sharp, seconds: seconds)
+            return
         }
         #if os(iOS)
-        if engine == nil && CHHapticEngine.capabilitiesForHardware().supportsHaptics {
-            engine = try? CHHapticEngine()
-            engine?.isAutoShutdownEnabled = true
-        }
+        telephone?.shake(strength, sharp: sharp, seconds: seconds)
         #endif
-        shake(engine, strength, sharp: sharp, seconds: seconds)
     }
 
     /// Only this controller
     func rumble(_ strength: Float, sharp: Float, seconds: Double, pad number: Int?) {
-        if let number, number < pads.count { shake(pads[number].engine, strength, sharp: sharp, seconds: seconds) }
-    }
-
-    private func shake(_ engine: CHHapticEngine?, _ strength: Float, sharp: Float, seconds: Double) {
-        guard let engine else { return }
-        let event = CHHapticEvent(
-            eventType: seconds < 0.1 ? .hapticTransient : .hapticContinuous,
-            parameters: [.init(parameterID: .hapticIntensity, value: strength), .init(parameterID: .hapticSharpness, value: sharp)],
-            relativeTime: 0, duration: seconds)
-        guard let pattern = try? CHHapticPattern(events: [event], parameters: []), (try? engine.start()) != nil else { return }
-        try? engine.makePlayer(with: pattern).start(atTime: CHHapticTimeImmediate)
+        if let number, number < pads.count { pads[number].shaker?.shake(strength, sharp: sharp, seconds: seconds) }
     }
 }
