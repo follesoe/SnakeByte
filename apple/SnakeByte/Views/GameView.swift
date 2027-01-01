@@ -129,21 +129,22 @@ private struct SecondStageView: View {
     }
 }
 
-/// An Apple TV draws the world with as many points as it has the time for, and shows it as large as it has to be.
+/// The world is drawn with as many points as there is time for, and shown as large as it has to be. A Mac has the time for all.
 private struct Drawn: ViewModifier {
     let size: CGSize, screen: CGSize
-    #if os(tvOS)
+    #if os(tvOS) || os(iOS)
     @Environment(Play.self) private var play
     @Environment(\.displayScale) private var scale
     #endif
 
     func body(content: Content) -> some View {
-        #if os(tvOS)
-        let share = play.drawing.detail.share(of: screen.height * scale)
+        #if os(tvOS) || os(iOS)
+        let points = screen.width * screen.height * scale * scale, share = play.drawing.detail.share(of: points)
         content
             .frame(width: size.width * share, height: size.height * share)
             .scaleEffect(1 / share, anchor: .topLeading)
             .frame(width: size.width, height: size.height, alignment: .topLeading)
+            .onChange(of: points, initial: true) { play.drawing.screen = points }
         #else
         content
         #endif
@@ -270,6 +271,7 @@ struct Signs: View {
                 if play.page == .paused { PausedView(isLow: plan.isLow) }
             case .duel: numbers
             case .help: HelpView(hands: play.hands, isWide: !plan.isHigh)
+            case .privacy: PrivacyView(isWide: !plan.isHigh)
             case .two: TwoView(isFlat: plan.isLow)
             case .won:
                 numbers

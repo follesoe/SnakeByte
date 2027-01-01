@@ -36,7 +36,6 @@ struct HelpPage: View {
     let hands: Hands, isWide: Bool
     /// Of the words. All the rest goes by that.
     let size: CGFloat
-    @Environment(Play.self) private var play
     @Environment(\.unit) private var unit
     @Environment(\.isOnBoard) private var isOnBoard
 
@@ -65,7 +64,7 @@ struct HelpPage: View {
                     steering
                 }
             }
-            back
+            PageButtons(choices: Play.helpChoices, isTight: isTight)
         }
         // the board has a wall of its own, and room beside it
         .padding(.horizontal, isOnBoard ? 0 : 30 * unit)
@@ -120,18 +119,6 @@ struct HelpPage: View {
             Icon(kind: icon).frame(width: 2.6 * size * unit, height: 2.6 * size * unit)
             Saying(text, size: size, wide: (wide ?? self.wide) - 3.6 * size)
         }
-    }
-
-    @ViewBuilder private var back: some View {
-        let sign = Sign("Back", size: 17).padding(.horizontal, 28 * unit).frame(minHeight: (isTight ? 32 : 38) * unit).background { Slab() }.contentShape(.rect)
-        #if os(tvOS)
-        sign
-        #else
-        Button { play.take(.back) } label: { sign }
-            .buttonStyle(.plain)
-            .focusable(false)
-            .hoverEffect(.automatic)
-        #endif
     }
 }
 

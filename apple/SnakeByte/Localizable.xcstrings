@@ -602,6 +602,47 @@
         }
       }
     },
+    "Apple takes care of purchases." : {
+      "comment" : "On the page about privacy",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um Käufe kümmert sich Apple."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple se encarga de las compras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple s’occupe des achats."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agli acquisti pensa Apple."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple tar seg av kjøp."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Apple cuida das compras."
+          }
+        }
+      }
+    },
     "apples.left" : {
       "comment" : "Above or before the number of apples that are left, as short as possible",
       "extractionState" : "extracted_with_value",
@@ -3758,6 +3799,47 @@
         }
       }
     },
+    "Privacy" : {
+      "comment" : "How to play: the way to the page about what the game knows, and the title of that page",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personvern"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade"
+          }
+        }
+      }
+    },
     "Quick turns" : {
       "comment" : "How to play: above two tips for tight corners",
       "localizations" : {
@@ -3795,6 +3877,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Curvas rápidas"
+          }
+        }
+      }
+    },
+    "Read more" : {
+      "comment" : "On the page about privacy: opens the page on the web",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr dazu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más información"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En savoir plus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopri di più"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les mer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saiba mais"
           }
         }
       }
@@ -4741,6 +4864,47 @@
         }
       }
     },
+    "The privacy policy, and help with the game, are on the web." : {
+      "comment" : "On the page about privacy, above the button Read more, or a code for the camera of a phone",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datenschutzerklärung und Hilfe zum Spiel gibt es im Web."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La política de privacidad y la ayuda del juego están en la web."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La politique de confidentialité et l’aide du jeu sont sur le web."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’informativa sulla privacy e l’aiuto per il gioco sono sul web."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personvernerklæringen og hjelp til spillet finnes på nettet."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A política de privacidade e a ajuda do jogo estão na web."
+          }
+        }
+      }
+    },
     "The same maze for each of you." : {
       "localizations" : {
         "de" : {
@@ -4979,6 +5143,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Depois, o portão no alto se abre. É por ele que se sobe."
+          }
+        }
+      }
+    },
+    "There are no ads, and nobody follows what you do." : {
+      "comment" : "On the page about privacy",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt keine Werbung, und niemand verfolgt, was du tust."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay anuncios, y nadie sigue lo que haces."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’y a pas de publicité, et personne ne suit ce que tu fais."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non c’è pubblicità, e nessuno segue quello che fai."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det er ingen reklame, og ingen følger med på hva du gjør."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há anúncios, e ninguém acompanha o que você faz."
+          }
+        }
+      }
+    },
+    "This game collects nothing about you." : {
+      "comment" : "On the page about privacy",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Spiel sammelt nichts über dich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este juego no recopila nada sobre ti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce jeu ne collecte rien sur toi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo gioco non raccoglie nulla su di te."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spillet samler ikke inn noe om deg."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este jogo não coleta nada sobre você."
           }
         }
       }
@@ -5707,6 +5953,47 @@
         }
       }
     },
+    "Your climbs and scores stay on your devices, and in your own iCloud." : {
+      "comment" : "On the page about privacy",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Aufstiege und Punkte bleiben auf deinen Geräten und in deiner eigenen iCloud."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus escaladas y puntos se quedan en tus dispositivos y en tu propio iCloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes ascensions et tes scores restent sur tes appareils et dans ton propre iCloud."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tue scalate e i tuoi punti restano sui tuoi dispositivi e nel tuo iCloud."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klatreturene og poengene dine blir på enhetene dine og i din egen iCloud."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas escaladas e seus pontos ficam nos seus aparelhos e no seu próprio iCloud."
+          }
+        }
+      }
+    },
     "Your name" : {
       "localizations" : {
         "de" : {
@@ -5743,6 +6030,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seu nome"
+          }
+        }
+      }
+    },
+    "Your scores only go to Game Center if you are signed in there." : {
+      "comment" : "On the page about privacy",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Punkte gehen nur an Game Center, wenn du dort angemeldet bist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus puntos solo van a Game Center si has iniciado sesión allí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes scores ne vont dans Game Center que si tu y es connecté."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi punti vanno su Game Center solo se hai effettuato l’accesso."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poengene dine går bare til Game Center hvis du er logget inn der."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus pontos só vão para o Game Center se você estiver conectado lá."
           }
         }
       }

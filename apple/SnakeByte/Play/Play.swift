@@ -1,5 +1,7 @@
 #if os(macOS)
 import AppKit
+#else
+import UIKit
 #endif
 import Foundation
 import Observation
@@ -12,8 +14,8 @@ import simd
 @MainActor @Observable final class Play {
     enum Page: Equatable {
         case loading, title, maze, paused, roof
-        /// How to play
-        case help
+        /// How to play, and behind it what the game knows about the player
+        case help, privacy
         /// More than one climb can go on.
         case climbs
         /// Here the free part ends.
@@ -71,6 +73,8 @@ import simd
     struct Choice: Identifiable, Equatable {
         enum Kind: Hashable {
             case play, scores, help, music, goOn, later, end
+            /// What the game knows about the player, and the page about that on the web
+            case privacy, web
             /// A climb from another day, or the way to all of them
             case climb(UUID), climbs
             case back, boards, challenge
@@ -126,7 +130,7 @@ import simd
     /// The maze of the second player, once it was needed
     @ObservationIgnored private(set) var second: Stage?
     @ObservationIgnored let controls = Controls()
-    #if os(tvOS)
+    #if os(tvOS) || os(iOS)
     @ObservationIgnored let drawing = Drawing()
     #endif
     @ObservationIgnored private let kept = Kept()
@@ -351,7 +355,8 @@ import simd
             guard let last = open.first else { return [Choice(kind: .play, title: "Play")] + scores }
             let goOn = open.count > 1 ? Choice(kind: .climbs, title: "Continue") : Choice(kind: .climb(last.id), title: "Continue maze \(last.maze)")
             return [goOn, Choice(kind: .play, title: "New game")] + scores
-        case .help: return [Choice(kind: .back, title: "Back")]
+        case .help: return Play.helpChoices
+        case .privacy: return Play.privacyChoices
         case .climbs:
             return climbs.open.map { Choice(kind: .climb($0.id), title: "Maze \($0.maze)", value: $0.stage > 1 ? .said("Stage \($0.stage)   \(String($0.score))") : .asItIs(String($0.score))) } + [Choice(kind: .back, title: "Back")]
         case .two:
@@ -376,6 +381,14 @@ import simd
         }
     }
 
+    static let helpChoices = [Choice(kind: .back, title: "Back"), Choice(kind: .privacy, title: "Privacy")]
+    /// An Apple TV has no browser.
+    #if os(tvOS)
+    static let privacyChoices = [Choice(kind: .back, title: "Back")]
+    #else
+    static let privacyChoices = [Choice(kind: .back, title: "Back"), Choice(kind: .web, title: "Read more")]
+    #endif
+
     private var music: Choice {
         Choice(kind: .music, title: LocalizedStringResource("Music", comment: "In the menu of the title: whether the game plays its music"), value: .said(hasMusic
             ? LocalizedStringResource("music.on", defaultValue: "On", comment: "Beside Music: the game plays its music")
@@ -397,7 +410,7 @@ import simd
             if let key = press.key, let player = seats.player(source) { match?.steer(player, key) }
             if [.menu, .back].contains(press) { pause() }
         case .won where now - pageSince < 0.8: break  // the hands are still in the maze
-        case .title, .paused, .help, .climbs, .tower, .two, .won: choose(press)
+        case .title, .paused, .help, .privacy, .climbs, .tower, .two, .won: choose(press)
         case .scores where !choices.isEmpty: choose(press)
         case .result, .scores, .roof:
             if [.select, .menu, .back].contains(press) { goOn() }
@@ -494,13 +507,16 @@ import simd
         }
     }
 
+    /// The choices are below a page, and not one below the other.
+    private var isBesideEachOther: Bool { [.scores, .help, .privacy].contains(page) }
+
     private func choose(_ press: Press) {
         let choices = choices
         guard choices.indices.contains(choice) else { return choice = 0 }
         switch press {
         case .up, .down,
-             .left where page == .scores,
-             .right where page == .scores:
+             .left where isBesideEachOther,
+             .right where isBesideEachOther:
             choice = (choice + ([.up, .left].contains(press) ? choices.count - 1 : 1)) % choices.count
             sound.play(.tick, volume: 0.5)
         case .left where page == .two && choices[choice].kind == .world: turnWorld(by: -1)
@@ -511,7 +527,7 @@ import simd
         case .menu, .back:
             switch page {
             case .paused: resume()
-            case .help, .climbs, .scores, .two, .won: take(.back)
+            case .help, .privacy, .climbs, .scores, .two, .won: take(.back)
             case .tower: take(isAtTower ? .later : .back)
             default: if press == .menu { take(choices[0].kind) }
             }
@@ -534,7 +550,18 @@ import simd
             sound.play(.tick)
             choice = 0
             if page == .won { return finishMatch() }
-            page == .scores ? goOn() : go(to: .title)
+            page == .scores ? goOn() : go(to: page == .privacy ? .help : .title)
+        case .privacy:
+            sound.play(.tick)
+            choice = 0
+            go(to: .privacy)
+        case .web:
+            sound.play(.tick)
+            #if os(macOS)
+            NSWorkspace.shared.open(PrivacyView.web)
+            #elseif !os(tvOS)
+            UIApplication.shared.open(PrivacyView.web)
+            #endif
         case .two:
             sound.play(.tick)
             choice = 0
@@ -868,7 +895,7 @@ import simd
         later.removeAll { $0.at <= now }
         for next in due { next.what() }
         sound.frame(time)
-        #if os(tvOS)
+        #if os(tvOS) || os(iOS)
         drawing.prepare(hasHalves: match?.mode.hasHalves == true, isDark: BlockZone.all[zone].isDark)
         drawing.picture(counts: !isDark && [.title, .maze, .duel].contains(page))
         for stage in [stage, second] { stage?.blocks?.hasShadows = drawing.detail.hasShadows }
@@ -1123,6 +1150,7 @@ import simd
                 if page == "list" { take(.back) }
             }
         case "help": after(1) { [self] in take(.help) }
+        case "privacy": after(1) { [self] in go(to: .privacy) }
         case "tower": after(1) { [self] in sight.place == .maze ? stopAtTower() : showTower(for: nil) }
         case "saved", "climbs", "goon":
             after(0.2) { [self] in

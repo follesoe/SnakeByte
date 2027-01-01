@@ -134,6 +134,13 @@ private nonisolated let languages = ["en", "de", "fr", "es", "pt-BR", "it", "nb"
                 // no word is so long that it had to be made smaller
                 check("how to play with \(hands) on \(screen.testDescription)", least: 0.99)
             }
+            var last = CGSize.zero
+            let best = HelpView.sizes(isWide: !plan.isHigh).first {
+                last = measure(PrivacyPage(isWide: !plan.isHigh, size: $0), language, unit: plan.unit)
+                return last.width <= room.width && last.height <= room.height
+            }
+            #expect(best != nil, "privacy on \(screen.testDescription): \(last) in \(room)")
+            check("privacy on \(screen.testDescription)", least: 0.99)
         }
     }
 
@@ -154,6 +161,12 @@ private nonisolated let languages = ["en", "de", "fr", "es", "pt-BR", "it", "nb"
                 }
                 #expect(best != nil, "\(hands), \(isWide ? "on a table" : "as a book"): \(last) in \(room)")
             }
+            var last = CGSize.zero
+            let best = HelpView.sizes(isWide: isWide).first {
+                last = measure(PrivacyPage(isWide: isWide, size: $0).environment(\.isOnPlate, true).environment(\.isOnBoard, true), language, unit: plan.unit * 1.1, scale: 3)
+                return last.width <= room.width && last.height <= room.height
+            }
+            #expect(best != nil, "privacy, \(isWide ? "on a table" : "as a book"): \(last) in \(room)")
         }
     }
 

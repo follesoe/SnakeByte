@@ -177,20 +177,22 @@ xcodebuild -scheme SnakeByte -configuration Debug -destination platform=macOS -d
   -recording SnakeByteKit/Tests/SnakeByteKitTests/Recordings/maze-19.txt
 ```
 
-`-maze 13` starts in that maze, and `-page` shows `help`, with `-hands` and `controller`, `keys`, `finger`, `ring`, `pad` or `hand` for the controls on it, `pause`, `scores`, `result`, `name`, `roof`, `saved`, `climbs`, `goon`, `tower`, `ring`, which is the hint for those who swipe on Apple TV, or `gate`, where the way out is open from the start. `-duel together`, `-duel apart` or `-duel score` lets two players made of code play against each other, and `-page two` shows the menu for it, with `-pads 2` as if there were two controllers. For the high score, `-other 14` is the maze of the blue one, `-steered blue` leaves the green one to itself, and `-page won`, `names` or `list` shows how it ends. `-shop pretend` acts as if the shop were there, and `-bare YES` leaves out all signs. `-free 62,0,34,0` keeps the edges free as on an iPhone: the points at the top, the left, the bottom and the right.
+`-maze 13` starts in that maze, and `-page` shows `help`, with `-hands` and `controller`, `keys`, `finger`, `ring`, `pad` or `hand` for the controls on it, `privacy`, `pause`, `scores`, `result`, `name`, `roof`, `saved`, `climbs`, `goon`, `tower`, `ring`, which is the hint for those who swipe on Apple TV, or `gate`, where the way out is open from the start. `-duel together`, `-duel apart` or `-duel score` lets two players made of code play against each other, and `-page two` shows the menu for it, with `-pads 2` as if there were two controllers. For the high score, `-other 14` is the maze of the blue one, `-steered blue` leaves the green one to itself, and `-page won`, `names` or `list` shows how it ends. `-shop pretend` acts as if the shop were there, and `-bare YES` leaves out all signs. `-free 62,0,34,0` keeps the edges free as on an iPhone: the points at the top, the left, the bottom and the right.
 
-### Speed and steering on a real Apple TV
+### Speed and steering on a real device
 
-The simulator says nothing about how fast a device is, and its remote has no pad for a thumb. With `-meter YES`, a debug build on a real one plays by itself and says every two seconds how many pictures there were, and how late the worst of them was. Add `SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG` to a release build, so that it is as fast as the finished game. On Apple TV, `-speed 2` draws as if the graphics chip were twice as fast as that of 2021:
+Apple TV, iPhone and iPad draw the world with as many points as their chip has the time for, and the signs always with all of them. How fast each chip is, is in [`Drawing.swift`](SnakeByte/Play/Drawing.swift). Two Apple TVs are measured, and all others are an estimate, so the game also goes down by itself when its pictures come too late.
+
+The simulator says nothing about how fast a device is, and its remote has no pad for a thumb. With `-meter YES`, a debug build on a real one plays by itself and says every two seconds how many pictures there were, and how late the worst of them was. Add `SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG` to a release build, so that it is as fast as the finished game. `-speed 2` draws as if the graphics chip were twice as fast as that of 2021:
 
 ```sh
-xcrun devicectl device process launch --console --device "Living Room" -- no.follesoe.snakebyte -silent YES -meter YES -maze 25
+xcrun devicectl device process launch --console --device "Living Room" -- no.follesoe.snakesummit -silent YES -meter YES -maze 25
 ```
 
 Such a build also writes down what the remote says and what the game makes of it, and only there. This fetches it:
 
 ```sh
-xcrun devicectl device copy from --device "Living Room" --domain-type appDataContainer --domain-identifier no.follesoe.snakebyte \
+xcrun devicectl device copy from --device "Living Room" --domain-type appDataContainer --domain-identifier no.follesoe.snakesummit \
   --source Library/Caches/diary.txt --destination diary.txt
 ```
 
@@ -204,7 +206,7 @@ SNAKEBYTE_ONLINE = YES
 ```
 
 - **iCloud** then needs nothing more. The climbs and the high scores go into its key-value storage. When two devices have both been used without a network, nothing is lost: every climb stands for itself, of the same climb the one that went further stays, and two lists of scores become one.
-- **Game Center** has to know the leaderboards and achievements first. They are all described in [`SnakeByte.gamekit`](SnakeByte.gamekit), with texts and pictures. Make the app in App Store Connect, open that file in Xcode, and send it there from the editor. The names in it begin with `no.follesoe.snakebyte.`, and the game uses the same ones in [`GameCenter.swift`](SnakeByte/Play/GameCenter.swift). A score that can't be sent, on a plane for example, waits on the device until Game Center has it.
+- **Game Center** has to know the leaderboards and achievements first. They are all described in [`SnakeByte.gamekit`](SnakeByte.gamekit), with texts and pictures. Make the app in App Store Connect, open that file in Xcode, and send it there from the editor. The names in it begin with `no.follesoe.snakesummit.`, and the game uses the same ones in [`GameCenter.swift`](SnakeByte/Play/GameCenter.swift). A score that can't be sent, on a plane for example, waits on the device until Game Center has it.
 
 [`tools/trophies.sh`](tools/trophies.sh) lets the game paint the pictures for Game Center.
 
@@ -219,10 +221,26 @@ SNAKEBYTE_SHOP = YES
 Mazes 1 to 6 are free then, and one purchase opens the other 24, for good and on all devices of the player. There are no ads and no subscription. The snake climbs up to maze 7, sees what comes next, and waits there. After the purchase it goes on from where it is, with its score and its lives, and whoever would rather think about it can save the climb for later.
 
 - **To try it**, choose the scheme *SnakeByte with shop* in Xcode and press Run. It uses [`SnakeByte.storekit`](SnakeByteTests/SnakeByte.storekit), a shop that only exists on your Mac: nobody pays, and no account is needed. If no price shows up, choose that file under *Edit Scheme > Run > Options > StoreKit Configuration*. *Debug > StoreKit > Manage Transactions* takes a purchase back.
-- **For the App Store**, make a non-consumable purchase in App Store Connect with the product ID `no.follesoe.snakebyte.tower`, and switch on Family Sharing. The price is set there, and the game shows it as the App Store writes it in each country.
+- **For the App Store**, make a non-consumable purchase in App Store Connect with the product ID `no.follesoe.snakesummit.tower`, and switch on Family Sharing. The price is set there, and the game shows it as the App Store writes it in each country.
 - **When Apple has not answered yet**, nothing is closed, and the game only asks at the entrance of a maze. So nobody who has paid is stopped in the middle of one. Money that is given back closes the gate again, and a child can ask a parent.
 
 All of it is in [`Shop.swift`](SnakeByte/Play/Shop.swift), and the tests go through it with real purchases in the test shop.
+
+## Privacy and help
+
+The game collects nothing about anybody. It says so itself, on the page *Privacy* behind *How to play*, and leads from there to [the privacy policy and help with the game](https://follesoe.github.io/SnakeByte/snake-summit/). Those pages are in [`web`](web), and go online together with the [page of the original](../README.md). On Apple TV, which has no browser, there is a code for the camera of a phone.
+
+If you publish a version of your own, write pages of your own, and change the address in [`PrivacyView.swift`](SnakeByte/Views/PrivacyView.swift).
+
+## For the App Store
+
+This builds the app for iPhone and iPad, Apple TV and Mac, with the shop, Game Center and iCloud:
+
+```sh
+tools/archive.sh
+```
+
+It needs a team in `Team.xcconfig`, and sends nothing: the archives are in `build/archives`, to be opened in Xcode. Every version that is sent needs a higher build number than the one before. It is the number of commits, so it also tells from which one the app was built, and everything has to be committed first. `UNSIGNED=YES tools/archive.sh ios` tries it without a team, and `visionos` is there, too.
 
 ## Files
 
@@ -238,6 +256,8 @@ All of it is in [`Shop.swift`](SnakeByte/Play/Shop.swift), and the tests go thro
 | `SnakeByteTests` | The tests of the purchase, of the end of a game, of the menus, of steering, of where things go on every screen, and of the words in every language, and the shop they use |
 | `SnakeByte.gamekit` | The leaderboards, achievements and the challenge, for Xcode and App Store Connect |
 | `SnakeByte.xcconfig` | The switches for Game Center and iCloud, and for the purchase |
+| `web` | The pages about privacy and help |
+| `tools/archive.sh` | Builds the app as it goes to the App Store |
 | `tools/mazes.js`, `tools/record.js` | Get the mazes and the recordings from the original program |
 | `tools/music` | Plays the music and the effects, and writes them as files: `node tools/music/render.js FOLDER` |
 | `tools/icons.sh` | Lets the game paint the icons, and the picture above them on Apple TV |

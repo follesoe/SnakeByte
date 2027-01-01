@@ -10,7 +10,7 @@ import UIKit
 ///
 /// Whoever builds the game from its source has all of it. Only the app for the App Store has a shop, see the readme.
 @MainActor @Observable final class Shop {
-    static let tower = "no.follesoe.snakebyte.tower"
+    static let tower = "no.follesoe.snakesummit.tower"
     /// The mazes that everybody can play
     static let free = 6
 

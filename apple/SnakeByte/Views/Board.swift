@@ -44,6 +44,7 @@ struct Board: View {
             }
         case .climbs: menu("Your climbs")
         case .help: HelpView(hands: play.hands, isWide: isWide)
+        case .privacy: PrivacyView(isWide: isWide)
         case .two: TwoView(isFlat: isWide)
         case .tower: TowerView(isFlat: isWide)
         case .result: if let result = play.result { ResultView(result: result) }

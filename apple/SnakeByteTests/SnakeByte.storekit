@@ -15,7 +15,7 @@
           "locale" : "en_US"
         }
       ],
-      "productID" : "no.follesoe.snakebyte.tower",
+      "productID" : "no.follesoe.snakesummit.tower",
       "referenceName" : "The whole tower",
       "type" : "NonConsumable"
     }

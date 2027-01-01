@@ -173,7 +173,7 @@ import Testing
             try await Task.sleep(for: .milliseconds(60))
         }
         // once it knows, each of them is sent once
-        #expect(asked == 2 && !trophies.isEmpty && sent == [trophies.map { "no.follesoe.snakebyte." + $0.rawValue }.sorted()])
+        #expect(asked == 2 && !trophies.isEmpty && sent == [trophies.map { "no.follesoe.snakesummit." + $0.rawValue }.sorted()])
     }
     #endif
 
@@ -209,7 +209,7 @@ import Testing
         #expect(sent.isEmpty)
         next.meet("a")
         try await rest()
-        #expect(sent == [900] && boards == [["no.follesoe.snakebyte.best", "no.follesoe.snakebyte.week"]])
+        #expect(sent == [900] && boards == [["no.follesoe.snakesummit.best", "no.follesoe.snakesummit.week"]])
         // once is enough
         next.deliver()
         center().meet("a")

@@ -82,6 +82,7 @@ struct VolumeView: View {
             .padding(24 * unit)
             .plate()
         case .help: HelpView(hands: play.hands, isWide: true)
+        case .privacy: PrivacyView(isWide: true)
         case .tower: TowerView(isFlat: false)
         case .result: if let result = play.result { ResultView(result: result) }
         case .name: NameView()

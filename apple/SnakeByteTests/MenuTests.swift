@@ -51,14 +51,40 @@ import Testing
             // now one wants to try it
             #expect(play.choices[play.choice].kind == .play)
         }
-        // steering does nothing there
+        // steering only goes from one button to the other
         try await open()
         for press in [Press.left, .right, .up, .down] { play.press(press) }
-        #expect(play.page == .help)
+        #expect(play.page == .help && play.choices[play.choice].kind == .back)
         // a controller shows itself as soon as it is there
         let before = play.hands
         play.meet(controllers: 1)
         #expect(play.hands == .controller && before != .controller)
+    }
+
+    @Test("What the game knows about the player is beside the way back from How to play, and leads back there") func privacy() async throws {
+        UserDefaults.standard.setVolatileDomain(["silent": "YES", "drawer": "test-\(UUID())-"], forName: UserDefaults.argumentDomain)
+        let play = Play(shop: Shop(isThere: false))
+        await play.load()
+        play.take(.help)
+        for way in [Press.select, .back, .menu] {
+            #expect(play.page == .help && play.choices[play.choice].kind == .back)
+            play.press(.right)
+            #expect(play.choices[play.choice].kind == .privacy)
+            play.press(.select)
+            #expect(play.page == .privacy && play.choices[play.choice].kind == .back)
+            play.press(way)
+        }
+        #expect(play.page == .help)
+        #if os(tvOS)
+        #expect(!Play.privacyChoices.contains { $0.kind == .web })
+        #else
+        #expect(Play.privacyChoices.contains { $0.kind == .web })
+        #endif
+        #expect(PrivacyView.web.scheme == "https")
+    }
+
+    @Test("Apple does not have to ask about encryption with every version: there is only that of the system") func encryption() {
+        #expect(Bundle.main.object(forInfoDictionaryKey: "ITSAppUsesNonExemptEncryption") as? Bool == false)
     }
 
     @Test("The music can be turned off, and stays off for the next time") func music() async throws {

@@ -10,7 +10,7 @@ import SnakeByteKit
     /// Game Center may ask the player something, but not in the middle of a maze.
     @ObservationIgnored var mayAsk = false { didSet { if mayAsk { ask() } } }
 
-    private static let prefix = "no.follesoe.snakebyte."
+    private static let prefix = "no.follesoe.snakesummit."
     @ObservationIgnored private var player: String?
     /// What it has already, once it has said so
     @ObservationIgnored private var known: Set<Trophy>?
