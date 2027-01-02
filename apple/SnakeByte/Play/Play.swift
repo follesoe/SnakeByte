@@ -373,7 +373,7 @@ import simd
         case .paused:
             return [Choice(kind: .goOn, title: "Go on")] + (isWorthKeeping ? [Choice(kind: .later, title: "Save for later")] : []) + [Choice(kind: .end, title: "End the game")]
         case .tower:
-            let shop = [Choice(kind: .buy, title: "Open all \(Maze.count)", value: .asItIs(shop.price ?? "")), Choice(kind: .restore, title: "Restore purchase")]
+            let shop = [Choice(kind: .buy, title: "Open all \(Maze.count)", value: shop.price.map(Words.asItIs)), Choice(kind: .restore, title: "Restore purchase")]
             return shop + (isAtTower ? [Choice(kind: .later, title: "Save for later"), Choice(kind: .end, title: "End the game")] : [Choice(kind: .back, title: "Back")])
         case .scores where gameCenter.isIn:
             let challenge = GameCenter.hasChallenges ? [Choice(kind: .challenge, title: "Challenge")] : []

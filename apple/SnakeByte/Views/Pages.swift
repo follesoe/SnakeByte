@@ -27,10 +27,12 @@ struct MenuView: View {
         let line = HStack(spacing: 10 * unit) {
             if choice.kind == .buy, let price = choice.value {
                 let price = price.text()
-                Sign(choice.title, size: 17)
-                Spacer(minLength: 0)
-                // some prices are long, and that is what one wants to know
-                Sign(verbatim: price, size: min(17, 118 * CGFloat(Letters.height / max(1, Letters.width(price)))), colour: Ink.special).layoutPriority(1)
+                // in the middle, as the lines below
+                HStack(spacing: 20 * unit) {
+                    Sign(choice.title, size: 17)
+                    // some prices are long, and that is what one wants to know
+                    Sign(verbatim: price, size: min(17, 118 * CGFloat(Letters.height / max(1, Letters.width(price)))), colour: Ink.special).layoutPriority(1)
+                }
             } else if let value = choice.value {
                 Sign(choice.title, size: 13, colour: Ink.plain.opacity(isChosen ? 1 : 0.75))
                 Spacer(minLength: 0)

@@ -198,6 +198,17 @@ import Testing
         #expect(try await play(game) { game.page != .maze } == false || game.page == .result)
     }
 
+    @Test("As long as the App Store says nothing, the button has no price and no empty place for one") func silence() async throws {
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        let shop = Shop(isThere: true), game = Play(shop: shop)
+        await game.load()
+        #expect(try await play(game) { game.page == .tower })
+        #expect(game.choices.first?.kind == .buy && game.choices.first?.value == nil)
+        try await store.setSimulatedError(nil, forAPI: .loadProducts)
+        await shop.enter()
+        #expect(game.choices.first?.value?.text().contains("49") == true)
+    }
+
     @Test("What was put aside at maze 7 leads to the shop, and from there into the maze") func later() async throws {
         let shop = Shop(isThere: true), game = Play(shop: shop)
         await game.load()
