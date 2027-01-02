@@ -319,6 +319,8 @@ struct Signs: View {
             .overlay(alignment: .bottomTrailing) {
                 if [.maze, .duel].contains(play.page) { PauseButton() }
             }
+            #elseif DEBUG && os(macOS)
+            .overlay(alignment: .bottomTrailing) { if Poster.hasPause { PauseButton() } }
             #endif
     }
 

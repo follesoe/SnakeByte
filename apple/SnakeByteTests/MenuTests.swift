@@ -55,7 +55,8 @@ import Testing
         try await open()
         for press in [Press.left, .right, .up, .down] { play.press(press) }
         #expect(play.page == .help && play.choices[play.choice].kind == .back)
-        // a controller shows itself as soon as it is there
+        // a controller shows itself as soon as it is there, and a simulator can have one of its own
+        play.meet(controllers: 0)
         let before = play.hands
         play.meet(controllers: 1)
         #expect(play.hands == .controller && before != .controller)

@@ -1,0 +1,14 @@
+{
+  "product": "no.follesoe.snakesummit.tower",
+  "note": "On the title screen, choose \"All 30 mazes\", then \"Open all 30\". \"Restore purchase\" is on the same page. The page also comes up by itself after maze 6.",
+  "texts": {
+    "en-US": ["All 30 mazes", "Mazes 7 to 30, all the way to the roof."],
+    "de-DE": ["Alle 30 Labyrinthe", "Labyrinthe 7 bis 30, bis hinauf zum Dach."],
+    "fr-FR": ["Les 30 labyrinthes", "Labyrinthes 7 à 30, jusqu’au toit."],
+    "es-ES": ["Los 30 laberintos", "Laberintos 7 a 30, hasta el tejado."],
+    "es-MX": ["Los 30 laberintos", "Laberintos 7 a 30, hasta el tejado."],
+    "pt-BR": ["Os 30 labirintos", "Labirintos 7 a 30, até o telhado."],
+    "it": ["Tutti i 30 labirinti", "Labirinti da 7 a 30, fino al tetto."],
+    "no": ["Alle 30 labyrintene", "Labyrint 7 til 30, helt opp til taket."]
+  }
+}

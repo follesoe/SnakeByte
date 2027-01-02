@@ -1,0 +1,11 @@
+Snake Summit is a snake game with 30 mazes. It needs no account and no sign-in.
+
+The purchase: mazes 1 to 6 are free, and one non-consumable purchase opens mazes 7 to 30. You don't have to play that far to see it. Choose "All 30 mazes" on the title screen. "Open all 30" and "Restore purchase" are on that page.
+
+Steering: swipe on iPhone and iPad, arrow keys on the Mac, the ring of the remote on Apple TV (older remotes: swipe), pinch and move your hand on Apple Vision Pro. A game controller works everywhere.
+
+Two players: on the Mac and Apple TV, "Two players" is always on the title screen. On iPhone and iPad it only shows up when two game controllers are connected.
+
+Game Center is only used for leaderboards, achievements and challenges, and iCloud only for climbs and high scores. The game also works without them. It has no ads, and it doesn't collect any data.
+
+All the music is by composers who died long ago (Grieg, Mozart, Tchaikovsky and others), and the arrangements were made for this game.

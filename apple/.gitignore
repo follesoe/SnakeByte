@@ -5,3 +5,12 @@ DerivedData/
 build/
 *.xcuserstate
 Team.xcconfig
+vendor/
+.bundle/
+# who signs in to App Store Connect, and whom Apple may call
+fastlane/.env
+fastlane/report.xml
+# tools/store paints these with the game
+fastlane/screenshots/
+fastlane/creative/
+fastlane/previews/

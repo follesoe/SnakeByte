@@ -591,6 +591,11 @@ extension Letters {
     public static func heavy(_ text: String) -> (blocks: Set<SIMD2<Int>>, columns: Int) {
         var x = 0, all = Set<SIMD2<Int>>()
         for letter in capitals(text) {
+            for at in accents(letter) {
+                for dy in 0..<3 {
+                    for dx in 0..<3 { all.insert(SIMD2(x + Int(at.x) * 2 + dx, Int(at.y) * 2 + dy)) }
+                }
+            }
             for stroke in strokes(String(letter)) {
                 for (a, b) in zip(stroke, stroke.dropFirst()) {
                     let steps = max(1, Int(simd_reduce_max(simd_abs(b - a)) * 2))

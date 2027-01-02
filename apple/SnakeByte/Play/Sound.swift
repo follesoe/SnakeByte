@@ -4,7 +4,7 @@ import SnakeByteArt
 /// The music that goes on and on, and the effects.
 @MainActor final class Sound {
     /// Every world has a piece of its own.
-    nonisolated enum Tune: String, CaseIterable {
+    nonisolated enum Tune: String, CaseIterable, Decodable {
         case meadow, island, garden, desert, lake, autumn, volcano, snow, cave, castle
 
         static let title = Tune.meadow
@@ -136,6 +136,9 @@ import SnakeByteArt
     }
 
     func play(_ next: Tune?) {
+        #if DEBUG
+        if isFilm { return }
+        #endif
         guard next != tune else { return }
         tune = next
         decks[playing].target = 0
@@ -186,6 +189,9 @@ import SnakeByteArt
 
     /// `up` is how many semitones higher than it is written.
     func play(_ effect: Effect, up: Int = 0, volume: Float = 0.85) {
+        #if DEBUG
+        if isOff { return }
+        #endif
         guard engine.isRunning, let buffer = effects[effect] else { return }
         let voice = voices[nextVoice]
         nextVoice = (nextVoice + 1) % voices.count
@@ -195,4 +201,34 @@ import SnakeByteArt
         voice.player.scheduleBuffer(buffer)
         try? voice.player.playAudio()
     }
+
+    #if DEBUG
+    // MARK: For a film
+
+    /// It has the same music from its first picture to its last one.
+    private var isFilm = false
+    /// Nothing of what happens is heard.
+    var isOff = false
+
+    /// From now on `take` gets what there is to hear, and no loudspeaker. The tune begins at this second.
+    func record(_ tune: Tune, from begin: Double) throws {
+        for player in decks.map(\.player) + voices.map(\.player) { player.stop() }
+        engine.stop()
+        engine.reset()
+        try engine.enableManualRenderingMode(.offline, format: AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 2)!, maximumFrameCount: 4096)
+        try engine.start()
+        (isFilm, self.tune) = (true, tune)
+        let deck = decks[0], file = files[tune]!, start = AVAudioFramePosition(begin * file.processingFormat.sampleRate)
+        (deck.volume, deck.target) = (0.62, 1)
+        deck.player.volume = deck.volume
+        deck.player.scheduleSegment(file, startingFrame: start, frameCount: AVAudioFrameCount(file.length - start), at: nil, completionHandler: nil)
+        try deck.player.playAudio()
+    }
+
+    func take(_ seconds: Double) throws -> AVAudioPCMBuffer {
+        let length = AVAudioFrameCount((seconds * engine.manualRenderingFormat.sampleRate).rounded()), buffer = AVAudioPCMBuffer(pcmFormat: engine.manualRenderingFormat, frameCapacity: length)!
+        guard try engine.renderOffline(length, to: buffer) == .success else { throw CocoaError(.featureUnsupported) }
+        return buffer
+    }
+    #endif
 }

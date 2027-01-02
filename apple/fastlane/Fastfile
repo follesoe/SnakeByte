@@ -1,0 +1,102 @@
+# Sends the texts, pictures and films of the App Store page to App Store Connect, see the readme. Nothing here sends an app, and nothing
+# goes to the review by itself.
+fastlane_version "2.243.1"
+require_relative "lib/store"
+require_relative "lib/gamecenter"
+
+opt_out_usage
+skip_docs
+
+desc "Looks through all texts, pictures and films here. It does not sign in."
+lane :check do |options|
+  Store.check!(platforms(options))
+end
+
+desc "Shows what App Store Connect has for this version, and changes nothing"
+lane :look do |options|
+  Store.look(platforms(options), version(options))
+end
+
+desc "Sends the texts, the categories and the answers about the age rating (platform:ios version:1.0)"
+lane :texts do |options|
+  Store.check_texts!
+  platforms(options).each do |platform|
+    store(
+      platform, version(options),
+      skip_metadata: false,
+      metadata_path: Store::TEXTS,
+      app_rating_config_path: Store::AGE,
+      app_review_information: Store.review
+    )
+  end
+end
+
+desc "Sends the pictures, and those for the top of the page and for the search (platform:ios version:1.0)"
+lane :pictures do |options|
+  Store.check_pictures!(platforms(options))
+  # when App Store Connect stumbles over one picture, fastlane waits this many minutes before it tries again, and otherwise 20
+  ENV["SPACESHIP_SCREENSHOT_UPLOAD_TIMEOUT"] ||= "1"
+  platforms(options).each do |platform|
+    store(
+      platform, version(options),
+      skip_screenshots: false,
+      screenshots_path: File.join(Store::PICTURES, platform),
+      overwrite_screenshots: true,
+      creative_assets: Store.wide_pictures,
+      overwrite_creative_assets: true
+    )
+  end
+end
+
+desc "Sends the films that are not there yet, and waits until Apple has worked through them (platform:ios version:1.0)"
+lane :films do |options|
+  Store.check_films!(platforms(options))
+  Store.send_films!(platforms(options), version(options))
+end
+
+desc "Sends the names and descriptions of the purchase, which has to be there already"
+lane :purchase do
+  Store.send_purchase!
+end
+
+desc "Sends the leaderboards, the achievements and the challenge in SnakeByte.gamekit"
+lane :gamecenter do
+  GameCenter.send!(Store.app)
+end
+
+desc "Texts, pictures, films and the purchase, one after the other (platform:ios version:1.0)"
+lane :everything do |options|
+  Store.check!(platforms(options))
+  texts(options)
+  pictures(options)
+  films(options)
+  purchase
+end
+
+# `platform:ios,osx`, or all of them
+def platforms(options)
+  wanted = options[:platform] ? options[:platform].to_s.split(",") : Store::PLATFORMS.keys
+  unknown = wanted - Store::PLATFORMS.keys
+  UI.user_error!("There is no #{unknown.join(", ")}, only #{Store::PLATFORMS.keys.join(", ")}") unless unknown.empty?
+  wanted
+end
+
+# The version in the project, if no other one is asked for
+def version(options)
+  (options[:version] || Store.version).to_s
+end
+
+# deliver makes the version in App Store Connect if it is not there, and only sends what it is told to.
+def store(platform, version, what)
+  deliver({
+    platform: platform,
+    app_version: version,
+    force: true,
+    skip_binary_upload: true,
+    skip_metadata: true,
+    skip_screenshots: true,
+    run_precheck_before_submit: false,
+    submit_for_review: false,
+    automatic_release: false
+  }.merge(what))
+end

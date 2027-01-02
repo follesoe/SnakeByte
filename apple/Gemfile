@@ -1,0 +1,4 @@
+# The tool that sends texts, pictures and films to App Store Connect: bundle install
+source "https://rubygems.org"
+
+gem "fastlane", "2.243.1"

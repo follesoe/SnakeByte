@@ -1,0 +1,22 @@
+Guidi un serpente in un labirinto e mangi mele. Alla decima si apre un cancello in alto, e la scala dietro porta al labirinto successivo. Il serpente si allunga a ogni mela, quindi dopo un po’ è difficile non mordersi la coda. Se ci metti troppo, compaiono altre tre mele.
+
+I labirinti sono 30 e salgono su per una montagna. I primi sono in un prato. Poi vengono una spiaggia, un giardino fiorito, un deserto, un lago, un bosco, un vulcano, la neve e una grotta, e gli ultimi tre sono in un castello di notte. Cominci con tre vite e ne guadagni una per ogni labirinto che finisci. Puoi smettere quando vuoi e riprendere più tardi dallo stesso punto.
+
+I primi tre labirinti sono un po’ più lenti, così hai il tempo di abituarti. Non serve nemmeno girare nel momento esatto: se sei un po’ in anticipo o un po’ in ritardo, vale lo stesso.
+
+La musica è fatta di vecchi brani classici, come «Nell’antro del re della montagna» e la «Marcia turca», suonati come avrebbe potuto fare una console degli anni ’80. Ogni parte della montagna ha il suo. Puoi spegnere la musica, e su iPhone e iPad la tua continua se stai già ascoltando qualcosa.
+
+IN DUE
+Si può giocare in due su Mac e Apple TV, e su iPhone o iPad se collegate due controller. Potete contendervi le mele nello stesso labirinto, fare una gara ognuno nel suo, oppure giocare ognuno la propria partita e vedere chi fa più punti.
+
+COME SI GUIDA
+iPhone e iPad: scorri con il dito
+Mac: i tasti freccia
+Apple TV: premi l’anello del telecomando (con il telecomando più vecchio, scorri con il dito)
+Apple Vision Pro: unisci le dita e muovi la mano. Il labirinto è largo circa un metro ed è lì nella tua stanza.
+Un controller funziona su tutti.
+
+Con iCloud le tue partite e i tuoi punti sono su tutti i tuoi dispositivi, quindi puoi cominciare su iPhone e continuare sul Mac. In Game Center ci sono classifiche e obiettivi.
+
+QUANTO COSTA
+I labirinti da 1 a 6 sono gratis. Se ti piacciono, puoi comprare quelli da 7 a 30. È un solo acquisto in-app, vale su tutti i tuoi dispositivi e puoi condividerlo con «In famiglia». Non ci sono pubblicità né abbonamenti. Si può giocare offline, e il gioco non raccoglie dati su di te.

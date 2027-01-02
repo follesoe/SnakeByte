@@ -1215,7 +1215,7 @@
         "defaultFormatter": "INTEGER",
         "recurrenceDuration": "P7D",
         "recurrenceRule": "FREQ=WEEKLY;INTERVAL=1",
-        "recurrenceStartDate": "2027-02-01T00:00:00Z",
+        "recurrenceStartDate": "2027-01-04T00:00:00Z",
         "referenceName": "The best climbs of the week",
         "scoreSortType": "DESC",
         "submissionType": "BEST_SCORE",

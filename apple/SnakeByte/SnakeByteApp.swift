@@ -5,23 +5,28 @@ import SwiftUI
 
     init() {
         #if DEBUG && os(macOS)
-        guard Snapshot.file != nil || Icons.folder != nil else { return }
+        guard Self.paints else { return }
         let play = Play()
         Task {
             do {
-                if let folder = Icons.folder { try await Icons.paint(into: folder) } else { try await Snapshot.take(play) }
+                if let folder = Icons.folder { try await Icons.paint(into: folder) } else if let jobs = Poster.jobs { try await Poster.paint(jobs) } else { try await Snapshot.take(play) }
             } catch { NSLog("\(error)") }
             exit(0)
         }
         #endif
     }
 
+    #if DEBUG && os(macOS)
+    /// It only paints pictures, and has no window.
+    private static let paints = Snapshot.file != nil || Icons.folder != nil || Poster.jobs != nil
+    #endif
+
     var body: some Scene {
         #if os(macOS)
         // there is only one game, so there is only one window, and the app ends with it
         Window("Snake Summit", id: "game") {
             #if DEBUG
-            if Snapshot.file == nil && Icons.folder == nil { GameView().environment(play) }
+            if !Self.paints { GameView().environment(play) }
             #else
             GameView().environment(play)
             #endif

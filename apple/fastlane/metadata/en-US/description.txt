@@ -1,0 +1,22 @@
+You steer a snake through a maze and eat apples. When you have eaten ten, a gate opens at the top of the maze, and the stairs behind it lead up to the next one. The snake gets longer with every apple, so after a while it's hard not to bite yourself. If you take too long, three more apples appear.
+
+There are 30 mazes, and they go up a mountain. The first ones are in a meadow. After that come a beach, a flower garden, a desert, a lake, a forest, a volcano, snow and a cave, and the last three are in a castle at night. You start with three lives and get another one for each maze you finish. You can stop whenever you want and go on later from the same spot.
+
+The first three mazes are a little slower, so you have time to get used to the steering. You don't have to turn at exactly the right moment either. If you're a bit early or a bit late, the turn still counts.
+
+The music is old classical pieces, such as "In the Hall of the Mountain King" and "Rondo alla Turca", played the way a games console from the 1980s might have sounded. Each part of the mountain has its own piece. You can turn the music off, and on iPhone and iPad your own music keeps playing if you already have something on.
+
+TWO PLAYERS
+Two can play on a Mac or an Apple TV, and on an iPhone or iPad if you connect two game controllers. You can be in the same maze and fight over the apples, race in a maze each, or play your own game next to each other and see who gets more points.
+
+HOW TO STEER
+iPhone and iPad: swipe
+Mac: arrow keys
+Apple TV: press the ring on the remote (on the older remote, swipe)
+Apple Vision Pro: pinch and move your hand. The maze is about a metre wide and is right there in your room.
+A game controller works on all of them.
+
+With iCloud, your games and scores are on all your devices, so you can start on the phone and go on at the Mac. There are leaderboards and achievements in Game Center.
+
+WHAT IT COSTS
+Mazes 1 to 6 are free. If you like them, you can buy mazes 7 to 30. That is one in-app purchase, it works on all your devices, and you can share it through Family Sharing. There are no ads and no subscription. You can play offline, and the game doesn't collect any data about you.

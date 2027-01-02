@@ -12,6 +12,8 @@ struct Wanted {
     var duel: Match.Mode?
     /// As if there were so many game controllers
     var pads: Int?
+    /// Where to stand still, see `Play.stand`
+    var moments: String?
 
     init(_ arguments: UserDefaults = .standard) {
         maze = arguments.integer(forKey: "maze") > 0 ? min(Maze.count, arguments.integer(forKey: "maze")) : nil
@@ -20,6 +22,7 @@ struct Wanted {
         page = arguments.string(forKey: "page")
         duel = arguments.string(forKey: "duel").flatMap(Match.Mode.init)
         pads = arguments.object(forKey: "pads") == nil ? nil : arguments.integer(forKey: "pads")
+        moments = arguments.string(forKey: "moments")
     }
 }
 #endif

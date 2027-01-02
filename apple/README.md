@@ -4,7 +4,7 @@
 
 **30 mazes up a mountain of blocks, on iPhone, iPad, Mac, Apple TV and Vision Pro.**
 
-[How to play](#play) · [Two players](#two-players) · [Ten worlds](#ten-worlds) · [iPhone Duo](#on-iphone-duo) · [Build the app](#build-it) · [Game Center and iCloud](#game-center-and-icloud)
+[How to play](#play) · [Two players](#two-players) · [Ten worlds](#ten-worlds) · [iPhone Duo](#on-iphone-duo) · [Build the app](#build-it) · [Game Center and iCloud](#game-center-and-icloud) · [App Store](#for-the-app-store)
 
 </div>
 
@@ -179,6 +179,8 @@ xcodebuild -scheme SnakeByte -configuration Debug -destination platform=macOS -d
 
 `-maze 13` starts in that maze, and `-page` shows `help`, with `-hands` and `controller`, `keys`, `finger`, `ring`, `pad` or `hand` for the controls on it, `privacy`, `pause`, `scores`, `result`, `name`, `roof`, `saved`, `climbs`, `goon`, `tower`, `ring`, which is the hint for those who swipe on Apple TV, or `gate`, where the way out is open from the start. `-duel together`, `-duel apart` or `-duel score` lets two players made of code play against each other, and `-page two` shows the menu for it, with `-pads 2` as if there were two controllers. For the high score, `-other 14` is the maze of the blue one, `-steered blue` leaves the green one to itself, and `-page won`, `names` or `list` shows how it ends. `-shop pretend` acts as if the shop were there, and `-bare YES` leaves out all signs. `-free 62,0,34,0` keeps the edges free as on an iPhone: the points at the top, the left, the bottom and the right.
 
+`-posters JOBS.json` paints a whole list of them, with words above the game, and makes films, and `-moments` lets the game stand still in the simulator for a photo. Both are for the [App Store](#pictures-and-films).
+
 ### Speed and steering on a real device
 
 Apple TV, iPhone and iPad draw the world with as many points as their chip has the time for, and the signs always with all of them. How fast each chip is, is in [`Drawing.swift`](SnakeByte/Play/Drawing.swift). Two Apple TVs and an iPhone 16 Pro are measured, and all others are an estimate, so the game also goes down by itself when its pictures come too late.
@@ -206,7 +208,7 @@ SNAKEBYTE_ONLINE = YES
 ```
 
 - **iCloud** then needs nothing more. The climbs and the high scores go into its key-value storage. When two devices have both been used without a network, nothing is lost: every climb stands for itself, of the same climb the one that went further stays, and two lists of scores become one.
-- **Game Center** has to know the leaderboards and achievements first. They are all described in [`SnakeByte.gamekit`](SnakeByte.gamekit), with texts and pictures. Make the app in App Store Connect, open that file in Xcode, and send it there from the editor. The names in it begin with `no.follesoe.snakesummit.`, and the game uses the same ones in [`GameCenter.swift`](SnakeByte/Play/GameCenter.swift). A score that can't be sent, on a plane for example, waits on the device until Game Center has it.
+- **Game Center** has to know the leaderboards and achievements first. They are all described in [`SnakeByte.gamekit`](SnakeByte.gamekit), with texts and pictures. Make the app in App Store Connect, and then `bundle exec fastlane gamecenter` sends them, see [The page in the store](#the-page-in-the-store). The names in it begin with `no.follesoe.snakesummit.`, and the game uses the same ones in [`GameCenter.swift`](SnakeByte/Play/GameCenter.swift). A score that can't be sent, on a plane for example, waits on the device until Game Center has it.
 
 [`tools/trophies.sh`](tools/trophies.sh) lets the game paint the pictures for Game Center.
 
@@ -234,13 +236,68 @@ If you publish a version of your own, write pages of your own, and change the ad
 
 ## For the App Store
 
-This builds the app for iPhone and iPad, Apple TV and Mac, with the shop, Game Center and iCloud:
+This builds the app for iPhone and iPad, Apple TV, Mac and Vision Pro, with the shop, Game Center and iCloud:
 
 ```sh
 tools/archive.sh
 ```
 
-It needs a team in `Team.xcconfig`, and sends nothing: the archives are in `build/archives`, to be opened in Xcode. Every version that is sent needs a higher build number than the one before. It is the number of commits, so it also tells from which one the app was built, and everything has to be committed first. `UNSIGNED=YES tools/archive.sh ios` tries it without a team, and `visionos` is there, too.
+It needs a team in `Team.xcconfig`, and sends nothing: the archives are in `build/archives`. Every version that is sent needs a higher build number than the one before. It is the number of commits, so it also tells from which one the app was built, and everything has to be committed first. `UNSIGNED=YES tools/archive.sh ios` tries it without a team, and only for iPhone and iPad. Then:
+
+```sh
+tools/testflight.sh
+```
+
+signs the archives for the App Store and sends them to App Store Connect, where they turn up in TestFlight. Xcode has to be signed in to the team. Nobody gets the game before they are invited there, and nothing goes to the review. `TRY=YES tools/testflight.sh` only signs them, to look at in `build/signed`.
+
+### Pictures and films
+
+The game makes them itself, in eight languages: 464 pictures, a film for each device, and two wide pictures for the top of the page and for the search. They are not in the repository, because they can be made again at any time. This needs [Node](https://nodejs.org) and ffmpeg (`brew install ffmpeg`):
+
+```sh
+tools/store/vision.sh pictures   # photos of the simulated Vision Pro
+tools/store/pictures.sh          # all pictures, in about three minutes
+tools/store/films.sh             # the films for iPhone, iPad, Mac and Apple TV, in about twenty minutes
+```
+
+The film for Vision Pro takes much longer, because the simulator is photographed about 800 times for each language: `tools/store/vision.sh films`, and then `tools/store/films.sh vision`.
+
+Only some of them: `tools/store/pictures.sh iphone,mac de-DE tail,gate`. What is on the pictures is in [`pictures.js`](tools/store/pictures.js), what happens in the films is in [`films.js`](tools/store/films.js), and the words on both are in [`words.json`](tools/store/words.json). All of them show one climb to the roof, which a player made of code always plays in the same way. The films have its sounds and the end of the music of the volcano, and change the scene with a bar.
+
+### The page in the store
+
+[fastlane](https://fastlane.tools) sends everything to App Store Connect. To set it up:
+
+```sh
+bundle config set --local path vendor/bundle && bundle install
+cp fastlane/.env.example fastlane/.env
+```
+
+Write into `fastlane/.env` who signs in, and whom Apple may call about the review. That file stays out of the repository. Then:
+
+```sh
+bundle exec fastlane check        # looks through everything here, without signing in
+bundle exec fastlane look         # shows what App Store Connect has, and changes nothing
+bundle exec fastlane texts        # texts, categories, age rating, and what Apple needs for the review
+bundle exec fastlane pictures
+bundle exec fastlane films
+bundle exec fastlane purchase     # the names and descriptions of the purchase
+bundle exec fastlane gamecenter   # the leaderboards, the achievements and the challenge
+bundle exec fastlane everything   # texts, pictures, films and the purchase, one after the other
+```
+
+`platform:ios`, `osx`, `appletvos` or `xros` takes only that one, and `platform:ios,osx` takes two. The version is the one in the project, and `version:1.1` takes another one. Begin with the texts: they make the version in App Store Connect, and the rest goes into it. The pictures are sent anew every time, in place of those in the draft, but a film that is there already is not sent again. No lane sends a version to the review.
+
+| | |
+|---|---|
+| `fastlane/metadata` | The texts, one folder for each language, and in `default` what is the same in all of them |
+| `fastlane/review_notes.txt` | What the people at Apple should know who try the game |
+| `fastlane/age_rating.json` | The answers to the questions about the age rating |
+| `fastlane/purchase.json` | The names and descriptions of the purchase |
+| `fastlane/lib/store.rb` | Looks through everything, and sends the films. fastlane does not know those for Apple TV and Vision Pro yet |
+| `fastlane/lib/gamecenter.rb` | Sends what is in `SnakeByte.gamekit` |
+
+Some things are left to do by hand in App Store Connect: making the app, making the purchase with its price and Family Sharing, saying that the game collects nothing and holds nothing that belongs to others, the countries, choosing the build for each version, and the questions about trade in the European Union.
 
 ## Files
 
@@ -258,6 +315,9 @@ It needs a team in `Team.xcconfig`, and sends nothing: the archives are in `buil
 | `SnakeByte.xcconfig` | The switches for Game Center and iCloud, and for the purchase |
 | `web` | The pages about privacy and help |
 | `tools/archive.sh` | Builds the app as it goes to the App Store |
+| `tools/testflight.sh` | Signs it, and sends it to TestFlight |
+| `tools/store` | Lets the game make the pictures and films for the App Store |
+| `fastlane` | The texts of the App Store page, and what sends them, the pictures and the films |
 | `tools/mazes.js`, `tools/record.js` | Get the mazes and the recordings from the original program |
 | `tools/music` | Plays the music and the effects, and writes them as files: `node tools/music/render.js FOLDER` |
 | `tools/icons.sh` | Lets the game paint the icons, and the picture above them on Apple TV |

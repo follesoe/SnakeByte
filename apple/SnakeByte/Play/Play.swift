@@ -235,6 +235,7 @@ import simd
         if let page = wanted.page { show(page) }
         if let pads = wanted.pads { meet(controllers: pads) }
         if Meter.shared != nil { pilot = Pilot() }
+        if let moments = wanted.moments { return await stand(in: moments) }
         if let mode = wanted.duel {
             showTitle()
             return start(mode, maze: wanted.maze ?? 1)
@@ -1129,6 +1130,62 @@ import simd
     // MARK: For pictures
 
     #if DEBUG
+    /// For a picture of the screen nothing moves but what the painter wants.
+    @ObservationIgnored var isPosed = false
+
+    /// Goes on with this climb from where it is, and the pilot steers.
+    func pose(_ climb: Climb, _ pilot: Pilot, at now: Double) async {
+        let maze = climb.game.maze
+        pose(at: now)
+        (self.climb, self.pilot) = (climb, pilot)
+        await stage.blocks?.build(maze: maze)
+        await stage.blocks?.build(maze: maze + 1)
+        sight = Sight(maze: maze)
+        stage.blocks?.show(maze: maze, climbing: false)
+        stage.rig.enter(climbing: false)
+        zone = BlockZone.number(of: maze)
+        numbers = Numbers(climb)
+        go(to: .maze)
+        isDark = false
+    }
+
+    /// The title, when the snake there has gone its way for so long
+    func pose(_ wanderer: Wanderer) async {
+        pose(at: now)
+        showTitle()
+        await stage.blocks?.build(maze: 1)
+        stage.blocks?.show(maze: 1, climbing: false)
+        isDark = false
+        self.wanderer = wanderer
+        sight.seconds = wanderer.seconds
+    }
+
+    func poseOnRoof() async {
+        pose(at: now)
+        climb = Climb(minute: 0, second: 0)
+        await stage.blocks?.build(maze: Maze.count)
+        await stage.blocks?.build(maze: Maze.count + 1)
+        stage.blocks?.show(maze: Maze.count, climbing: false)
+        zone = BlockZone.number(of: Maze.count)
+        enterRoof()
+        ending?.begin = stage.rig.shot
+        isDark = false
+    }
+
+    func pose(duel mode: Match.Mode, maze: Int) {
+        pose(at: now)
+        start(mode, maze: maze)
+    }
+
+    /// Nothing of what was there before
+    private func pose(at now: Double) {
+        self.now = now
+        later = []
+        (match, banner, ending, result, counts, isDemo) = (nil, nil, nil, nil, false, false)
+        stage.bits?.clear()
+        scene += 1
+    }
+
     /// Goes to a page that otherwise takes a game to see, with a list that is made up.
     private func show(_ page: String) {
         switch page {

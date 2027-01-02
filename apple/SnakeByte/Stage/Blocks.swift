@@ -97,6 +97,7 @@ import simd
     private var domes: [Entity] = []
     private var clouds: [Entity] = []
     private let mountain = Entity(), night = Entity(), cave = Entity()
+    private var stars: Crowd?
 
     init(_ coat: Coat = .green) { self.coat = coat }
 
@@ -247,16 +248,23 @@ import simd
         moon.scale = Vector(repeating: 8.5)
         night.addChild(moon)
         let stars = Crowd(.generateBox(size: 1), UnlitMaterial(color: Colour(light: Vector(1.3, 1.3, 1.5))), capacity: 160, reach: 400, castsShadow: false)
-        stars.show((0..<160).map { i in
-            let around = (dice(i, 1, 50) - 0.5) * 3.4, up = 0.06 + 0.9 * dice(i, 2, 50)
-            return simd_float4x4(at: Vector(sin(around) * cos(up), sin(up), -cos(around) * cos(up)) * 260, scale: Vector(repeating: 0.5 + 0.9 * pow(dice(i, 3, 50), 3)))
-        })
+        self.stars = stars
+        showStars()
         night.addChild(stars.entity)
         root.addChild(night)
         // and in the cave: crystals as large as towers, far away in the dark
         let giants = await Task.detached { BlockThings.giants }.value
         cave.addChild(Entity(.make(giants), lamp, castsShadow: false))
         root.addChild(cave)
+    }
+
+    /// On a picture with words there are none between the letters.
+    func showStars(where isSeen: (Vector) -> Bool = { _ in true }) {
+        stars?.show((0..<160).compactMap { i in
+            let around = (dice(i, 1, 50) - 0.5) * 3.4, up = 0.06 + 0.9 * dice(i, 2, 50)
+            let at = Vector(sin(around) * cos(up), sin(up), -cos(around) * cos(up)) * 260
+            return isSeen(at) ? simd_float4x4(at: at, scale: Vector(repeating: 0.5 + 0.9 * pow(dice(i, 3, 50), 3))) : nil
+        })
     }
 
     private func add(_ parts: Parts, to terrace: inout Built) {
@@ -439,20 +447,32 @@ import simd
 
     /// The name of the game in two rows, 26 wide and at most 15 high
     func titleSign() -> Title {
-        let title = Title(), rows = ["SNAKE", "SUMMIT"]
-        var material = paint
-        material.emissiveColor = lamp.emissiveColor
-        // it shines by itself, and looks the same in every light
-        material.emissiveIntensity = 1.5
-        material.baseColor.tint = Colour(white: 0.2, alpha: 1)
+        let rows = ["SNAKE", "SUMMIT"]
         // SNAKE is as wide as it should be
         let size = 1.05 * min(1, BlockThings.width("SNAKE") / (rows.map(BlockThings.width).max() ?? 1))
-        for (row, text) in rows.enumerated() {
-            let (colour, side): (UInt32, UInt32) = row == 0 ? (0x6fe04e, 0x2a9a3c) : (0xff6a50, 0xc2352e)
-            let letters = BlockThings.letters(text, colour: colour, side: side, under: 0x20243c, isHeavy: true)
-            for (shape, parent) in [(letters, title.letters), (BlockThings.edge(text, colour: 0x20243c), title.edge)] {
+        return sign([.init(text: rows[0], colour: 0x6fe04e, side: 0x2a9a3c, high: 3.81), .init(text: rows[1], colour: 0xff6a50, side: 0xc2352e, high: -3.81)], size: size)
+    }
+
+    /// One row of a sign in heavy letters, or a part of it
+    struct Row {
+        var text: String, colour: UInt32, side: UInt32
+        /// Where its middle is
+        var aside: Float = 0, high: Float
+    }
+
+    /// Heavy letters with a dark edge, which look the same in every light
+    func sign(_ rows: [Row], size: Float) -> Title {
+        let title = Title()
+        var material = paint
+        material.emissiveColor = lamp.emissiveColor
+        // it shines by itself
+        material.emissiveIntensity = 1.5
+        material.baseColor.tint = Colour(white: 0.2, alpha: 1)
+        for row in rows {
+            let letters = BlockThings.letters(row.text, colour: row.colour, side: row.side, under: 0x20243c, isHeavy: true)
+            for (shape, parent) in [(letters, title.letters), (BlockThings.edge(row.text, colour: 0x20243c), title.edge)] {
                 let line = Entity(.make(shape), material, castsShadow: false)
-                line.position = Vector(0, (row == 0 ? 3.81 : -3.81) * size, 0)
+                line.position = Vector(row.aside, row.high, 0) * size
                 line.scale = Vector(repeating: size)
                 parent.addChild(line)
             }

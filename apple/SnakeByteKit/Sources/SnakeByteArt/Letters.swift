@@ -51,6 +51,9 @@ public enum Letters {
         return (Character(first), marks.flatMap { $0! }.map { SIMD2($0.x + (width / 2).rounded(), $0.y) })
     }
 
+    /// What stands above or below this letter
+    static func accents(_ letter: Character) -> [SIMD2<Float>] { parts(letter)?.accents ?? [] }
+
     /// Signs that look like others, in this type
     private static let alike: [Character: String] = ["’": "'", "‘": "'", "…": "...", "–": "-", "—": "-", "Œ": "OE"]
 

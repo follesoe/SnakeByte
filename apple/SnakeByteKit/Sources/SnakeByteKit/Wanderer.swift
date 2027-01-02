@@ -30,9 +30,11 @@ public struct Wanderer: Sendable {
     private let walls = Maze.walls(1)
     private var nextID = 0
     private var meadow = Meadow.all
-    private var dice = SystemRandomNumberGenerator()
+    private var dice: Dice
 
-    public init() {
+    /// It goes the same way after the same seed.
+    public init(seed: UInt64 = .random(in: 0 ... .max)) {
+        dice = Dice(seed: seed)
         for cell in [Cell(6, 16), Cell(23, 15), Cell(11, 12), Cell(26, 7), Cell(4, 8), Cell(19, 4)] { put(cell, born: -5) }
     }
 

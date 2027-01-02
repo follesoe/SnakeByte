@@ -25,6 +25,9 @@ struct VolumeView: View {
             stage.root.orientation = simd_quatf(angle: 0.32, axis: Vector(1, 0, 0))
             content.add(stage.root)
             updates = content.subscribe(to: SceneEvents.Update.self) { event in
+                #if DEBUG
+                if play.isPosed { return }
+                #endif
                 play.frame(event.deltaTime)
             }
         }

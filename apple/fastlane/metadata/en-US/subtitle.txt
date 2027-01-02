@@ -1,0 +1,1 @@
+A snake game with 30 mazes

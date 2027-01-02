@@ -1,0 +1,3 @@
+app_identifier("no.follesoe.snakesummit")
+# who signs in comes from fastlane/.env, which is not in the repository, see .env.example
+apple_id(ENV["FASTLANE_USER"]) if ENV["FASTLANE_USER"]

@@ -1,0 +1,3 @@
+This game collects nothing about you. There are no ads, and nobody follows what you do. Your climbs and scores stay on your devices, and in your own iCloud. Your scores only go to Game Center if you are signed in there. Apple takes care of purchases.
+
+https://follesoe.github.io/SnakeByte/snake-summit/privacy.html

@@ -1,0 +1,22 @@
+Guías a una serpiente por un laberinto y comes manzanas. A la décima se abre una puerta arriba, y la escalera que hay detrás lleva al siguiente laberinto. La serpiente se alarga con cada manzana, así que al cabo de un rato cuesta no morderse la cola. Si tardas demasiado, aparecen tres manzanas más.
+
+Hay 30 laberintos, y van subiendo por una montaña. Los primeros están en una pradera. Después vienen una playa, un jardín de flores, un desierto, un lago, un bosque, un volcán, la nieve y una cueva, y los tres últimos están en un castillo de noche. Empiezas con tres vidas y ganas otra por cada laberinto que terminas. Puedes parar cuando quieras y seguir más tarde en el mismo sitio.
+
+Los tres primeros laberintos son un poco más lentos, para que te acostumbres. Tampoco hace falta girar justo en el momento exacto: si vas un poco antes o un poco después, también cuenta.
+
+La música son piezas clásicas antiguas, como «En la gruta del rey de la montaña» o la «Marcha turca», tocadas como sonarían en una consola de los años 80. Cada parte de la montaña tiene la suya. Puedes quitar la música, y en el iPhone y el iPad sigue sonando la tuya si ya estabas escuchando algo.
+
+DOS JUGADORES
+Se puede jugar a dos en un Mac o un Apple TV, y en un iPhone o iPad si conectáis dos mandos. Podéis pelearos por las manzanas en el mismo laberinto, hacer una carrera cada uno en el suyo, o jugar cada uno su partida y ver quién saca más puntos.
+
+CÓMO SE CONTROLA
+iPhone y iPad: desliza el dedo
+Mac: flechas del teclado
+Apple TV: presiona el anillo del mando a distancia (con el mando antiguo, desliza el dedo)
+Apple Vision Pro: junta los dedos y mueve la mano. El laberinto mide cerca de un metro de ancho y está ahí, en tu habitación.
+Con un mando de juego funciona en todos.
+
+Con iCloud, tus partidas y tus puntos están en todos tus dispositivos, así que puedes empezar en el iPhone y seguir en el Mac. En Game Center hay clasificaciones y logros.
+
+CUÁNTO CUESTA
+Los laberintos 1 a 6 son gratis. Si te gustan, puedes comprar los laberintos 7 a 30. Es una sola compra dentro de la app, vale para todos tus dispositivos y puedes compartirla con En Familia. No hay anuncios ni suscripción. Se puede jugar sin conexión, y el juego no recopila ningún dato sobre ti.
